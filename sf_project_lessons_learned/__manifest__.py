@@ -1,7 +1,7 @@
 {
     'name': 'Project Lessons Learned',
     'version': '19.0.1.0.0',
-    'category': 'Sales/Sales',
+    'category': 'Project',
     'summary': 'Capture lessons learned per project: what went well, what to improve, recommendations.',
     'description': """
 Project Lessons Learned
@@ -34,8 +34,8 @@ No configuration needed.
     'license': 'OPL-1',
     'price': 6.95,
     'currency': 'EUR',
-    'depends': ['base', 'sale', 'mail'],
-    'data': ['security/ir.model.access.csv', 'security/security.xml', 'data/data.xml', 'views/views.xml'],
+    'depends': ['base', 'mail', 'project'],
+    'data': ['security/security.xml', 'security/ir.model.access.csv', 'data/data.xml', 'views/views.xml'],
     'installable': True,
     'application': True,
     'auto_install': False,
