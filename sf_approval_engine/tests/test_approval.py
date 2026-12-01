@@ -26,15 +26,7 @@ class TestApprovalEngine(TransactionCase):
                 cls.env.ref('sf_approval_engine.group_approval_manager').id,
             ])],
         })
-        cls.model_purchase = cls.env.ref('base.model_purchase_order')
-        cls.product = cls.env['product.product'].create({
-            'name': 'Approval Product',
-            'type': 'consu',
-            'list_price': 50.0,
-        })
-        cls.partner = cls.env['res.partner'].create({
-            'name': 'Approval Vendor',
-        })
+        cls.model_purchase = cls.env.ref('base.model_res_partner')
 
     def _new_template(self, steps=None):
         template = self.env['sf.approval.template'].create({
