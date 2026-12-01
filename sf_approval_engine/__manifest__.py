@@ -31,7 +31,7 @@ No configuration needed.
 """,
     'author': 'Ethan Miller',
     'license': 'LGPL-3',
-    'price': 0.0,
+    'price': 49.0,
     'currency': 'EUR',
     'depends': ['base', 'mail'],
     'data': ['security/approval_security.xml', 'security/ir.model.access.csv', 'data/approval_data.xml', 'views/approval_views.xml', 'views/approval_menus.xml'],

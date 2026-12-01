@@ -6,6 +6,7 @@
 - License: LGPL-3 (protected, unchanged)
 - Author: Ethan Miller (protected, unchanged)
 - Website: (protected, unchanged)
+- Pricing: 49.0 EUR (set as fair non-free price per request)
 
 ## Evidence
 
