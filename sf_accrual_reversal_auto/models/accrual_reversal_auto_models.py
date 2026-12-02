@@ -18,6 +18,9 @@ class SfAccrual_reversal_auto(models.Model):
     amount = fields.Monetary(string='Amount')
     auto_reversed = fields.Boolean(string='Auto-Reversed')
     currency_id = fields.Many2one(related='company_id.currency_id')
+    state = fields.Selection([
+        ('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('done', 'Done'),
+    ], string='Status', default='draft', tracking=True)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -26,6 +29,15 @@ class SfAccrual_reversal_auto(models.Model):
                 vals['name'] = self.env['ir.sequence'].next_by_code(
                     'sf.accrual_reversal_auto') or 'NEW'
         return super().create(vals_list)
+
+    def action_submit(self):
+        self.write({'state': 'submitted'})
+
+    def action_approve(self):
+        self.write({'state': 'approved'})
+
+    def action_done(self):
+        self.write({'state': 'done', 'auto_reversed': True})
 
 # --- business booster (auto) ---
 class _Boost(models.Model):
