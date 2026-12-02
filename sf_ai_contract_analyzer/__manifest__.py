@@ -34,7 +34,7 @@ No configuration needed.
     'price': 25.95,
     'currency': 'EUR',
     'depends': ['base', 'mail', 'account', 'hr', 'fleet'],
-    'data': ['security/ir.model.access.csv', 'views/contract_menus.xml'],
+    'data': ['security/sf_ai_contract_analyzer_security.xml', 'security/ir.model.access.csv', 'views/contract_menus.xml'],
     'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,

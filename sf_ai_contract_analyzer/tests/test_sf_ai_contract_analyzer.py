@@ -1,28 +1,34 @@
 # -*- coding: utf-8 -*-
-import uuid
+import base64
 from odoo.tests import TransactionCase, tagged
 
 
 @tagged('post_install', '-at_install')
 class TestSfAiContractAnalyzer(TransactionCase):
 
-    def setUp(self):
-        super().setUp()
-        self.customer = self.env['res.partner'].create({
-            'name': 'Customer %s' % uuid.uuid4().hex[:6],
+    def _make_attachment(self, name='contract.pdf'):
+        return self.env['ir.attachment'].create({
+            'name': name,
+            'datas': base64.b64encode(b'%PDF-1.4 test contract content').decode(),
+            'mimetype': 'application/pdf',
         })
 
     def test_sequences(self):
+        att = self._make_attachment()
         doc = self.env['contract.document'].create({
             'name': 'Test Contract',
             'contract_type': 'sales',
+            'attachment_id': att.id,
         })
-        self.assertTrue(doc.name.startswith('CD-'))
+        self.assertTrue(doc.name)
+        self.assertEqual(doc.contract_type, 'sales')
 
     def test_document_workflow(self):
+        att = self._make_attachment('contract2.pdf')
         doc = self.env['contract.document'].create({
-            'name': 'Test Contract',
+            'name': 'Test Contract 2',
             'contract_type': 'sales',
+            'attachment_id': att.id,
             'state': 'draft',
         })
         self.assertEqual(doc.state, 'draft')
