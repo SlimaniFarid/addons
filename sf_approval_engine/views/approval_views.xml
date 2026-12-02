@@ -29,9 +29,9 @@
                                 <field name="name"/>
                                 <field name="assignment"/>
                                 <field name="user_id"
-                                       column_invisible="[('assignment', '!=', 'specific')]"/>
+                                       column_invisible="assignment != 'specific'"/>
                                 <field name="group_id"
-                                       column_invisible="[('assignment', '!=', 'group')]"/>
+                                       column_invisible="assignment != 'group'"/>
                                 <field name="min_amount"/>
                                 <field name="max_amount"/>
                                 <field name="required"/>
@@ -49,12 +49,12 @@
         <field name="name">sf.approval.template.tree</field>
         <field name="model">sf.approval.template</field>
         <field name="arch" type="xml">
-            <tree string="Approval Templates" editable="bottom">
+            <list string="Approval Templates" editable="bottom">
                 <field name="name"/>
                 <field name="model_id"/>
                 <field name="sequence"/>
                 <field name="active"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -66,13 +66,13 @@
             <form string="Approval Request">
                 <header>
                     <button name="action_submit" type="object"
-                            string="Submit" class="btn-primary" invisible="[('state', 'not in', ('draft',))]"/>
+                            string="Submit" class="btn-primary" invisible="state != 'draft'"/>
                     <button name="action_approve" type="object"
-                            string="Approve" class="btn-primary" invisible="[('state', 'not in', ('submitted',))]"/>
+                            string="Approve" class="btn-primary" invisible="state != 'submitted'"/>
                     <button name="action_reject" type="object"
-                            string="Reject" class="btn-danger" invisible="[('state', 'not in', ('submitted',))]"/>
+                            string="Reject" class="btn-danger" invisible="state != 'submitted'"/>
                     <button name="action_draft" type="object"
-                            string="Reset to Draft" invisible="[('state', 'not in', ('submitted', 'rejected'))]"/>
+                            string="Reset to Draft" invisible="state not in ('submitted', 'rejected')"/>
                 </header>
                 <sheet>
                     <div class="oe_title">
@@ -130,7 +130,7 @@
         <field name="name">sf.approval.request.tree</field>
         <field name="model">sf.approval.request</field>
         <field name="arch" type="xml">
-            <tree string="Approval Requests">
+            <list string="Approval Requests">
                 <field name="name"/>
                 <field name="template_id"/>
                 <field name="document_name"/>
@@ -138,7 +138,7 @@
                 <field name="amount" sum="Total"/>
                 <field name="current_step_id"/>
                 <field name="state" widget="badge"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -178,13 +178,13 @@
     <record id="action_approval_template" model="ir.actions.act_window">
         <field name="name">Approval Templates</field>
         <field name="res_model">sf.approval.template</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
     </record>
 
     <record id="action_approval_request" model="ir.actions.act_window">
         <field name="name">Approval Requests</field>
         <field name="res_model">sf.approval.request</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_approval_request_search"/>
     </record>
 </odoo>

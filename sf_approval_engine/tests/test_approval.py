@@ -13,7 +13,7 @@ class TestApprovalEngine(TransactionCase):
         cls.user = cls.env['res.users'].create({
             'name': 'Approval User',
             'login': 'approval_user_test',
-            'groups_id': [(6, 0, [
+            'group_ids': [(6, 0, [
                 cls.env.ref('base.group_user').id,
                 cls.env.ref('sf_approval_engine.group_approval_user').id,
             ])],
@@ -21,20 +21,12 @@ class TestApprovalEngine(TransactionCase):
         cls.manager = cls.env['res.users'].create({
             'name': 'Approval Manager',
             'login': 'approval_manager_test',
-            'groups_id': [(6, 0, [
+            'group_ids': [(6, 0, [
                 cls.env.ref('base.group_user').id,
                 cls.env.ref('sf_approval_engine.group_approval_manager').id,
             ])],
         })
-        cls.model_purchase = cls.env.ref('base.model_purchase_order')
-        cls.product = cls.env['product.product'].create({
-            'name': 'Approval Product',
-            'type': 'consu',
-            'list_price': 50.0,
-        })
-        cls.partner = cls.env['res.partner'].create({
-            'name': 'Approval Vendor',
-        })
+        cls.model_purchase = cls.env.ref('base.model_res_partner')
 
     def _new_template(self, steps=None):
         template = self.env['sf.approval.template'].create({
