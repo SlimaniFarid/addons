@@ -6,12 +6,12 @@
         <field name="name">sf.agri.farm.tree</field>
         <field name="model">sf.agri.farm</field>
         <field name="arch" type="xml">
-            <tree string="Farms">
+            <list string="Farms">
                 <field name="name"/>
                 <field name="address"/>
                 <field name="manager_id"/>
                 <field name="phone"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -38,21 +38,21 @@
                     <notebook>
                         <page string="Plots">
                             <field name="plot_ids">
-                                <tree string="Plots" editable="bottom">
+                                <list string="Plots" editable="bottom">
                                     <field name="name"/>
                                     <field name="area_ha"/>
                                     <field name="soil_type"/>
                                     <field name="irrigation"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Campaigns">
                             <field name="campaign_ids">
-                                <tree string="Campaigns">
+                                <list string="Campaigns">
                                     <field name="name"/>
                                     <field name="year"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -109,7 +109,7 @@
     <record id="action_agri_farm" model="ir.actions.act_window">
         <field name="name">Farms</field>
         <field name="res_model">sf.agri.farm</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_agri_farm_search"/>
     </record>
 
@@ -118,13 +118,13 @@
         <field name="name">sf.agri.plot.tree</field>
         <field name="model">sf.agri.plot</field>
         <field name="arch" type="xml">
-            <tree string="Plots">
+            <list string="Plots">
                 <field name="name"/>
                 <field name="farm_id"/>
                 <field name="area_ha"/>
                 <field name="soil_type"/>
                 <field name="irrigation"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -152,12 +152,12 @@
                     <notebook>
                         <page string="Cultures">
                             <field name="culture_ids">
-                                <tree string="Cultures">
+                                <list string="Cultures">
                                     <field name="name"/>
                                     <field name="campaign_id"/>
                                     <field name="crop"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -217,7 +217,7 @@
     <record id="action_agri_plot" model="ir.actions.act_window">
         <field name="name">Plots</field>
         <field name="res_model">sf.agri.plot</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_agri_plot_search"/>
     </record>
 
@@ -226,14 +226,14 @@
         <field name="name">sf.agri.campaign.tree</field>
         <field name="model">sf.agri.campaign</field>
         <field name="arch" type="xml">
-            <tree string="Campaigns">
+            <list string="Campaigns">
                 <field name="name"/>
                 <field name="farm_id"/>
                 <field name="year"/>
                 <field name="start_date"/>
                 <field name="end_date"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -269,13 +269,13 @@
                     <notebook>
                         <page string="Cultures">
                             <field name="culture_ids">
-                                <tree string="Cultures">
+                                <list string="Cultures">
                                     <field name="name"/>
                                     <field name="plot_id"/>
                                     <field name="crop"/>
                                     <field name="variety"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -342,7 +342,7 @@
     <record id="action_agri_campaign" model="ir.actions.act_window">
         <field name="name">Campaigns</field>
         <field name="res_model">sf.agri.campaign</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_agri_campaign_search"/>
     </record>
 
@@ -351,7 +351,7 @@
         <field name="name">sf.agri.culture.tree</field>
         <field name="model">sf.agri.culture</field>
         <field name="arch" type="xml">
-            <tree string="Cultures">
+            <list string="Cultures">
                 <field name="name"/>
                 <field name="campaign_id"/>
                 <field name="plot_id"/>
@@ -361,7 +361,7 @@
                 <field name="harvest_date"/>
                 <field name="expected_yield"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -403,18 +403,18 @@
                     <notebook>
                         <page string="Operations">
                             <field name="operation_ids">
-                                <tree string="Operations" editable="bottom">
+                                <list string="Operations" editable="bottom">
                                     <field name="sequence"/>
                                     <field name="name"/>
                                     <field name="operation_type"/>
                                     <field name="planned_date"/>
                                     <field name="done_date"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Treatments">
                             <field name="treatment_ids">
-                                <tree string="Treatments">
+                                <list string="Treatments">
                                     <field name="name"/>
                                     <field name="treatment_type"/>
                                     <field name="product"/>
@@ -423,19 +423,19 @@
                                     <field name="treatment_date"/>
                                     <field name="withdrawal_days"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Harvests">
                             <field name="harvest_ids">
-                                <tree string="Harvests">
+                                <list string="Harvests">
                                     <field name="name"/>
                                     <field name="harvest_date"/>
                                     <field name="quantity"/>
                                     <field name="unit"/>
                                     <field name="yield_t_ha"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -503,7 +503,7 @@
     <record id="action_agri_culture" model="ir.actions.act_window">
         <field name="name">Cultures</field>
         <field name="res_model">sf.agri.culture</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_agri_culture_search"/>
     </record>
 
@@ -512,14 +512,14 @@
         <field name="name">sf.agri.operation.tree</field>
         <field name="model">sf.agri.operation</field>
         <field name="arch" type="xml">
-            <tree string="Operations">
+            <list string="Operations">
                 <field name="culture_id"/>
                 <field name="sequence"/>
                 <field name="name"/>
                 <field name="operation_type"/>
                 <field name="planned_date"/>
                 <field name="done_date"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -597,7 +597,7 @@
     <record id="action_agri_operation" model="ir.actions.act_window">
         <field name="name">Operations</field>
         <field name="res_model">sf.agri.operation</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_agri_operation_search"/>
     </record>
 
@@ -606,7 +606,7 @@
         <field name="name">sf.agri.treatment.tree</field>
         <field name="model">sf.agri.treatment</field>
         <field name="arch" type="xml">
-            <tree string="Treatments">
+            <list string="Treatments">
                 <field name="name"/>
                 <field name="culture_id"/>
                 <field name="treatment_type"/>
@@ -616,7 +616,7 @@
                 <field name="treatment_date"/>
                 <field name="withdrawal_days"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -723,7 +723,7 @@
     <record id="action_agri_treatment" model="ir.actions.act_window">
         <field name="name">Treatments</field>
         <field name="res_model">sf.agri.treatment</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_agri_treatment_search"/>
     </record>
 
@@ -732,7 +732,7 @@
         <field name="name">sf.agri.harvest.tree</field>
         <field name="model">sf.agri.harvest</field>
         <field name="arch" type="xml">
-            <tree string="Harvests">
+            <list string="Harvests">
                 <field name="name"/>
                 <field name="culture_id"/>
                 <field name="plot_id"/>
@@ -742,7 +742,7 @@
                 <field name="quality"/>
                 <field name="yield_t_ha"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -839,7 +839,7 @@
     <record id="action_agri_harvest" model="ir.actions.act_window">
         <field name="name">Harvests</field>
         <field name="res_model">sf.agri.harvest</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_agri_harvest_search"/>
     </record>
 

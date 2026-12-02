@@ -1,6 +1,6 @@
 {
     'name': 'Agriculture Management & Farm Operations',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0',
     'category': 'Operations',
     'summary': 'Farms, plots, campaigns, cultures, treatments, harvests and inputs register for agriculture',
     'description': """
@@ -19,7 +19,7 @@ fully integrated with your existing data.
 
 * One-click workflow from draft to done
 * Kanban view for instant visual overview
-* Smart filters (My records, To-do) to save time daily
+* Smart filters (My records, To-do) save time daily
 * Overdue detection highlights urgent items automatically
 * Responsible user assignment with full tracking
 
@@ -30,14 +30,13 @@ No configuration needed.
 
 """,
     'author': 'Ethan Miller',
-    'support': 'tech5262@gmail.com',
     'license': 'OPL-1',
     'price': 25.95,
     'currency': 'EUR',
     'depends': ['base', 'mail', 'contacts'],
-    'data': ['security/agri_security.xml', 'security/ir.model.access.csv', 'views/agri_views.xml', 'views/agri_reports.xml', 'views/res_config_settings_views.xml', 'views/agri_menus.xml', 'data/agri_data.xml'],
+    'data': ['security/agri_security.xml', 'security/ir.access.csv', 'views/agri_views.xml', 'views/agri_reports.xml', 'views/res_config_settings_views.xml', 'views/agri_menus.xml', 'data/agri_data.xml'],
+    'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
     'auto_install': False,
-    'images': ['static/description/banner.png'],
 }

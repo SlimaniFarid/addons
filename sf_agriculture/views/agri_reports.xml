@@ -6,7 +6,6 @@
         <field name="model">sf.agri.farm</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_agriculture.report_inputs_register_template</field>
-        <field name="report_file">sf_agriculture.report_inputs_register_template</field>
         <field name="binding_model_id" ref="model_sf_agri_farm"/>
         <field name="binding_type">report</field>
     </record>
@@ -71,7 +70,6 @@
         <field name="model">sf.agri.campaign</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_agriculture.report_campaign_template</field>
-        <field name="report_file">sf_agriculture.report_campaign_template</field>
         <field name="binding_model_id" ref="model_sf_agri_campaign"/>
         <field name="binding_type">report</field>
     </record>
