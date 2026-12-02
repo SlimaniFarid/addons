@@ -89,9 +89,6 @@ class ContractDocument(models.Model):
     # Links
     sale_order_id = fields.Many2one('sale.order', string='Linked Sale Order')
     purchase_order_id = fields.Many2one('purchase.order', string='Linked Purchase Order')
-    hr_contract_id = fields.Many2one('hr.contract', string='Linked HR Contract')
-    fleet_lease_id = fields.Many2one('fleet.vehicle.lease', string='Linked Lease')
-
     @api.depends('attachment_id.mimetype')
     def _compute_file_format(self):
         for doc in self:
