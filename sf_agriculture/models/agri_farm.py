@@ -20,8 +20,9 @@ class AgriFarm(models.Model):
                                  default=lambda self: self.env.company,
                                  required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code('sf.agri.farm')
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code('sf.agri.farm')
+        return super().create(vals_list)

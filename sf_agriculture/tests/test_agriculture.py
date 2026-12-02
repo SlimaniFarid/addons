@@ -11,7 +11,7 @@ class TestAgriculture(TransactionCase):
 
     def setUp(self):
         super().setUp()
-        self.env.user.groups_id |= self.env.ref(
+        self.env.user.group_ids |= self.env.ref(
             'sf_agriculture.group_agri_manager')
         self.group_user = self.env.ref('sf_agriculture.group_agri_user')
         self.Farm = self.env['sf.agri.farm']
@@ -140,7 +140,7 @@ class TestAgriculture(TransactionCase):
         user = self.env['res.users'].create({
             'name': 'Agri User No Manager',
             'login': 'agri_user_no_manager',
-            'groups_id': [(4, self.group_user.id)],
+            'group_ids': [(4, self.group_user.id)],
         })
         with self.assertRaises(UserError):
             campaign.with_user(user).action_close()
@@ -150,7 +150,7 @@ class TestAgriculture(TransactionCase):
         user = self.env['res.users'].create({
             'name': 'Agri User No Manager',
             'login': 'agri_user_harvest',
-            'groups_id': [(4, self.group_user.id)],
+            'group_ids': [(4, self.group_user.id)],
         })
         with self.assertRaises(UserError):
             harvest.with_user(user).action_record()
@@ -162,7 +162,7 @@ class TestAgriculture(TransactionCase):
         user = self.env['res.users'].create({
             'name': 'Agri Company A User',
             'login': 'agri_company_a_user',
-            'groups_id': [(4, self.group_user.id)],
+            'group_ids': [(4, self.group_user.id)],
         })
         self._create_farm()
         other = self.Farm.with_company(company_b).create({
