@@ -124,11 +124,12 @@ class ApprovalStep(models.Model):
         if self.assignment != 'group':
             self.group_id = False
 
-    def _is_applicable(self, record):
+    def _is_applicable(self, record, amount=None):
         self.ensure_one()
         if not self.required:
             return False
-        amount = self._get_document_amount(record)
+        if amount is None:
+            amount = self._get_document_amount(record) if record else 0.0
         if self.min_amount and amount < self.min_amount:
             return False
         if self.max_amount and amount >= self.max_amount:
@@ -256,7 +257,8 @@ class ApprovalRequest(models.Model):
     def _prepare_steps(self):
         self.ensure_one()
         if not self.res_model or not self.res_id:
-            return self.template_id.step_ids
+            return self.template_id.step_ids.filtered(
+                lambda step: step._is_applicable(None, amount=self.amount))
         record = self.env[self.res_model].browse(self.res_id)
         return self.template_id.step_ids.filtered(
             lambda step: step._is_applicable(record))
@@ -281,7 +283,7 @@ class ApprovalRequest(models.Model):
         if self.env.user not in self.approver_ids:
             raise ValidationError(
                 _('You are not an approver for this request.'))
-        self.env['sf.approval.history'].create({
+        self.env['sf.approval.history'].sudo().create({
             'request_id': self.id,
             'step_id': self.current_step_id.id,
             'user_id': self.env.user.id,
@@ -308,7 +310,7 @@ class ApprovalRequest(models.Model):
         if self.env.user not in self.approver_ids:
             raise ValidationError(
                 _('You are not an approver for this request.'))
-        self.env['sf.approval.history'].create({
+        self.env['sf.approval.history'].sudo().create({
             'request_id': self.id,
             'step_id': self.current_step_id.id,
             'user_id': self.env.user.id,
