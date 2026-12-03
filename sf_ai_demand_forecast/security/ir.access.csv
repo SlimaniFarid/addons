@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_forecast_model_user,ai.demand.forecast.forecast_model.user,forecast.model,base.group_user,r,"[(1, '=', 1)]"
+access_forecast_model_mgr,ai.demand.forecast.forecast_model.mgr,forecast.model,base.group_system,crud,"[(1, '=', 1)]"
+access_forecast_prediction_user,ai.demand.forecast.forecast_prediction.user,forecast.prediction,base.group_user,r,"[(1, '=', 1)]"
+access_forecast_prediction_mgr,ai.demand.forecast.forecast_prediction.mgr,forecast.prediction,base.group_system,crud,"[(1, '=', 1)]"
+access_forecast_config_user,ai.demand.forecast.forecast_config.user,forecast.config,base.group_user,r,"[(1, '=', 1)]"
+access_forecast_config_mgr,ai.demand.forecast.forecast_config.mgr,forecast.config,base.group_system,crud,"[(1, '=', 1)]"
+access_forecast_training_log_user,ai.demand.forecast.forecast_training_log.user,forecast.training.log,base.group_user,r,"[(1, '=', 1)]"
+access_forecast_training_log_mgr,ai.demand.forecast.forecast_training_log.mgr,forecast.training.log,base.group_system,crud,"[(1, '=', 1)]"
