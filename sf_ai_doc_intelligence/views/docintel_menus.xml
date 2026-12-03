@@ -103,7 +103,6 @@
                             <field name="confidence"/>
                         </group>
                         <group>
-                            <field name="routing_rule_id"/>
                             <field name="target_model"/>
                             <field name="target_record_id"/>
                             <field name="error_message" invisible="state != 'error'"/>

@@ -82,7 +82,6 @@ class DocIntelDocument(models.Model):
     # Routing
     target_model = fields.Char(string='Target Model', readonly=True)
     target_record_id = fields.Integer(string='Target Record ID', readonly=True)
-    routing_rule_id = fields.Many2one('docintel.routing.rule', string='Applied Routing Rule')
 
     error_message = fields.Text(string='Error', readonly=True)
 
