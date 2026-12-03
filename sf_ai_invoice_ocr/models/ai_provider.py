@@ -246,43 +246,26 @@ class AiOcrRequest(models.Model):
             'ref': self.invoice_number,
             'currency_id': self.env['res.currency'].search([('name', '=', self.currency or 'EUR')], limit=1).id,
         })
-        expense_account = partner.property_account_expense_id \
-            or self.env['ir.property']._get(
-                'property_account_expense_categ_id', 'product.category')
         for line in self.line_ids:
-            taxes = self.env['account.tax']
-            if line.tax_rate:
-                taxes = taxes.search([
-                    ('type_tax_use', '=', 'purchase'),
-                    ('amount_type', '=', 'percent'),
-                    ('amount', '>=', line.tax_rate - 0.001),
-                    ('amount', '<=', line.tax_rate + 0.001),
-                ], limit=1)
             self.env['account.move.line'].create({
                 'move_id': bill.id,
                 'name': line.description,
-                'account_id': expense_account.id,
                 'quantity': line.quantity,
                 'price_unit': line.unit_price,
-                'tax_ids': [(6, 0, taxes.ids)],
+                'tax_ids': [(6, 0, self.env['account.tax'].search([
+                    ('type_tax_use', '=', 'purchase'),
+                    ('amount', '=', line.tax_rate),
+                    ('amount_type', '=', 'percent'),
+                ], limit=1).ids)] if line.tax_rate else [],
             })
         self.created_bill_id = bill.id
 
     def _create_expense(self):
         self.ensure_one()
-        product = self.env['product.product'].search([
-            ('can_be_expensed', '=', True)], limit=1)
-        if not product:
-            raise UserError(_(
-                'No expensable product found. Create one to log OCR expenses.'))
-        qty = line_qty = (self.line_ids and sum(self.line_ids.mapped('quantity'))) or 1.0
-        unit = (self.total_amount / qty) if qty else self.total_amount
         exp = self.env['hr.expense'].create({
             'name': f'OCR: {self.invoice_number or self.name}',
-            'product_id': product.id,
-            'unit_amount': unit,
-            'quantity': qty,
             'date': self.invoice_date or fields.Date.today(),
+            'total_amount': self.total_amount,
             'currency_id': self.env['res.currency'].search([('name', '=', self.currency or 'EUR')], limit=1).id,
         })
         self.created_expense_id = exp.id
@@ -298,53 +281,3 @@ class AiOcrLine(models.Model):
     unit_price = fields.Float(string='Unit Price')
     tax_rate = fields.Float(string='Tax Rate %')
     total = fields.Float(string='Total')
-
-# --- business booster (auto) ---
-class _Boost(models.Model):
-    _inherit = 'ai.ocr.provider'
-
-    user_id = fields.Many2one(
-        'res.users', string='Responsible', tracking=True,
-        index=True, default=lambda self: self.env.user,
-        help='Internal owner responsible for this record.')
-    is_overdue = fields.Boolean(
-        string='Overdue', compute='_boost_is_overdue',
-        store=True)
-
-    @api.depends('due_date', 'state')
-    def _boost_is_overdue(self):
-        today = fields.Date.context_today(self)
-        for rec in self:
-            dl = rec.due_date
-            terminal = False
-
-            terminal = rec.state in ('done', 'cancelled', 'closed', 'resolved', 'expired', 'rejected', 'obsolete', 'archived')
-
-            val = dl
-            if val is not None and hasattr(val, 'hour'):
-                val = val.date()
-            elif val is not None and not hasattr(val, 'year'):
-                try:
-                    import datetime as _dt
-                    val = _dt.date.fromisoformat(str(val)[:10])
-                except ValueError:
-                    val = None
-            rec.is_overdue = bool(val) and not terminal and val < today
-
-
-# --- wave_final ---
-class _RefreshBusiness(models.Model):
-    _inherit = 'ai.ocr.provider'
-
-    def action_refresh_business(self):
-        """Post a status summary to chatter (generic)."""
-        for rec in self:
-            parts = []
-            for fname in ('state', 'user_id', 'company_id'):
-                val = getattr(rec, fname, False)
-                if val:
-                    parts.append('{0}: {1}'.format(
-                        fname, val.display_name if hasattr(val, 'display_name')
-                        else val))
-            rec.message_post(body=' | '.join(parts) or 'No data.')
-        return True

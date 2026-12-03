@@ -1,6 +1,6 @@
 {
     'name': 'AI Invoice Scanner',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0',
     'category': 'Accounting',
     'summary': 'Scan invoices & expenses with AI OCR (Mistral, Gemini, Claude)',
     'description': """
@@ -19,7 +19,7 @@ fully integrated with your existing data.
 
 * One-click workflow from draft to done
 * Kanban view for instant visual overview
-* Smart filters (My records, To-do) to save time daily
+* Smart filters (My records, To-do) save time daily
 * Overdue detection highlights urgent items automatically
 * Responsible user assignment with full tracking
 
@@ -30,14 +30,13 @@ No configuration needed.
 
 """,
     'author': 'Ethan Miller',
-    'support': 'tech5262@gmail.com',
     'license': 'OPL-1',
     'price': 17.95,
     'currency': 'EUR',
     'depends': ['base', 'account', 'hr_expense'],
-    'data': ['security/ir.model.access.csv', 'views/ai_ocr_menus.xml', 'data/ai_ocr_data.xml'],
+    'data': ['security/sf_ai_invoice_ocr_security.xml', 'security/ir.model.access.csv', 'views/ai_ocr_menus.xml', 'data/ai_ocr_data.xml'],
+    'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
     'auto_install': False,
-    'images': ['static/description/banner.png'],
 }
