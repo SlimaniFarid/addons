@@ -34,7 +34,7 @@ No configuration needed.
     'price': 17.95,
     'currency': 'EUR',
     'depends': ['base', 'account', 'hr_expense'],
-    'data': ['security/ir.model.access.csv', 'views/ai_ocr_menus.xml', 'data/ai_ocr_data.xml'],
+    'data': ['security/sf_ai_invoice_ocr_security.xml', 'security/ir.model.access.csv', 'views/ai_ocr_menus.xml', 'data/ai_ocr_data.xml'],
     'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
