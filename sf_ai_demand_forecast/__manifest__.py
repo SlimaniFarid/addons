@@ -34,7 +34,7 @@ No configuration needed.
     'price': 25.95,
     'currency': 'EUR',
     'depends': ['base', 'stock', 'sale'],
-    'data': ['security/ir.model.access.csv', 'views/forecast_menus.xml', 'data/forecast_data.xml'],
+    'data': ['security/sf_ai_demand_forecast_security.xml', 'security/ir.model.access.csv', 'views/forecast_menus.xml', 'data/forecast_data.xml'],
     'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
