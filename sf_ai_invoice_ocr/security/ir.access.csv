@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_ai_provider_user,ai.provider.user,ai.ocr.provider,base.group_user,r,"[(1, '=', 1)]"
+access_ai_provider_mgr,ai.provider.mgr,ai.ocr.provider,base.group_system,crud,"[(1, '=', 1)]"
+access_ai_ocr_request_user,ai.request.user,ai.ocr.request,base.group_user,r,"[(1, '=', 1)]"
+access_ai_ocr_request_mgr,ai.request.mgr,ai.ocr.request,base.group_system,crud,"[(1, '=', 1)]"
+access_ai_ocr_line_user,ai.line.user,ai.ocr.line,base.group_user,r,"[(1, '=', 1)]"
+access_ai_ocr_line_mgr,ai.line.mgr,ai.ocr.line,base.group_system,crud,"[(1, '=', 1)]"
