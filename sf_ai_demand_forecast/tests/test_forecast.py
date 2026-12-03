@@ -1,3 +1,4 @@
+from odoo import fields
 from odoo.tests import TransactionCase
 from odoo.exceptions import ValidationError
 
