@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_asset_count_user,sf.asset.count.user,sf.asset.count,group_asset_count_campaign_user,cru,"[(1, '=', 1)]"
+access_sf_asset_count_manager,sf.asset.count.manager,sf.asset.count,group_asset_count_campaign_manager,crud,"[(1, '=', 1)]"
