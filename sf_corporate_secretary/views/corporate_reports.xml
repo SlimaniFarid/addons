@@ -6,7 +6,6 @@
         <field name="model">sf.corporate.meeting</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_corporate_secretary.meeting_minutes_template</field>
-        <field name="report_file">sf_corporate_secretary.meeting_minutes_template</field>
         <field name="binding_model_id" ref="model_sf_corporate_meeting"/>
         <field name="binding_type">report</field>
     </record>
@@ -59,7 +58,6 @@
         <field name="model">sf.corporate.formality</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_corporate_secretary.formality_schedule_template</field>
-        <field name="report_file">sf_corporate_secretary.formality_schedule_template</field>
         <field name="binding_model_id" ref="model_sf_corporate_formality"/>
         <field name="binding_type">report</field>
     </record>

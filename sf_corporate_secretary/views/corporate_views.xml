@@ -6,12 +6,12 @@
         <field name="name">sf.corporate.org.tree</field>
         <field name="model">sf.corporate.org</field>
         <field name="arch" type="xml">
-            <tree string="Organ Bodies">
+            <list string="Organ Bodies">
                 <field name="name"/>
                 <field name="org_type"/>
                 <field name="chairperson_id"/>
                 <field name="notice_days"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -89,7 +89,7 @@
     <record id="action_corporate_org" model="ir.actions.act_window">
         <field name="name">Organ Bodies</field>
         <field name="res_model">sf.corporate.org</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_corporate_org_search"/>
     </record>
 
@@ -98,7 +98,7 @@
         <field name="name">sf.corporate.meeting.tree</field>
         <field name="model">sf.corporate.meeting</field>
         <field name="arch" type="xml">
-            <tree string="Meetings">
+            <list string="Meetings">
                 <field name="name"/>
                 <field name="org_id"/>
                 <field name="scheduled_date"/>
@@ -106,7 +106,7 @@
                 <field name="notice_sent"/>
                 <field name="convocation_state"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -158,14 +158,14 @@
                     <notebook>
                         <page string="Resolutions">
                             <field name="resolution_ids">
-                                <tree string="Resolutions" editable="bottom">
+                                <list string="Resolutions" editable="bottom">
                                     <field name="number"/>
                                     <field name="subject"/>
                                     <field name="vote_for"/>
                                     <field name="vote_against"/>
                                     <field name="vote_abstain"/>
                                     <field name="adopted"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Minutes (PV)">
@@ -236,7 +236,7 @@
     <record id="action_corporate_meeting" model="ir.actions.act_window">
         <field name="name">Meetings</field>
         <field name="res_model">sf.corporate.meeting</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_corporate_meeting_search"/>
     </record>
 
@@ -245,7 +245,7 @@
         <field name="name">sf.corporate.resolution.tree</field>
         <field name="model">sf.corporate.resolution</field>
         <field name="arch" type="xml">
-            <tree string="Resolutions">
+            <list string="Resolutions">
                 <field name="name"/>
                 <field name="meeting_id"/>
                 <field name="number"/>
@@ -254,7 +254,7 @@
                 <field name="vote_against"/>
                 <field name="vote_abstain"/>
                 <field name="adopted"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -342,7 +342,7 @@
     <record id="action_corporate_resolution" model="ir.actions.act_window">
         <field name="name">Resolutions</field>
         <field name="res_model">sf.corporate.resolution</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_corporate_resolution_search"/>
     </record>
 
@@ -351,14 +351,14 @@
         <field name="name">sf.corporate.legal.decision.tree</field>
         <field name="model">sf.corporate.legal.decision</field>
         <field name="arch" type="xml">
-            <tree string="Written Decisions">
+            <list string="Written Decisions">
                 <field name="name"/>
                 <field name="title"/>
                 <field name="decision_date"/>
                 <field name="signatory_id"/>
                 <field name="state"/>
                 <field name="filed_date"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -453,7 +453,7 @@
     <record id="action_corporate_legal_decision" model="ir.actions.act_window">
         <field name="name">Written Decisions</field>
         <field name="res_model">sf.corporate.legal.decision</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_corporate_decision_search"/>
     </record>
 
@@ -462,14 +462,14 @@
         <field name="name">sf.corporate.formality.tree</field>
         <field name="model">sf.corporate.formality</field>
         <field name="arch" type="xml">
-            <tree string="Formalities">
+            <list string="Formalities">
                 <field name="name"/>
                 <field name="formality_type"/>
                 <field name="due_date"/>
                 <field name="reminder_days"/>
                 <field name="done"/>
                 <field name="done_date"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -556,7 +556,7 @@
     <record id="action_corporate_formality" model="ir.actions.act_window">
         <field name="name">Formalities</field>
         <field name="res_model">sf.corporate.formality</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_corporate_formality_search"/>
     </record>
 

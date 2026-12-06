@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_corporate_org_user,sf.corporate.org.user,sf.corporate.org,group_corporate_user,cru,"[(1, '=', 1)]"
+access_corporate_org_manager,sf.corporate.org.manager,sf.corporate.org,group_corporate_manager,crud,"[(1, '=', 1)]"
+access_corporate_meeting_user,sf.corporate.meeting.user,sf.corporate.meeting,group_corporate_user,cru,"[(1, '=', 1)]"
+access_corporate_meeting_manager,sf.corporate.meeting.manager,sf.corporate.meeting,group_corporate_manager,crud,"[(1, '=', 1)]"
+access_corporate_resolution_user,sf.corporate.resolution.user,sf.corporate.resolution,group_corporate_user,cru,"[(1, '=', 1)]"
+access_corporate_resolution_manager,sf.corporate.resolution.manager,sf.corporate.resolution,group_corporate_manager,crud,"[(1, '=', 1)]"
+access_corporate_legal_decision_user,sf.corporate.legal.decision.user,sf.corporate.legal.decision,group_corporate_user,cru,"[(1, '=', 1)]"
+access_corporate_legal_decision_manager,sf.corporate.legal.decision.manager,sf.corporate.legal.decision,group_corporate_manager,crud,"[(1, '=', 1)]"
+access_corporate_formality_user,sf.corporate.formality.user,sf.corporate.formality,group_corporate_user,cru,"[(1, '=', 1)]"
+access_corporate_formality_manager,sf.corporate.formality.manager,sf.corporate.formality,group_corporate_manager,crud,"[(1, '=', 1)]"
