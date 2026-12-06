@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_courier_order_user,sf.courier.order.user,sf.courier.order,sf_courier_delivery.group_sf_courier_user,cru,"[(1, '=', 1)]"
+access_sf_courier_delivery_user,sf.courier.delivery.user,sf.courier.delivery,sf_courier_delivery.group_sf_courier_user,cru,"[(1, '=', 1)]"
+access_sf_courier_route_user,sf.courier.route.user,sf.courier.route,sf_courier_delivery.group_sf_courier_user,cru,"[(1, '=', 1)]"
+access_sf_courier_attempt_user,sf.courier.delivery.attempt.user,sf.courier.delivery.attempt,sf_courier_delivery.group_sf_courier_user,cru,"[(1, '=', 1)]"
+access_sf_courier_order_manager,sf.courier.order.manager,sf.courier.order,sf_courier_delivery.group_sf_courier_manager,crud,"[(1, '=', 1)]"
+access_sf_courier_delivery_manager,sf.courier.delivery.manager,sf.courier.delivery,sf_courier_delivery.group_sf_courier_manager,crud,"[(1, '=', 1)]"
+access_sf_courier_route_manager,sf.courier.route.manager,sf.courier.route,sf_courier_delivery.group_sf_courier_manager,crud,"[(1, '=', 1)]"
+access_sf_courier_attempt_manager,sf.courier.delivery.attempt.manager,sf.courier.delivery.attempt,sf_courier_delivery.group_sf_courier_manager,crud,"[(1, '=', 1)]"
