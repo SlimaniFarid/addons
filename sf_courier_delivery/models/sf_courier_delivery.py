@@ -50,11 +50,11 @@ class SfCourierDelivery(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             if not vals.get('name'):
-                vals['name'] = self.env['ir.sequence'].next_by_code('sf.courier.delivery')
+                vals['name'] = self.env['ir.sequence'].next_by_code('sf.courier.delivery') or '/'
             if vals.get('price') is None:
-                vals['price'] = float(self.env['ir.config_parameter'].sudo().get_param(
-                    'sf_courier_delivery.default_price', '0.0'
-                ))
+                vals['price'] = float((self.env['ir.config_parameter'].sudo().get_param('sf_courier_delivery.default_price', '0.0')
+                 if hasattr(self.env['ir.config_parameter'].sudo(), 'get_param')
+                 else self.env['ir.config_parameter'].sudo().get_str('sf_courier_delivery.default_price', '0.0')))
             if not vals.get('company_id') and vals.get('order_id'):
                 order = self.env['sf.courier.order'].browse(vals['order_id'])
                 vals['company_id'] = order.company_id.id

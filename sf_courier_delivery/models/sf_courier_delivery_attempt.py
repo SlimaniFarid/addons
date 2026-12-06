@@ -28,7 +28,7 @@ class SfCourierDeliveryAttempt(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             if not vals.get('name'):
-                vals['name'] = self.env['ir.sequence'].next_by_code('sf.courier.delivery.attempt')
+                vals['name'] = self.env['ir.sequence'].next_by_code('sf.courier.delivery.attempt') or '/'
             if not vals.get('company_id') and vals.get('delivery_id'):
                 delivery = self.env['sf.courier.delivery'].browse(vals['delivery_id'])
                 vals['company_id'] = delivery.company_id.id

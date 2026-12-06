@@ -7,15 +7,20 @@
             <field name="sequence">10</field>
         </record>
 
+
+        <record id="privilege_sf_courier" model="res.groups.privilege">
+            <field name="name">Courier</field>
+            <field name="category_id" ref="module_category_sf_courier"/>
+        </record>
         <record id="group_sf_courier_user" model="res.groups">
             <field name="name">Courier / User</field>
-            <field name="category_id" ref="module_category_sf_courier"/>
+            <field name="privilege_id" ref="privilege_sf_courier"/>
             <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
         </record>
 
         <record id="group_sf_courier_manager" model="res.groups">
             <field name="name">Courier / Manager</field>
-            <field name="category_id" ref="module_category_sf_courier"/>
+            <field name="privilege_id" ref="privilege_sf_courier"/>
             <field name="implied_ids" eval="[(4, ref('sf_courier_delivery.group_sf_courier_user'))]"/>
         </record>
 

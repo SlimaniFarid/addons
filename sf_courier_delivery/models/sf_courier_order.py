@@ -40,7 +40,7 @@ class SfCourierOrder(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             if not vals.get('name'):
-                vals['name'] = self.env['ir.sequence'].next_by_code('sf.courier.order')
+                vals['name'] = self.env['ir.sequence'].next_by_code('sf.courier.order') or '/'
         return super().create(vals_list)
 
     def action_confirm(self):
@@ -82,13 +82,16 @@ class SfCourierOrder(models.Model):
         delivered = self.delivery_ids.filtered(lambda d: d.state == 'delivered')
         if not delivered:
             raise UserError(_('There are no delivered deliveries to invoice.'))
-        account_id = self.env['ir.config_parameter'].sudo().get_param(
-            'sf_courier_delivery.revenue_account_id')
+        account_id = (self.env['ir.config_parameter'].sudo().get_param('sf_courier_delivery.revenue_account_id')
+         if hasattr(self.env['ir.config_parameter'].sudo(), 'get_param')
+         else self.env['ir.config_parameter'].sudo().get_str('sf_courier_delivery.revenue_account_id'))
         if not account_id:
-            account = self.env['account.account'].search([
-                ('account_type', '=', 'income'),
-                ('company_id', '=', self.company_id.id),
-            ], limit=1)
+            domain = [('account_type', '=', 'income')]
+            if 'company_ids' in self.env['account.account']._fields:
+                domain.append(('company_ids', 'in', self.company_id.id))
+            elif 'company_id' in self.env['account.account']._fields:
+                domain.append(('company_id', '=', self.company_id.id))
+            account = self.env['account.account'].search(domain, limit=1)
             account_id = account.id if account else False
         journal = self.env['account.journal'].search([
             ('company_id', '=', self.company_id.id),
