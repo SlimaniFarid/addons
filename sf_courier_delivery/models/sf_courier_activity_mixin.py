@@ -11,12 +11,11 @@ class SfCourierActivityMixin(models.AbstractModel):
         existing = self.activity_ids.filtered(
             lambda a: a.activity_type_id == todo_type
             and a.summary == subject
-            and not a.done
         )
         if existing:
             return existing[0]
         return self.activity_schedule(
-            todo_type,
+            activity_type_id=todo_type.id,
             summary=subject,
             note=note,
         )

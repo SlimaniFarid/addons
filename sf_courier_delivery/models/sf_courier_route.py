@@ -26,7 +26,7 @@ class SfCourierRoute(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             if not vals.get('name'):
-                vals['name'] = self.env['ir.sequence'].next_by_code('sf.courier.route')
+                vals['name'] = self.env['ir.sequence'].next_by_code('sf.courier.route') or '/'
         return super().create(vals_list)
 
     def action_plan(self):
@@ -63,7 +63,7 @@ class SfCourierRoute(models.Model):
         self.state = 'cancelled'
 
 # --- business booster (auto) ---
-class _Boost(models.Model):
+class _Boost(models.AbstractModel):
     _inherit = 'sf.courier.activity.mixin'
 
     active = fields.Boolean(string='Active', default=True)
@@ -81,7 +81,7 @@ class _Boost(models.Model):
 
 
 # --- wave_final ---
-class _RefreshBusiness(models.Model):
+class _RefreshBusiness(models.AbstractModel):
     _inherit = 'sf.courier.activity.mixin'
 
     def action_refresh_business(self):

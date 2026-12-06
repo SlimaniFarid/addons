@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
+import base64
 import uuid
 
+from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
@@ -11,6 +13,7 @@ class TestSfCourierDelivery(TransactionCase):
     def setUp(self):
         super().setUp()
         self.todo_type = self.env.ref('mail.mail_activity_data_todo')
+        self.env.user.groups_id = [(4, self.env.ref('sf_courier_delivery.group_sf_courier_manager').id)]
         self.courier = self.env['res.partner'].create({
             'name': 'Courier %s' % uuid.uuid4().hex[:6],
             'is_company': False,
@@ -43,7 +46,7 @@ class TestSfCourierDelivery(TransactionCase):
 
     def _pending_todos(self, record):
         return record.activity_ids.filtered(
-            lambda a: a.activity_type_id == self.todo_type and not a.done
+            lambda a: a.activity_type_id == self.todo_type
         )
 
     def test_sequences(self):
@@ -68,7 +71,7 @@ class TestSfCourierDelivery(TransactionCase):
         delivery.route_id = route.id
         delivery.action_start()
         self.assertEqual(delivery.state, 'in_transit')
-        delivery.write({'proof_type': 'signature', 'proof_signature': b'x'})
+        delivery.write({'proof_type': 'signature', 'proof_signature': base64.b64encode(b'proof')})
         delivery.action_deliver()
         self.assertEqual(delivery.state, 'delivered')
         self.assertTrue(delivery.delivery_date)
@@ -115,7 +118,7 @@ class TestSfCourierDelivery(TransactionCase):
         route = self._create_route()
         delivery.route_id = route.id
         delivery.action_start()
-        delivery.write({'proof_type': 'photo', 'proof_photo': b'x'})
+        delivery.write({'proof_type': 'photo', 'proof_photo': base64.b64encode(b'proof')})
         delivery.action_deliver()
         with self.assertRaises(UserError):
             delivery.write({'price': 99.0})
@@ -127,7 +130,7 @@ class TestSfCourierDelivery(TransactionCase):
         route = self._create_route()
         delivery.route_id = route.id
         delivery.action_start()
-        delivery.write({'proof_type': 'signature', 'proof_signature': b'x'})
+        delivery.write({'proof_type': 'signature', 'proof_signature': base64.b64encode(b'proof')})
         delivery.action_deliver()
         with self.assertRaises(UserError):
             delivery.action_cancel()
@@ -154,7 +157,7 @@ class TestSfCourierDelivery(TransactionCase):
         route.action_start()
         self.assertEqual(route.state, 'in_progress')
         self.assertEqual(delivery.state, 'in_transit')
-        delivery.write({'proof_type': 'signature', 'proof_signature': b'x'})
+        delivery.write({'proof_type': 'signature', 'proof_signature': base64.b64encode(b'proof')})
         delivery.action_deliver()
         route.action_done()
         self.assertEqual(route.state, 'done')
@@ -163,8 +166,9 @@ class TestSfCourierDelivery(TransactionCase):
         order = self._create_order()
         delivery = self._create_delivery(order)
         delivery.action_assign()
-        order.scheduled_to = fields.Datetime.now()
-        delivery.order_id.scheduled_to = fields.Datetime.now()
+        past = fields.Datetime.subtract(fields.Datetime.now(), hours=2)
+        order.scheduled_to = past
+        delivery.order_id.scheduled_to = past
         order._cron_daily_alerts()
         order._cron_daily_alerts()
         self.assertEqual(len(self._pending_todos(delivery)), 1)
@@ -190,7 +194,7 @@ class TestSfCourierDelivery(TransactionCase):
         route = self._create_route()
         delivery.route_id = route.id
         delivery.action_start()
-        delivery.write({'proof_type': 'signature', 'proof_signature': b'x'})
+        delivery.write({'proof_type': 'signature', 'proof_signature': base64.b64encode(b'proof')})
         delivery.action_deliver()
         order.action_invoice()
         self.assertTrue(order.invoice_id)
@@ -212,5 +216,5 @@ class TestSfCourierDelivery(TransactionCase):
             'groups_id': [(6, 0, [self.env.ref('sf_courier_delivery.group_sf_courier_user').id])],
             'company_ids': [(6, 0, [self.env.company.id])],
         })
-        self.assertTrue(order1.with_user(user).exists())
-        self.assertFalse(order2.with_user(user).exists())
+        self.assertTrue(self.env['sf.courier.order'].with_user(user).search([('id', '=', order1.id)]))
+        self.assertFalse(self.env['sf.courier.order'].with_user(user).search([('id', '=', order2.id)]))
