@@ -102,7 +102,7 @@ class TestCorporateSecretary(TransactionCase):
         user = self.env['res.users'].create({
             'name': 'Corporate User',
             'login': 'corporate_user',
-            'groups_id': [(4, self.env.ref('base.group_user').id),
+            'group_ids': [(4, self.env.ref('base.group_user').id),
                           (4, self.group_user.id)],
         })
         with self.assertRaises(UserError):
@@ -115,7 +115,7 @@ class TestCorporateSecretary(TransactionCase):
         manager = self.env['res.users'].create({
             'name': 'Corporate Manager',
             'login': 'corporate_manager',
-            'groups_id': [(4, self.env.ref('base.group_user').id),
+            'group_ids': [(4, self.env.ref('base.group_user').id),
                           (4, self.group_user.id),
                           (4, self.group_manager.id)],
         })
@@ -155,7 +155,7 @@ class TestCorporateSecretary(TransactionCase):
             'login': 'corp_company_a_user',
             'company_id': self.env.company.id,
             'company_ids': [(6, 0, [self.env.company.id])],
-            'groups_id': [(4, self.group_user.id)],
+            'group_ids': [(4, self.group_user.id)],
         })
         other = self.Formality.with_company(company_b).create({
             'formality_type': 'other',

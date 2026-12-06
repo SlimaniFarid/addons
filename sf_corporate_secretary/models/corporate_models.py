@@ -27,12 +27,13 @@ class CorporateOrg(models.Model):
                                  required=True)
     active = fields.Boolean(string='Active', default=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code('sf.corporate.org')
-            vals['name'] = 'ORG-%s' % seq
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                seq = self.env['ir.sequence'].next_by_code('sf.corporate.org')
+                vals['name'] = 'ORG-%s' % seq
+        return super().create(vals_list)
 
 
 class CorporateMeeting(models.Model):
@@ -87,13 +88,14 @@ class CorporateMeeting(models.Model):
         if self.org_id:
             self.company_id = self.org_id.company_id
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code(
-                'sf.corporate.meeting')
-            vals['name'] = 'MEE-%s' % seq
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                seq = self.env['ir.sequence'].next_by_code(
+                    'sf.corporate.meeting')
+                vals['name'] = 'MEE-%s' % seq
+        return super().create(vals_list)
 
     def action_start_meeting(self):
         self.ensure_one()
@@ -196,13 +198,14 @@ class CorporateResolution(models.Model):
         if self.meeting_id:
             self.company_id = self.meeting_id.company_id
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code(
-                'sf.corporate.resolution')
-            vals['name'] = 'RES-%s' % seq
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                seq = self.env['ir.sequence'].next_by_code(
+                    'sf.corporate.resolution')
+                vals['name'] = 'RES-%s' % seq
+        return super().create(vals_list)
 
 
 class CorporateLegalDecision(models.Model):
@@ -229,13 +232,14 @@ class CorporateLegalDecision(models.Model):
        index=True)
     filed_date = fields.Date(string='Filed date')
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code(
-                'sf.corporate.legal.decision')
-            vals['name'] = 'DEC-%s' % seq
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                seq = self.env['ir.sequence'].next_by_code(
+                    'sf.corporate.legal.decision')
+                vals['name'] = 'DEC-%s' % seq
+        return super().create(vals_list)
 
     def action_sign(self):
         self.ensure_one()
@@ -272,13 +276,14 @@ class CorporateFormality(models.Model):
     done = fields.Boolean(string='Done', default=False)
     done_date = fields.Date(string='Done date')
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code(
-                'sf.corporate.formality')
-            vals['name'] = 'FOR-%s' % seq
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                seq = self.env['ir.sequence'].next_by_code(
+                    'sf.corporate.formality')
+                vals['name'] = 'FOR-%s' % seq
+        return super().create(vals_list)
 
     def action_mark_done(self):
         self.ensure_one()
