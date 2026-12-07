@@ -30,7 +30,7 @@ class SfCustomer_feedback_analytics(models.Model):
         ('high', 'High'),
         ('medium', 'Medium'),
         ('low', 'Low'),
-        ], string='Priority', default=medium)
+        ], string='Priority', default='medium')
     currency_id = fields.Many2one(related='company_id.currency_id')
     state = fields.Selection([
         ('draft', 'Draft'),
