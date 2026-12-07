@@ -41,12 +41,12 @@ class CpqConfiguration(models.Model):
             cfg.adjustments = adj
             cfg.total_price = (base + adj) * cfg.quantity
 
-    @api.model
-    def create(self, vals):
-        cfg = super().create(vals)
-        cfg.name = self.env['ir.sequence'].next_by_code('sf.cpq.configuration') \
-            or 'CPQ/'
-        return cfg
+    @api.model_create_multi
+    def create(self, vals_list):
+        records = super().create(vals_list)
+        for cfg in records:
+            cfg.name = self.env['ir.sequence'].next_by_code('sf.cpq.configuration') or 'CPQ/'
+        return records
 
     def action_quote(self):
         """Generate a quotation from this configuration."""
