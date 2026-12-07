@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_customer_escalation_matrix_user,sf.customer_escalation_matrix.user,sf.customer_escalation_matrix,group_customer_escalation_matrix_user,cru,"[(1, '=', 1)]"
+access_sf_customer_escalation_matrix_manager,sf.customer_escalation_matrix.manager,sf.customer_escalation_matrix,group_customer_escalation_matrix_manager,crud,"[(1, '=', 1)]"
