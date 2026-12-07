@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_customer_expansion_tracker_user,sf.customer_expansion_tracker.user,sf.customer_expansion_tracker,group_customer_expansion_tracker_user,cru,"[(1, '=', 1)]"
+access_sf_customer_expansion_tracker_manager,sf.customer_expansion_tracker.manager,sf.customer_expansion_tracker,group_customer_expansion_tracker_manager,crud,"[(1, '=', 1)]"
