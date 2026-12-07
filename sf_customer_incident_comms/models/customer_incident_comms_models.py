@@ -18,7 +18,7 @@ class SfCustomerComm(models.Model):
         ('email', 'Email'),
         ('call', 'Call'),
         ('meeting', 'Meeting'),
-        ], string='Channel', default=email)
+        ], string='Channel', default='email')
     message_sent = fields.Html(string='Message Sent')
     sent_at = fields.Datetime(string='Sent At', default=fields.Datetime.now)
     customer_reaction = fields.Text(string='Customer Reaction')
