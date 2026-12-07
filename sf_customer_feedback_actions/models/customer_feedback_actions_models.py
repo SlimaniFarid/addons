@@ -19,7 +19,7 @@ class SfFeedbackAction(models.Model):
         ('meeting', 'Meeting'),
         ('complaint', 'Complaint'),
         ('review', 'Review'),
-        ], string='Source', required=True, default=meeting)
+        ], string='Source', required=True, default='meeting')
     action = fields.Text(string='Action Committed', required=True)
     owner_id = fields.Many2one('res.users', string='Owner')
     due_date = fields.Date(string='Due Date')
