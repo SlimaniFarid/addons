@@ -34,7 +34,7 @@ No configuration needed.
     'price': 11.95,
     'currency': 'EUR',
     'depends': ['base', 'sale', 'mail'],
-    'data': ['security/ir.model.access.csv', 'security/cob_security.xml', 'data/cob_data.xml', 'views/cob_views.xml'],
+    'data': ['security/cob_security.xml', 'security/ir.model.access.csv', 'data/cob_data.xml', 'views/cob_views.xml'],
     'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
