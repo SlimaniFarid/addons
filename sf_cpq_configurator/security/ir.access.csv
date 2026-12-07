@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_cpq_attribute_user,sf.cpq.attribute.user,sf.cpq.attribute,group_cpq_user,ru,"[(1, '=', 1)]"
+access_cpq_attribute_manager,sf.cpq.attribute.manager,sf.cpq.attribute,group_cpq_manager,crud,"[(1, '=', 1)]"
+access_cpq_option_user,sf.cpq.option.user,sf.cpq.option,group_cpq_user,ru,"[(1, '=', 1)]"
+access_cpq_option_manager,sf.cpq.option.manager,sf.cpq.option,group_cpq_manager,crud,"[(1, '=', 1)]"
+access_cpq_configurator_user,sf.cpq.configurator.user,sf.cpq.configurator,group_cpq_user,ru,"[(1, '=', 1)]"
+access_cpq_configurator_manager,sf.cpq.configurator.manager,sf.cpq.configurator,group_cpq_manager,crud,"[(1, '=', 1)]"
+access_cpq_configuration_user,sf.cpq.configuration.user,sf.cpq.configuration,group_cpq_user,cru,"[(1, '=', 1)]"
+access_cpq_configuration_manager,sf.cpq.configuration.manager,sf.cpq.configuration,group_cpq_manager,crud,"[(1, '=', 1)]"

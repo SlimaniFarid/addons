@@ -1,6 +1,6 @@
 {
     'name': 'CPQ for Custom Products',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0',
     'category': 'Sales',
     'summary': 'Configure custom products, compute prices and generate quotes',
     'description': """
@@ -19,7 +19,7 @@ fully integrated with your existing data.
 
 * One-click workflow from draft to done
 * Kanban view for instant visual overview
-* Smart filters (My records, To-do) to save time daily
+* Smart filters (My records, To-do) save time daily
 * Overdue detection highlights urgent items automatically
 * Responsible user assignment with full tracking
 
@@ -30,14 +30,13 @@ No configuration needed.
 
 """,
     'author': 'Ethan Miller',
-    'support': 'tech5262@gmail.com',
     'license': 'OPL-1',
     'price': 17.95,
     'currency': 'EUR',
     'depends': ['base', 'sale', 'product', 'mail'],
-    'data': ['security/cpq_security.xml', 'security/ir.model.access.csv', 'data/cpq_data.xml', 'views/cpq_menus.xml', 'views/cpq_views.xml'],
+    'data': ['security/cpq_security.xml', 'security/ir.access.csv', 'data/cpq_data.xml', 'views/cpq_views.xml'],
+    'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
     'auto_install': False,
-    'images': ['static/description/banner.png'],
 }

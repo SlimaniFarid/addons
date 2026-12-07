@@ -17,7 +17,7 @@ class CpqConfigurator(models.Model):
                                         string='Configurations')
     active = fields.Boolean(string='Active', default=True)
 
-    _sql_constraints = [
-        ('product_uniq', 'unique(product_id)',
-         'A configurator already exists for this product.'),
-    ]
+    _product_uniq = models.Constraint(
+        'unique(product_id)',
+        'A configurator already exists for this product.',
+    )

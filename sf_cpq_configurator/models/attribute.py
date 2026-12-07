@@ -16,6 +16,7 @@ class CpqAttribute(models.Model):
                                  string='Options')
     active = fields.Boolean(string='Active', default=True)
 
-    _sql_constraints = [
-        ('name_uniq', 'unique(name)', 'Attribute name must be unique.'),
-    ]
+    _name_uniq = models.Constraint(
+        'unique(name)',
+        'Attribute name must be unique.',
+    )
