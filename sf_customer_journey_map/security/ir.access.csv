@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_customer_journey_map_user,sf.customer_journey_map.user,sf.customer_journey_map,group_customer_journey_map_user,cru,"[(1, '=', 1)]"
+access_sf_customer_journey_map_manager,sf.customer_journey_map.manager,sf.customer_journey_map,group_customer_journey_map_manager,crud,"[(1, '=', 1)]"
