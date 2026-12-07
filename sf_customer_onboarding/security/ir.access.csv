@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_cob_template_user,sf.cob.template.user,sf.cob.template,group_sf_cob_user,cru,"[(1, '=', 1)]"
+access_sf_cob_template_manager,sf.cob.template.manager,sf.cob.template,group_sf_cob_manager,crud,"[(1, '=', 1)]"
+access_sf_cob_step_user,sf.cob.template.step.user,sf.cob.template.step,group_sf_cob_user,cru,"[(1, '=', 1)]"
+access_sf_cob_step_manager,sf.cob.template.step.manager,sf.cob.template.step,group_sf_cob_manager,crud,"[(1, '=', 1)]"
+access_sf_cob_user,sf.customer.onboarding.user,sf.customer.onboarding,group_sf_cob_user,cru,"[(1, '=', 1)]"
+access_sf_cob_manager,sf.customer.onboarding.manager,sf.customer.onboarding,group_sf_cob_manager,crud,"[(1, '=', 1)]"
+access_sf_cob_task_user,sf.customer.onboarding.task.user,sf.customer.onboarding.task,group_sf_cob_user,cru,"[(1, '=', 1)]"
+access_sf_cob_task_manager,sf.customer.onboarding.task.manager,sf.customer.onboarding.task,group_sf_cob_manager,crud,"[(1, '=', 1)]"
