@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_ci_policy_user,sf.ci.policy.user,sf.ci.policy,group_sf_ci_user,cru,"[(1, '=', 1)]"
+access_sf_ci_policy_manager,sf.ci.policy.manager,sf.ci.policy,group_sf_ci_manager,crud,"[(1, '=', 1)]"
+access_sf_ci_buyer_user,sf.ci.buyer.user,sf.ci.buyer,group_sf_ci_user,cru,"[(1, '=', 1)]"
+access_sf_ci_buyer_manager,sf.ci.buyer.manager,sf.ci.buyer,group_sf_ci_manager,crud,"[(1, '=', 1)]"
+access_sf_ci_claim_user,sf.ci.claim.user,sf.ci.claim,group_sf_ci_user,cru,"[(1, '=', 1)]"
+access_sf_ci_claim_manager,sf.ci.claim.manager,sf.ci.claim,group_sf_ci_manager,crud,"[(1, '=', 1)]"
