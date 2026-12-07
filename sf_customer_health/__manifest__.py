@@ -34,7 +34,7 @@ No configuration needed.
     'price': 11.95,
     'currency': 'EUR',
     'depends': ['base', 'sale', 'account', 'mail'],
-    'data': ['security/ir.model.access.csv', 'security/ch_security.xml', 'data/ch_data.xml', 'views/ch_views.xml'],
+    'data': ['security/ch_security.xml', 'security/ir.model.access.csv', 'data/ch_data.xml', 'views/ch_views.xml'],
     'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
