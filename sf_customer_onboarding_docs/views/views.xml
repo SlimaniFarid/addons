@@ -73,6 +73,17 @@
             </kanban>
         </field>
     </record>
+    <record id="view_sf_customer_doc_req_pivot" model="ir.ui.view">
+        <field name="name">sf.customer.doc.req.pivot</field>
+        <field name="model">sf.customer.doc.req</field>
+        <field name="arch" type="xml">
+            <pivot string="Documents by Partner and Status">
+                <field name="partner_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="needed_for" type="row"/>
+            </pivot>
+        </field>
+    </record>
     <menuitem id="menu_sf_customer_doc_req_root" name="Customer Document Collection" sequence="9"
               web_icon="sf_customer_onboarding_docs,static/description/icon.png"/>
     <menuitem id="menu_sf_customer_doc_req_main" name="Records"

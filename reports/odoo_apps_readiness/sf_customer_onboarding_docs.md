@@ -21,6 +21,7 @@
 - `static/description/main_screenshot.png`
 - `static/description/screenshot_01.png`
 - `static/description/screenshot_02.png`
+- `static/description/screenshot_03.png` (additional state/record view)
 - `static/description/index.html` (requested structure)
 - `static/description/icon.png`
 - `static/description/banner.png`
