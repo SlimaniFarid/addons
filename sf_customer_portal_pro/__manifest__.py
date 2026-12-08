@@ -1,6 +1,6 @@
 {
     'name': 'Customer Self-Service Portal Pro',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0',
     'category': 'Website',
     'summary': 'B2B/B2C portal: invoices, payments, subscriptions, returns, tickets, documents',
     'description': """
@@ -19,7 +19,7 @@ fully integrated with your existing data.
 
 * One-click workflow from draft to done
 * Kanban view for instant visual overview
-* Smart filters (My records, To-do) to save time daily
+* Smart filters (My records, To-do) save time daily
 * Overdue detection highlights urgent items automatically
 * Responsible user assignment with full tracking
 
@@ -30,14 +30,13 @@ No configuration needed.
 
 """,
     'author': 'Ethan Miller',
-    'support': 'tech5262@gmail.com',
     'license': 'OPL-1',
     'price': 25.95,
     'currency': 'EUR',
-    'depends': ['base', 'website', 'sale', 'account', 'portal', 'payment'],
-    'data': ['security/ir.model.access.csv', 'security/portal_rules.xml', 'views/portal_menus.xml', 'views/portal_templates.xml', 'data/portal_data.xml'],
+    'depends': ['base', 'website', 'sale', 'account', 'portal', 'payment', 'crm'],
+    'data': ['security/sf_customer_portal_pro_security.xml', 'security/ir.model.access.csv', 'views/portal_menus.xml', 'data/portal_data.xml'],
+    'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
     'auto_install': False,
-    'images': ['static/description/banner.png'],
 }
