@@ -3,7 +3,7 @@
 
     <menuitem id="menu_employee_loans_root"
               name="Employee Loans"
-              parent="hr.menu_human_resources"
+              parent="hr.menu_hr_root"
               sequence="95"/>
 
     <menuitem id="menu_employee_loans"

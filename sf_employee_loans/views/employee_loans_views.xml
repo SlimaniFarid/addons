@@ -59,13 +59,13 @@
                     <notebook>
                         <page string="Repayment Schedule">
                             <field name="lines" context="{'tree_view_ref': 'employee_loan_line_view_tree'}">
-                                <tree string="Repayment Lines" editable="bottom">
+                                <list string="Repayment Lines" editable="bottom">
                                     <field name="sequence"/>
                                     <field name="due_date"/>
                                     <field name="amount"/>
                                     <field name="state"/>
                                     <field name="paid_date"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Notes">
@@ -85,7 +85,7 @@
         <field name="name">sf.employee.loan.tree</field>
         <field name="model">sf.employee.loan</field>
         <field name="arch" type="xml">
-            <tree string="Employee Loans">
+            <list string="Employee Loans">
                 <field name="employee_id"/>
                 <field name="loan_type"/>
                 <field name="amount"/>
@@ -93,7 +93,7 @@
                 <field name="monthly_amount"/>
                 <field name="balance_due"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -125,12 +125,12 @@
         <field name="name">sf.employee.loan.line.tree</field>
         <field name="model">sf.employee.loan.line</field>
         <field name="arch" type="xml">
-            <tree string="Repayment Lines">
+            <list string="Repayment Lines">
                 <field name="due_date"/>
                 <field name="amount"/>
                 <field name="state"/>
                 <field name="paid_date"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -139,13 +139,13 @@
         <field name="name">sf.employee.loan.line.global.tree</field>
         <field name="model">sf.employee.loan.line</field>
         <field name="arch" type="xml">
-            <tree string="Repayment Schedule">
+            <list string="Repayment Schedule">
                 <field name="loan_id"/>
                 <field name="due_date"/>
                 <field name="amount"/>
                 <field name="state"/>
                 <field name="paid_date"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -159,13 +159,13 @@
                 <notebook position="inside">
                     <page string="Loans" name="employee_loans">
                         <field name="sf_loan_ids" context="{'tree_view_ref': 'employee_loan_view_tree'}">
-                            <tree string="Loans">
+                            <list string="Loans">
                                 <field name="loan_type"/>
                                 <field name="amount"/>
                                 <field name="duration_months"/>
                                 <field name="balance_due"/>
                                 <field name="state"/>
-                            </tree>
+                            </list>
                         </field>
                     </page>
                 </notebook>
@@ -177,15 +177,37 @@
     <record id="action_employee_loan" model="ir.actions.act_window">
         <field name="name">Employee Loans</field>
         <field name="res_model">sf.employee.loan</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">kanban,list,form</field>
         <field name="search_view_id" ref="employee_loan_view_search"/>
     </record>
 
     <record id="action_employee_loan_line" model="ir.actions.act_window">
         <field name="name">Repayment Schedule</field>
         <field name="res_model">sf.employee.loan.line</field>
-        <field name="view_mode">tree</field>
+        <field name="view_mode">list</field>
         <field name="view_id" ref="employee_loan_line_view_global_tree"/>
+    </record>
+
+    <record id="view_employee_loan_kanban" model="ir.ui.view">
+        <field name="name">sf.employee.loan.kanban</field>
+        <field name="model">sf.employee.loan</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_view" group_by="state">
+                <field name="employee_id"/>
+                <field name="state"/>
+                <field name="amount"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong><field name="employee_id"/></strong>
+                                <div><field name="amount"/></div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
     </record>
 
 </odoo>
