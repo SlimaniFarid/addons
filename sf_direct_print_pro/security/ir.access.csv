@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_print_printer_user,print.printer.user,print.printer,base.group_user,r,"[(1, '=', 1)]"
+access_print_printer_mgr,print.printer.mgr,print.printer,base.group_system,crud,"[(1, '=', 1)]"
+access_print_profile_user,print.profile.user,print.profile,base.group_user,r,"[(1, '=', 1)]"
+access_print_profile_mgr,print.profile.mgr,print.profile,base.group_system,crud,"[(1, '=', 1)]"
+access_print_job_user,print.job.user,print.job,base.group_user,r,"[(1, '=', 1)]"
+access_print_job_mgr,print.job.mgr,print.job,base.group_system,crud,"[(1, '=', 1)]"
