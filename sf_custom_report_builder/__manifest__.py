@@ -34,7 +34,7 @@ No configuration needed.
     'price': 17.95,
     'currency': 'EUR',
     'depends': ['base', 'sale', 'account', 'stock', 'purchase'],
-    'data': ['security/ir.model.access.csv', 'views/report_menus.xml', 'data/report_data.xml'],
+    'data': ['security/sf_custom_report_builder_security.xml', 'security/ir.model.access.csv', 'views/report_menus.xml', 'data/report_data.xml'],
     'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,

@@ -31,7 +31,7 @@ class ReportTemplate(models.Model):
     sequence = fields.Integer(default=10)
     active = fields.Boolean(default=True)
 
-    model_id = fields.Many2one('ir.model', string='Applicable Model', required=True)
+    model_id = fields.Many2one('ir.model', string='Applicable Model', required=True, ondelete='cascade')
     report_name = fields.Char(string='Report Name (QWeb)', required=True)
     description = fields.Text(string='Description')
 
