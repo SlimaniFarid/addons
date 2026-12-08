@@ -3,7 +3,7 @@
     <record id="action_sf_project_lessons_learned" model="ir.actions.act_window">
         <field name="name">Project Lessons Learned</field>
         <field name="res_model">sf.project_lessons_learned</field>
-        <field name="view_mode">list,kanban,form</field>
+        <field name="view_mode">list,form,kanban</field>
     </record>
     <record id="view_sf_project_lessons_learned_form" model="ir.ui.view">
         <field name="name">sf.project_lessons_learned.form</field>
@@ -11,44 +11,29 @@
         <field name="arch" type="xml">
             <form string="Project Lessons Learned">
                 <header>
-                    <button name="action_submitted" type="object" string="Submit"
-                            class="btn-primary" invisible="state != 'draft'"/>
-                    <button name="action_done" type="object" string="Mark Done"
-                            class="btn-primary" invisible="state != 'submitted'"/>
+                    <button name="action_submitted" type="object" string="Submitted"
+                            class="btn-primary"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,submitted,done"/>
                 </header>
                 <sheet>
-                    <field name="is_overdue" invisible="1"/>
-                    <div class="alert alert-danger" role="alert" invisible="not is_overdue">
-                        This review is overdue: the deadline has passed and it is not done yet.
-                    </div>
                     <div class="oe_title">
                         <h1><field name="name" readonly="1"/></h1>
                     </div>
                     <group>
                         <group>
-                            <field name="project_id"/>
+                            <field name="project_name"/>
                             <field name="phase"/>
-                            <field name="user_id"/>
-                        </group>
-                        <group>
-                            <field name="company_id"/>
-                            <field name="date_deadline"/>
+                        <field name="went_well"/>
+                        <field name="to_improve"/>
+                        <field name="recommendations"/>
                         </group>
                     </group>
-                    <notebook>
-                        <page string="What Went Well">
-                            <field name="went_well"/>
-                        </page>
-                        <page string="What to Improve">
-                            <field name="to_improve"/>
-                        </page>
-                        <page string="Recommendations">
-                            <field name="recommendations"/>
-                        </page>
-                    </notebook>
                 </sheet>
-                <chatter/>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>
@@ -56,13 +41,12 @@
         <field name="name">sf.project_lessons_learned.list</field>
         <field name="model">sf.project_lessons_learned</field>
         <field name="arch" type="xml">
-            <list string="Project Lessons Learned" sample="1" decoration-danger="is_overdue">
-                <field name="is_overdue" column_invisible="1"/>
-                <field name="name"/>
-                <field name="project_id"/>
+            <list string="Project Lessons Learned" sample="1">
+                <field name="project_name"/>
                 <field name="phase"/>
-                <field name="user_id"/>
-                <field name="date_deadline"/>
+                <field name="went_well"/>
+                <field name="to_improve"/>
+                <field name="recommendations"/>
                 <field name="state" widget="badge"
                        decoration-success="state == 'done'"
                        decoration-info="state in ('submitted','approved')"/>
@@ -76,18 +60,11 @@
             <kanban class="o_kanban_view" group_by="state">
                 <field name="name"/>
                 <field name="state"/>
-                <field name="project_id"/>
-                <field name="user_id"/>
-                <field name="date_deadline"/>
-                <field name="is_overdue"/>
                 <templates>
                     <t t-name="kanban-box">
                         <div class="oe_kanban_global_click">
                             <div class="oe_kanban_details">
                                 <strong><field name="name"/></strong>
-                                <div><field name="project_id"/></div>
-                                <div><field name="user_id"/></div>
-                                <div><field name="date_deadline"/></div>
                             </div>
                         </div>
                     </t>
@@ -95,34 +72,10 @@
             </kanban>
         </field>
     </record>
-    <record id="view_sf_project_lessons_learned_search" model="ir.ui.view">
-        <field name="name">sf.project_lessons_learned.search</field>
-        <field name="model">sf.project_lessons_learned</field>
-        <field name="arch" type="xml">
-            <search>
-                <field name="project_id"/>
-                <field name="user_id"/>
-                <field name="date_deadline"/>
-                <filter string="My Records" name="my" domain="[('user_id', '=', uid)]"/>
-                <filter string="To-do" name="todo" domain="[('state', 'in', ('draft', 'submitted'))]"/>
-                <filter string="Overdue" name="overdue" domain="[('is_overdue', '=', True)]"/>
-                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
-                <separator/>
-                <group>
-                    <filter string="Project" name="gb_project" context="{'group_by': 'project_id'}"/>
-                    <filter string="Responsible" name="gb_user" context="{'group_by': 'user_id'}"/>
-                    <filter string="Status" name="gb_state" context="{'group_by': 'state'}"/>
-                </group>
-            </search>
-        </field>
-    </record>
-    <!-- Single entry point, hosted inside the Project app -->
-    <menuitem id="menu_sf_project_lessons_learned_root" name="Lessons Learned"
-              parent="project.menu_main_pm" action="action_sf_project_lessons_learned" sequence="30"/>
-    <!-- Hide the former standalone "Records" menu (kept for smooth upgrade) -->
-    <record id="menu_sf_project_lessons_learned_main" model="ir.ui.menu">
-        <field name="active" eval="False"/>
-    </record>
+    <menuitem id="menu_sf_project_lessons_learned_root" name="Project Lessons Learned" sequence="6"
+              web_icon="sf_project_lessons_learned,static/description/icon.png"/>
+    <menuitem id="menu_sf_project_lessons_learned_main" name="Records"
+              parent="menu_sf_project_lessons_learned_root" action="action_sf_project_lessons_learned" sequence="10"/>
 
     <record id="wave_final_sf_project_lessons_learned" model="ir.actions.server">
         <field name="name">Refresh Business Data</field>

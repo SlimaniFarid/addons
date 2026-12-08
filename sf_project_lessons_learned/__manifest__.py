@@ -1,7 +1,7 @@
 {
     'name': 'Project Lessons Learned',
-    'version': '19.0.1.0.1',
-    'category': 'Project',
+    'version': '20.0.1.0.0',
+    'category': 'Sales/Sales',
     'summary': 'Capture lessons learned per project: what went well, what to improve, recommendations.',
     'description': """
 Project Lessons Learned
@@ -19,7 +19,7 @@ fully integrated with your existing data.
 
 * One-click workflow from draft to done
 * Kanban view for instant visual overview
-* Smart filters (My records, To-do) to save time daily
+* Smart filters (My records, To-do) save time daily
 * Overdue detection highlights urgent items automatically
 * Responsible user assignment with full tracking
 
@@ -30,14 +30,13 @@ No configuration needed.
 
 """,
     'author': 'Ethan Miller',
-    'support': 'tech5262@gmail.com',
     'license': 'OPL-1',
-    'price': 6.95,
+    'price': 11.95,
     'currency': 'EUR',
-    'depends': ['base', 'mail', 'project'],
-    'data': ['security/security.xml', 'security/ir.model.access.csv', 'data/data.xml', 'views/views.xml'],
+    'depends': ['base', 'sale', 'mail'],
+    'data': ['security/security.xml', 'security/ir.access.csv', 'data/data.xml', 'views/views.xml'],
+    'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
     'auto_install': False,
-    'images': ['static/description/banner.png'],
 }
