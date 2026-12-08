@@ -34,7 +34,7 @@ No configuration needed.
     'price': 29.95,
     'currency': 'EUR',
     'depends': ['base', 'account', 'mail'],
-    'data': ['security/debt_security.xml', 'security/ir.model.access.csv', 'data/debt_data.xml', 'views/debt_menus.xml', 'views/debt_views.xml'],
+    'data': ['security/debt_security.xml', 'security/ir.model.access.csv', 'data/debt_data.xml', 'views/debt_views.xml', 'views/debt_menus.xml'],
     'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
