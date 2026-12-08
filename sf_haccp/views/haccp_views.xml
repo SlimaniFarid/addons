@@ -6,11 +6,11 @@
         <field name="name">sf.haccp.site.tree</field>
         <field name="model">sf.haccp.site</field>
         <field name="arch" type="xml">
-            <tree string="HACCP Sites">
+            <list string="HACCP Sites">
                 <field name="name"/>
                 <field name="address"/>
                 <field name="manager_id"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -34,40 +34,40 @@
                     <notebook>
                         <page string="Plans">
                             <field name="plan_ids" readonly="1">
-                                <tree string="Plans">
+                                <list string="Plans">
                                     <field name="name"/>
                                     <field name="process"/>
                                     <field name="version"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Prerequisites">
                             <field name="prerequisite_ids" readonly="1">
-                                <tree string="Prerequisites">
+                                <list string="Prerequisites">
                                     <field name="name"/>
                                     <field name="category"/>
                                     <field name="status"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Checks">
                             <field name="check_ids" readonly="1">
-                                <tree string="Checks">
+                                <list string="Checks">
                                     <field name="name"/>
                                     <field name="check_type"/>
                                     <field name="result"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Nonconformities">
                             <field name="nonconformity_ids" readonly="1">
-                                <tree string="Nonconformities">
+                                <list string="Nonconformities">
                                     <field name="name"/>
                                     <field name="severity"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -95,7 +95,7 @@
     <record id="action_haccp_site" model="ir.actions.act_window">
         <field name="name">Sites</field>
         <field name="res_model">sf.haccp.site</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_haccp_site_search"/>
     </record>
 
@@ -104,13 +104,13 @@
         <field name="name">sf.haccp.plan.tree</field>
         <field name="model">sf.haccp.plan</field>
         <field name="arch" type="xml">
-            <tree string="HACCP Plans">
+            <list string="HACCP Plans">
                 <field name="name"/>
                 <field name="site_id"/>
                 <field name="process"/>
                 <field name="version"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -143,7 +143,7 @@
                     <notebook>
                         <page string="Steps">
                             <field name="step_ids">
-                                <tree string="Steps" editable="bottom">
+                                <list string="Steps" editable="bottom">
                                     <field name="sequence"/>
                                     <field name="name"/>
                                     <field name="hazard"/>
@@ -151,7 +151,7 @@
                                     <field name="critical_limit"/>
                                     <field name="monitoring"/>
                                     <field name="corrective"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -183,7 +183,7 @@
     <record id="action_haccp_plan" model="ir.actions.act_window">
         <field name="name">HACCP Plans</field>
         <field name="res_model">sf.haccp.plan</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_haccp_plan_search"/>
     </record>
 
@@ -192,14 +192,14 @@
         <field name="name">sf.haccp.step.tree</field>
         <field name="model">sf.haccp.step</field>
         <field name="arch" type="xml">
-            <tree string="HACCP Steps">
+            <list string="HACCP Steps">
                 <field name="plan_id"/>
                 <field name="sequence"/>
                 <field name="name"/>
                 <field name="hazard"/>
                 <field name="is_ccp"/>
                 <field name="critical_limit"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -234,7 +234,7 @@
     <record id="action_haccp_step" model="ir.actions.act_window">
         <field name="name">HACCP Steps</field>
         <field name="res_model">sf.haccp.step</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
     </record>
 
     <!-- ============ PREREQUISITE ============ -->
@@ -242,12 +242,12 @@
         <field name="name">sf.haccp.prerequisite.tree</field>
         <field name="model">sf.haccp.prerequisite</field>
         <field name="arch" type="xml">
-            <tree string="Prerequisites">
+            <list string="Prerequisites">
                 <field name="name"/>
                 <field name="site_id"/>
                 <field name="category"/>
                 <field name="status"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -294,7 +294,7 @@
     <record id="action_haccp_prerequisite" model="ir.actions.act_window">
         <field name="name">Prerequisites</field>
         <field name="res_model">sf.haccp.prerequisite</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_haccp_prerequisite_search"/>
     </record>
 
@@ -303,7 +303,7 @@
         <field name="name">sf.haccp.check.tree</field>
         <field name="model">sf.haccp.check</field>
         <field name="arch" type="xml">
-            <tree string="HACCP Checks">
+            <list string="HACCP Checks">
                 <field name="name"/>
                 <field name="site_id"/>
                 <field name="check_type"/>
@@ -312,7 +312,7 @@
                 <field name="state"/>
                 <field name="control_date"/>
                 <field name="operator_id"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -358,12 +358,12 @@
                     <notebook>
                         <page string="Nonconformities">
                             <field name="nonconformity_ids" readonly="1">
-                                <tree string="Nonconformities">
+                                <list string="Nonconformities">
                                     <field name="name"/>
                                     <field name="severity"/>
                                     <field name="state"/>
                                     <field name="due_date"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -429,7 +429,7 @@
     <record id="action_haccp_check" model="ir.actions.act_window">
         <field name="name">Checks</field>
         <field name="res_model">sf.haccp.check</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_haccp_check_search"/>
     </record>
 
@@ -438,14 +438,14 @@
         <field name="name">sf.haccp.nonconformity.tree</field>
         <field name="model">sf.haccp.nonconformity</field>
         <field name="arch" type="xml">
-            <tree string="Nonconformities">
+            <list string="Nonconformities">
                 <field name="name"/>
                 <field name="site_id"/>
                 <field name="check_id"/>
                 <field name="severity"/>
                 <field name="state"/>
                 <field name="due_date"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -516,7 +516,7 @@
     <record id="action_haccp_nonconformity" model="ir.actions.act_window">
         <field name="name">Nonconformities</field>
         <field name="res_model">sf.haccp.nonconformity</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_haccp_nonconformity_search"/>
     </record>
 
@@ -550,14 +550,5 @@
         <field name="res_model">sf.haccp.check</field>
         <field name="view_mode">graph,pivot</field>
         <field name="view_ids" eval="[(5, 0), (0, 0, {'view_mode': 'graph', 'view_id': ref('view_haccp_dashboard_graph')}), (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_haccp_dashboard_pivot')})]"/>
-    </record>
-
-
-    <record id="wave_final_sf_haccp" model="ir.actions.server">
-        <field name="name">Refresh Business Data</field>
-        <field name="model_id" ref="model_sf_haccp_site"/>
-        <field name="binding_model_id" ref="model_sf_haccp_site"/>
-        <field name="state">code</field>
-        <field name="code">records.action_refresh_business()</field>
     </record>
 </odoo>

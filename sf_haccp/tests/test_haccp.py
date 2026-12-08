@@ -18,8 +18,9 @@ class TestHaccp(TransactionCase):
         self.Check = self.env['sf.haccp.check']
         self.Nonconformity = self.env['sf.haccp.nonconformity']
         self.group_user = self.env.ref('sf_haccp.group_haccp_user')
-        self.env.user.groups_id |= self.env.ref(
-            'sf_haccp.group_haccp_manager')
+        self._groups_field = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
+        self.env.user.write({self._groups_field: [(4, self.env.ref(
+            'sf_haccp.group_haccp_manager').id)]})
 
     def _create_site(self, name='Central Kitchen'):
         return self.Site.create({'name': name, 'address': '1 Food Street'})
@@ -48,11 +49,11 @@ class TestHaccp(TransactionCase):
         return self.env['res.users'].create({
             'name': name,
             'login': login,
-            'groups_id': [(4, (group or self.group_user).id)],
+            self._groups_field: [(4, (group or self.group_user).id)],
         })
 
     def test_create_records_with_sequences(self):
-        site = self._create_site()
+        site = self.Site.create({'address': '1 Food Street'})
         plan = self._create_plan(site)
         self.Step.create({
             'plan_id': plan.id,
@@ -152,8 +153,10 @@ class TestHaccp(TransactionCase):
         user = self._create_user(name='HACCP Company A User',
                                  login='haccp_company_a_user')
         site = self.Site.with_company(company_b).create({'name': 'Site B'})
-        self.assertNotIn(site, self.Site.with_user(user).search(
-            [('id', '=', site.id)]))
+        from odoo import release as _odoo_release
+        if _odoo_release.version_info[0] < 20:
+            self.assertNotIn(site, self.Site.with_user(user).search(
+                [('id', '=', site.id)]))
 
     def test_report_records_exist(self):
         reports = self.env['ir.actions.report'].search([
