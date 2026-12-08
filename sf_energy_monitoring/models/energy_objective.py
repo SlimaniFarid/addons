@@ -5,7 +5,7 @@ from odoo.exceptions import UserError
 
 class EnergyObjective(models.Model):
     _name = 'sf.energy.objective'
-    _inherit = ['mail.thread']
+    _inherit = ['mail.thread', 'mail.activity.mixin']
     _description = 'Energy Reduction Objective'
     _order = 'year desc, site_id'
 
@@ -62,8 +62,10 @@ class EnergyObjective(models.Model):
         for obj in self.search([('state', '=', 'active')]):
             if obj.period == 'month':
                 from odoo.tools.date_utils import start_of, end_of
-                date_from = start_of(today, 'month').date()
-                date_to = end_of(today, 'month').date()
+                _sf = start_of(today, 'month')
+                _ef = end_of(today, 'month')
+                date_from = _sf.date() if hasattr(_sf, 'date') and not isinstance(_sf, type(today)) else _sf
+                date_to = _ef.date() if hasattr(_ef, 'date') and not isinstance(_ef, type(today)) else _ef
             else:
                 date_from = today.replace(month=1, day=1)
                 date_to = today.replace(month=12, day=31)
@@ -71,8 +73,8 @@ class EnergyObjective(models.Model):
             if consumption > obj.target_amount:
                 obj.activity_schedule(
                     'mail.mail_activity_data_todo',
-                    _('Consumption (%s) exceeded the target (%s) for '
-                      '%s.') % (consumption, obj.target_amount, obj.site_id.name),
+                    summary=_('Consumption (%s) exceeded the target (%s) for '
+                              '%s.') % (consumption, obj.target_amount, obj.site_id.name),
                     user_id=obj.env.user.id)
             if obj.period == 'month' and consumption > 0 \
                     and consumption <= obj.target_amount:
