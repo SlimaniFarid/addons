@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_report_template_user,report.template.user,report.template,base.group_user,r,"[(1, '=', 1)]"
+access_report_template_mgr,report.template.mgr,report.template,base.group_system,crud,"[(1, '=', 1)]"
+access_report_block_user,report.block.user,report.block,base.group_user,r,"[(1, '=', 1)]"
+access_report_block_mgr,report.block.mgr,report.block,base.group_system,crud,"[(1, '=', 1)]"
+access_report_assignment_user,report.assignment.user,report.assignment,base.group_user,r,"[(1, '=', 1)]"
+access_report_assignment_mgr,report.assignment.mgr,report.assignment,base.group_system,crud,"[(1, '=', 1)]"
