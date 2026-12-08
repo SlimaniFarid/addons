@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_disciplinary_action_user,sf.disciplinary_action.user,sf.disciplinary_action,group_disciplinary_action_user,cru,"[(1, '=', 1)]"
+access_sf_disciplinary_action_manager,sf.disciplinary_action.manager,sf.disciplinary_action,group_disciplinary_action_manager,crud,"[(1, '=', 1)]"
