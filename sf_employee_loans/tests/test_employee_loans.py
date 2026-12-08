@@ -12,10 +12,12 @@ class TestEmployeeLoan(TransactionCase):
         self.employee = self.env['hr.employee'].create({
             'name': 'Test Employee',
         })
+        _gf = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
         self.manager = self.env['res.users'].create({
             'name': 'Manager',
             'login': 'loan_manager_test',
-            'groups_id': [
+            'email': 'loanmgr@example.com',
+            _gf: [
                 (6, 0, [
                     self.env.ref('sf_employee_loans.group_employee_loans_manager').id,
                 ]),
@@ -24,7 +26,8 @@ class TestEmployeeLoan(TransactionCase):
         self.user = self.env['res.users'].create({
             'name': 'User',
             'login': 'loan_user_test',
-            'groups_id': [
+            'email': 'loanusr@example.com',
+            _gf: [
                 (6, 0, [
                     self.env.ref('sf_employee_loans.group_employee_loans_user').id,
                 ]),
