@@ -6,18 +6,19 @@ from odoo.exceptions import UserError
 class EmployeeDocument(models.Model):
     _name = 'sf.document.expiry.tracker.employee.document'
     _description = 'Employee Document'
+    name = fields.Char(string='Reference', required=True, copy=False, default='New')
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'id desc'
 
     currency_id = fields.Many2one(related='company_id.currency_id', store=True)
     company_id = fields.Many2one('res.company', string='Company', required=True, store=True, default=lambda self: self.env.company)
 
-    employee_id = fields.hr.employee(string='Employee Id', required=True)
-    doc_type = fields.visa,passport,certification,contract,medical,other(string='Doc Type', required=True)
-    expiry_date = fields.Expiry(string='Expiry Date', required=True)
-    reminder_days = fields.Reminder(string='Reminder Days', default=30)
-    attachment_id = fields.ir.attachment(string='Attachment Id')
-    state = fields.valid,expiring_soon,expired(string='State', default='valid tracking', tracking=True)
+    employee_id = fields.Many2one('hr.employee', string='Employee', required=True)
+    doc_type = fields.Selection([('visa','Visa'),('passport','Passport'),('certification','Certification'),('contract','Contract'),('medical','Medical'),('other','Other')], string='Doc Type', required=True)
+    expiry_date = fields.Date(string='Expiry Date', required=True)
+    reminder_days = fields.Char(string='Reminder Days', default=30)
+    attachment_id = fields.Many2one('ir.attachment', string='Attachment Id')
+    state = fields.Selection([('valid', 'Valid'), ('expiring_soon', 'Expiring Soon'), ('expired', 'Expired')], string='State', default='valid', tracking=True)
 
     @api.model_create_multi
     def create(self, vals_list):

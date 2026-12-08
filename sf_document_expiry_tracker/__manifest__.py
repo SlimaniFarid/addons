@@ -34,7 +34,7 @@ No configuration needed.
     'license': 'OPL-1',
     'price': 17.95,
     'currency': 'EUR',
-    'depends': ['base', 'mail', 'account', 'stock'],
+    'depends': ['base', 'mail', 'account', 'stock', 'hr'],
     'data': ['security/sf_document_expiry_tracker_security.xml', 'security/ir.model.access.csv', 'data/sf_document_expiry_tracker_sequence.xml', 'views/employee_document_views.xml', 'views/sf_document_expiry_tracker_menus.xml'],
     'images': ['static/description/banner.png'],
     'installable': True,
