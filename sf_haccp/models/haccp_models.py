@@ -26,12 +26,12 @@ class HaccpSite(models.Model):
                                  default=lambda self: self.env.company,
                                  required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.haccp.site')
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code('sf.haccp.site')
+        return super().create(vals_list)
 
 
 class HaccpPlan(models.Model):
@@ -56,12 +56,12 @@ class HaccpPlan(models.Model):
                                  default=lambda self: self.env.company,
                                  required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.haccp.plan')
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code('sf.haccp.plan')
+        return super().create(vals_list)
 
     def action_activate(self):
         self.ensure_one()
@@ -123,12 +123,12 @@ class HaccpPrerequisite(models.Model):
                                  default=lambda self: self.env.company,
                                  required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.haccp.prerequisite')
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code('sf.haccp.prerequisite')
+        return super().create(vals_list)
 
 
 class HaccpCheck(models.Model):
@@ -170,18 +170,18 @@ class HaccpCheck(models.Model):
                                  default=lambda self: self.env.company,
                                  required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.haccp.check')
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code('sf.haccp.check')
+        return super().create(vals_list)
 
     def action_validate(self):
         self.ensure_one()
         if self.state != 'scheduled':
             raise UserError(_('Only scheduled checks can be validated.'))
-        if self.result is False or self.result is None:
+        if not self.result:
             raise UserError(_('Record a result before validating the '
                               'check.'))
         out_of_range = False
@@ -225,7 +225,8 @@ class HaccpCheck(models.Model):
         today = fields.Date.today()
         now = fields.Datetime.now()
         for company in companies:
-            user = manager.users[:1] if manager.users else self.env.user
+            _gf = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
+            user = self.env['res.users'].search([(_gf, 'in', manager.id)], limit=1) or self.env.user
             checks = self.with_company(company).search([
                 ('state', '=', 'scheduled'),
                 ('control_date', '!=', False),
@@ -299,12 +300,12 @@ class HaccpNonconformity(models.Model):
                                  default=lambda self: self.env.company,
                                  required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.haccp.nonconformity')
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code('sf.haccp.nonconformity')
+        return super().create(vals_list)
 
     def _check_manager(self):
         if not self.env.user.has_group('sf_haccp.group_haccp_manager'):
