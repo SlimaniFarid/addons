@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_dedup_scan_user,sf.dedup.scan.user,sf.dedup.scan,group_sf_dedup_user,cru,"[(1, '=', 1)]"
+access_sf_dedup_scan_manager,sf.dedup.scan.manager,sf.dedup.scan,group_sf_dedup_manager,crud,"[(1, '=', 1)]"
+access_sf_dedup_group_user,sf.dedup.group.user,sf.dedup.group,group_sf_dedup_user,cru,"[(1, '=', 1)]"
+access_sf_dedup_group_manager,sf.dedup.group.manager,sf.dedup.group,group_sf_dedup_manager,crud,"[(1, '=', 1)]"
