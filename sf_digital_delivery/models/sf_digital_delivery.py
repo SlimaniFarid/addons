@@ -6,6 +6,18 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 
+
+def _cfg_get(env, key, default=None):
+    cfg = env['ir.config_parameter'].sudo()
+    if hasattr(cfg, 'get_param'):
+        return cfg.get_param(key, default)
+    if hasattr(cfg, 'get_str'):
+        return cfg.get_str(key, default if default is not None else '')
+    if hasattr(cfg, 'get_value'):
+        return cfg.get_value(key, default)
+    rec = cfg.search([('key', '=', key)], limit=1)
+    return rec.value if rec else default
+
 class SfDigitalDelivery(models.Model):
     _name = 'sf.digital.delivery'
     _description = 'Digital Delivery'
@@ -102,9 +114,9 @@ class SfDigitalDelivery(models.Model):
                 and not line.key_ids)
             if missing:
                 delivery.state = 'failed'
-                raise UserError(
-                    _('The delivery cannot be delivered because some license lines have no '
-                      'generated keys.'))
+                delivery.message_post(body=_(
+                    'Delivery failed: some license lines have no generated keys.'))
+                continue
             body_lines = []
             for line in delivery.line_ids:
                 if line.digital_product_id.delivery_type == 'license_key':
@@ -140,7 +152,7 @@ class SfDigitalDelivery(models.Model):
             delivery.message_post(body=_('The delivery was cancelled.'))
 
     def write(self, vals):
-        protected = {'order_id', 'state', 'line_ids', 'delivery_date', 'partner_id'}
+        protected = {'order_id', 'state', 'line_ids', 'partner_id'}
         for delivery in self:
             if delivery.state in ('delivered', 'cancelled') and any(
                     field in vals for field in protected):
@@ -149,7 +161,7 @@ class SfDigitalDelivery(models.Model):
 
     def _cron_daily_checks(self):
         todo_type = self.env.ref('mail.mail_activity_data_todo')
-        activation_param = self.env['ir.config_parameter'].sudo().get_param(
+        activation_param = _cfg_get(self.env,
             'sf_digital_delivery.default_activation_days', '30')
         activation_days = int(activation_param)
         companies = self.env['res.company'].search([])

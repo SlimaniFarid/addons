@@ -2,6 +2,17 @@
 from odoo import _, api, fields, models
 
 
+def _cfg_get(env, key, default=None):
+    cfg = env['ir.config_parameter'].sudo()
+    if hasattr(cfg, 'get_param'):
+        return cfg.get_param(key, default)
+    if hasattr(cfg, 'get_str'):
+        return cfg.get_str(key, default if default is not None else '')
+    if hasattr(cfg, 'get_value'):
+        return cfg.get_value(key, default)
+    rec = cfg.search([('key', '=', key)], limit=1)
+    return rec.value if rec else default
+
 class SfDigitalProduct(models.Model):
     _name = 'sf.digital.product'
     _description = 'Digital Product'
@@ -28,10 +39,10 @@ class SfDigitalProduct(models.Model):
             if not vals.get('name'):
                 vals['name'] = self.env['ir.sequence'].next_by_code('sf.digital.product')
             if not vals.get('key_format'):
-                vals['key_format'] = self.env['ir.config_parameter'].sudo().get_param(
+                vals['key_format'] = _cfg_get(self.env, 
                     'sf_digital_delivery.default_key_format', 'XXXX-XXXX-XXXX')
             if not vals.get('validity_days'):
-                default_validity = self.env['ir.config_parameter'].sudo().get_param(
+                default_validity = _cfg_get(self.env, 
                     'sf_digital_delivery.default_validity_days', '30')
                 vals['validity_days'] = int(default_validity)
         return super().create(vals_list)
@@ -40,7 +51,7 @@ class SfDigitalProduct(models.Model):
         if 'delivery_type' in vals and 'key_format' not in vals:
             for record in self:
                 if record.delivery_type == 'license_key' and not record.key_format:
-                    vals['key_format'] = self.env['ir.config_parameter'].sudo().get_param(
+                    vals['key_format'] = _cfg_get(self.env, 
                         'sf_digital_delivery.default_key_format', 'XXXX-XXXX-XXXX')
                     break
         return super().write(vals)
@@ -58,11 +69,16 @@ class _Boost(models.Model):
         string='Overdue', compute='_boost_is_overdue',
         store=True)
 
-    @api.depends('download_expiry_date', 'state')
+    @api.depends('state')
     def _boost_is_overdue(self):
         today = fields.Date.context_today(self)
         for rec in self:
-            dl = rec.download_expiry_date
+            _date_candidates = ['due_date','end_date','date_deadline','expiration_date','expiry_date','deadline','last_review_date','response_due_date','review_date','download_expiry_date','date']
+            dl = None
+            for _fn in _date_candidates:
+                if _fn in rec._fields:
+                    dl = rec[_fn]
+                    break
             terminal = False
 
             terminal = rec.state in ('done', 'cancelled', 'closed', 'resolved', 'expired', 'rejected', 'obsolete', 'archived')

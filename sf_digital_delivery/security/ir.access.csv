@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_digital_product_user,sf.digital.product.user,sf.digital.product,sf_digital_delivery.group_sf_digital_delivery_user,cru,"[(1, '=', 1)]"
+access_sf_digital_key_user,sf.digital.key.user,sf.digital.key,sf_digital_delivery.group_sf_digital_delivery_user,cru,"[(1, '=', 1)]"
+access_sf_digital_delivery_user,sf.digital.delivery.user,sf.digital.delivery,sf_digital_delivery.group_sf_digital_delivery_user,cru,"[(1, '=', 1)]"
+access_sf_digital_delivery_line_user,sf.digital.delivery.line.user,sf.digital.delivery.line,sf_digital_delivery.group_sf_digital_delivery_user,cru,"[(1, '=', 1)]"
+access_sf_digital_product_manager,sf.digital.product.manager,sf.digital.product,sf_digital_delivery.group_sf_digital_delivery_manager,crud,"[(1, '=', 1)]"
+access_sf_digital_key_manager,sf.digital.key.manager,sf.digital.key,sf_digital_delivery.group_sf_digital_delivery_manager,crud,"[(1, '=', 1)]"
+access_sf_digital_delivery_manager,sf.digital.delivery.manager,sf.digital.delivery,sf_digital_delivery.group_sf_digital_delivery_manager,crud,"[(1, '=', 1)]"
+access_sf_digital_delivery_line_manager,sf.digital.delivery.line.manager,sf.digital.delivery.line,sf_digital_delivery.group_sf_digital_delivery_manager,crud,"[(1, '=', 1)]"
+access_sf_digital_mail_activity,sf.digital.mail.activity.user,mail.activity,sf_digital_delivery.group_sf_digital_delivery_user,cru,"[(1, '=', 1)]"

@@ -6,24 +6,28 @@
             <field name="code">sf.digital.product</field>
             <field name="prefix">DIG-</field>
             <field name="padding">4</field>
+                    <field name="company_id" eval="False"/>
         </record>
         <record id="seq_sf_digital_key" model="ir.sequence">
             <field name="name">Digital Key</field>
             <field name="code">sf.digital.key</field>
             <field name="prefix">KEY-</field>
             <field name="padding">6</field>
+                    <field name="company_id" eval="False"/>
         </record>
         <record id="seq_sf_digital_delivery" model="ir.sequence">
             <field name="name">Digital Delivery</field>
             <field name="code">sf.digital.delivery</field>
             <field name="prefix">DEL-</field>
             <field name="padding">5</field>
+                    <field name="company_id" eval="False"/>
         </record>
         <record id="seq_sf_digital_delivery_line" model="ir.sequence">
             <field name="name">Digital Delivery Line</field>
             <field name="code">sf.digital.delivery.line</field>
             <field name="prefix">DDL-</field>
             <field name="padding">6</field>
+                    <field name="company_id" eval="False"/>
         </record>
     </data>
 </odoo>
