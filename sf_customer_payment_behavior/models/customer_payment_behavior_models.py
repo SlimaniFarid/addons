@@ -18,7 +18,7 @@ class SfCustomer_payment_behavior(models.Model):
         ('improving', 'Improving'),
         ('stable', 'Stable'),
         ('worsening', 'Worsening'),
-        ], string='Trend', default=stable)
+        ], string='Trend', default='stable')
     risk_score = fields.Integer(string='Risk Score (0-100)')
     credit_action = fields.Text(string='Recommended Credit Action')
     currency_id = fields.Many2one(related='company_id.currency_id')
