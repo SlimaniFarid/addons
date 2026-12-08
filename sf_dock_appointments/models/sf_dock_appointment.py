@@ -5,6 +5,18 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
 
+
+def _cfg_get(env, key, default=None):
+    cfg = env['ir.config_parameter'].sudo()
+    if hasattr(cfg, 'get_param'):
+        return cfg.get_param(key, default)
+    if hasattr(cfg, 'get_str'):
+        return cfg.get_str(key, default if default is not None else '')
+    if hasattr(cfg, 'get_value'):
+        return cfg.get_value(key, default)
+    rec = cfg.search([('key', '=', key)], limit=1)
+    return rec.value if rec else default
+
 class SfDockAppointment(models.Model):
     _name = 'sf.dock.appointment'
     _description = 'Dock Appointment'
@@ -78,8 +90,7 @@ class SfDockAppointment(models.Model):
                 appointment.dock_duration_minutes = 0
 
     def _default_window(self):
-        param = self.env['ir.config_parameter'].sudo().get_param(
-            'sf_dock_appointments.default_window_minutes')
+        param = _cfg_get(self.env, 'sf_dock_appointments.default_window_minutes')
         return int(param) if param else 60
 
     @api.model
@@ -111,8 +122,10 @@ class SfDockAppointment(models.Model):
         for vals in vals_list:
             if not vals.get('name'):
                 vals['name'] = self.env['ir.sequence'].next_by_code('sf.dock.appointment')
-            if not vals.get('window_minutes'):
+            if vals.get('window_minutes') is None:
                 vals['window_minutes'] = self._default_window()
+            if vals.get('window_minutes') is not None and vals['window_minutes'] <= 0:
+                raise ValidationError(_('The appointment window must be greater than zero minutes.'))
             self._check_overlap(vals.get('dock_id'), vals.get('appointment_datetime'),
                                 vals.get('window_minutes'))
         return super().create(vals_list)
@@ -129,8 +142,7 @@ class SfDockAppointment(models.Model):
         return super().write(vals)
 
     def _get_grace_minutes(self):
-        param = self.env['ir.config_parameter'].sudo().get_param(
-            'sf_dock_appointments.grace_minutes')
+        param = _cfg_get(self.env, 'sf_dock_appointments.grace_minutes')
         return int(param) if param else 15
 
     def _check_manager(self):
@@ -184,15 +196,14 @@ class SfDockAppointment(models.Model):
 
     def _cron_daily_checks(self):
         todo_type = self.env.ref('mail.mail_activity_data_todo')
-        grace_param = self.env['ir.config_parameter'].sudo().get_param(
-            'sf_dock_appointments.grace_minutes')
+        grace_param = _cfg_get(self.env, 'sf_dock_appointments.grace_minutes')
         grace = int(grace_param) if grace_param else 15
         companies = self.env['res.company'].search([])
         now = fields.Datetime.now()
         # Pre-filter: appointment_datetime + max_window/2 + grace < now
         # Use a reasonable max window (e.g., 480 minutes) to limit search
         max_window = 480
-        cutoff = now - timedelta(minutes=max_window / 2 + grace)
+        cutoff = now - timedelta(minutes=grace)
         for company in companies:
             scoped = self.with_company(company)
             domain = [

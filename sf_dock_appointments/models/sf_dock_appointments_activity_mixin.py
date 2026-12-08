@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo import models, fields
+from odoo import models
 
 
 class SfDockAppointmentsActivityMixin(models.AbstractModel):
@@ -8,25 +8,17 @@ class SfDockAppointmentsActivityMixin(models.AbstractModel):
 
     def _sf_check_todo(self, todo_type, subject, note=None):
         self.ensure_one()
+        if isinstance(todo_type, str):
+            xmlid = todo_type
+            todo_record = self.env.ref(xmlid, raise_if_not_found=False)
+        else:
+            todo_record = todo_type
+            xmlid = todo_type.get_external_id().get(todo_type.id) if todo_type else None
         existing = self.activity_ids.filtered(
-            lambda a: a.activity_type_id == todo_type
+            lambda a: a.activity_type_id == todo_record
             and a.summary == subject
             and not a.done
         )
         if existing:
             return existing[0]
-        return self.activity_schedule(
-            todo_type,
-            summary=subject,
-            note=note,
-        )
-
-# --- business booster (auto) ---
-class _Boost(models.Model):
-    _inherit = 'sf.dock'
-
-    active = fields.Boolean(string='Active', default=True)
-    user_id = fields.Many2one(
-        'res.users', string='Responsible', tracking=True,
-        index=True, default=lambda self: self.env.user,
-        help='Internal owner responsible for this record.')
+        return self.activity_schedule(xmlid, summary=subject, note=note)
