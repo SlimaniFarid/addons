@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_employee_loan_user,sf.employee.loan.user,sf.employee.loan,group_employee_loans_user,cru,"[(1, '=', 1)]"
+access_employee_loan_manager,sf.employee.loan.manager,sf.employee.loan,group_employee_loans_manager,crud,"[(1, '=', 1)]"
+access_employee_loan_line_user,sf.employee.loan.line.user,sf.employee.loan.line,group_employee_loans_user,cru,"[(1, '=', 1)]"
+access_employee_loan_line_manager,sf.employee.loan.line.manager,sf.employee.loan.line,group_employee_loans_manager,crud,"[(1, '=', 1)]"
