@@ -18,7 +18,7 @@ class SfCustomerDocReq(models.Model):
         ('order', 'Order Processing'),
         ('compliance', 'Compliance'),
         ('quality', 'Quality File'),
-        ], string='Needed For', required=True, default=order)
+        ], string='Needed For', required=True, default='order')
     chase_date = fields.Date(string='Chase Date')
     received = fields.Boolean(string='Received')
     blocking_order = fields.Boolean(string='Blocking an Order')
