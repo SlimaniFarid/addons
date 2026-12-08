@@ -21,7 +21,8 @@ class TestDirectPrint(TransactionCase):
             'printer_type': 'network',
             'host': '192.168.1.100',
         })
-        report = self.env.ref('stock.report_delivery_slip', raise_if_not_found=False)
+        report = self.env.ref('stock.report_delivery_slip', raise_if_not_found=False) \
+            or self.env['ir.actions.report'].search([('model', '=', 'stock.picking')], limit=1)
         profile = self.env['print.profile'].create({
             'name': 'Delivery Label',
             'printer_id': printer.id,
