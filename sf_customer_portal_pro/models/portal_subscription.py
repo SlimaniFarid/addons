@@ -6,7 +6,7 @@ class PortalSubscriptionMgmt(models.Model):
     _description = 'Portal Subscription Management'
 
     partner_id = fields.Many2one('res.partner', string='Customer', required=True)
-    subscription_id = fields.Many2one('sale.subscription', string='Subscription', required=True, ondelete='cascade')
+    subscription_id = fields.Many2one('sale.order', string='Subscription', required=True, ondelete='cascade')
 
     # Portal-specific settings
     allow_upgrade = fields.Boolean(string='Allow Upgrade', default=True)
