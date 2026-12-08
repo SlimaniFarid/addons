@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_document_expiry_tracker_employee_document_user,sf.document.expiry.tracker.employee.document.user,sf.document.expiry.tracker.employee.document,group_document_expiry_tracker_user,cru,"[(1, '=', 1)]"
+access_sf_document_expiry_tracker_employee_document_manager,sf.document.expiry.tracker.employee.document.manager,sf.document.expiry.tracker.employee.document,group_document_expiry_tracker_manager,crud,"[(1, '=', 1)]"
+access_sf_document_expiry_tracker_employee_document_user,sf_document_expiry_tracker_employee_document.user,sf.document.expiry.tracker.employee.document,group_document_expiry_tracker_user,cru,"[(1, '=', 1)]"
+access_sf_document_expiry_tracker_employee_document_manager,sf_document_expiry_tracker_employee_document.manager,sf.document.expiry.tracker.employee.document,group_document_expiry_tracker_manager,crud,"[(1, '=', 1)]"

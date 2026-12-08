@@ -5,14 +5,19 @@
         <field name="description">Employee Document Expiry Tracker</field>
         <field name="sequence">10</field>
     </record>
+
+    <record id="privilege_sf_document_expiry_tracker" model="res.groups.privilege">
+        <field name="name">Employee Document Expiry Tracker</field>
+        <field name="category_id" ref="module_category_sf_document_expiry_tracker"/>
+    </record>
     <record id="group_document_expiry_tracker_user" model="res.groups">
         <field name="name">Employee Document Expiry Tracker / User</field>
-        <field name="category_id" ref="module_category_sf_document_expiry_tracker"/>
+        <field name="privilege_id" ref="privilege_sf_document_expiry_tracker"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
     </record>
     <record id="group_document_expiry_tracker_manager" model="res.groups">
         <field name="name">Employee Document Expiry Tracker / Manager</field>
-        <field name="category_id" ref="module_category_sf_document_expiry_tracker"/>
+        <field name="privilege_id" ref="privilege_sf_document_expiry_tracker"/>
         <field name="implied_ids" eval="[(4, ref('sf_document_expiry_tracker.group_document_expiry_tracker_user'))]"/>
     </record>
 </odoo>
