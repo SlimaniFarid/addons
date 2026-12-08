@@ -1,1 +1,1 @@
-# Tests will be imported here
+from . import test_sf_customer_portal_pro

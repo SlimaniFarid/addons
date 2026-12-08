@@ -1,0 +1,13 @@
+id,name,model_id,group_id/id,operation,domain
+access_portal_config_user,customer.portal.pro.portal_config.user,portal.config,base.group_user,r,"[(1, '=', 1)]"
+access_portal_config_mgr,customer.portal.pro.portal_config.mgr,portal.config,base.group_system,crud,"[(1, '=', 1)]"
+access_portal_payment_user,customer.portal.pro.portal_payment.user,portal.payment,base.group_user,r,"[(1, '=', 1)]"
+access_portal_payment_mgr,customer.portal.pro.portal_payment.mgr,portal.payment,base.group_system,crud,"[(1, '=', 1)]"
+access_portal_subscription_mgmt_user,customer.portal.pro.portal_subscription_mgmt.user,portal.subscription.mgmt,base.group_user,r,"[(1, '=', 1)]"
+access_portal_subscription_mgmt_mgr,customer.portal.pro.portal_subscription_mgmt.mgr,portal.subscription.mgmt,base.group_system,crud,"[(1, '=', 1)]"
+access_portal_document_user,customer.portal.pro.portal_document.user,portal.document,base.group_user,r,"[(1, '=', 1)]"
+access_portal_document_mgr,customer.portal.pro.portal_document.mgr,portal.document,base.group_system,crud,"[(1, '=', 1)]"
+access_portal_ticket_user,customer.portal.pro.portal_ticket.user,portal.ticket,base.group_user,r,"[(1, '=', 1)]"
+access_portal_ticket_mgr,customer.portal.pro.portal_ticket.mgr,portal.ticket,base.group_system,crud,"[(1, '=', 1)]"
+access_sf_customer_portal_pro_portal_document_tag_user,portal.document.tag.user,portal.document.tag,sf_customer_portal_pro.group_sf_customer_portal_pro_user,cru,"[(1, '=', 1)]"
+access_sf_customer_portal_pro_portal_document_tag_manager,portal.document.tag.manager,portal.document.tag,sf_customer_portal_pro.group_sf_customer_portal_pro_user,crud,"[(1, '=', 1)]"

@@ -1,3 +1,1 @@
-﻿# -*- coding: utf-8
-from . import main
-
+# Controllers will be imported here
