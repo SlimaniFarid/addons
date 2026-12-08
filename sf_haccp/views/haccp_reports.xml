@@ -6,7 +6,6 @@
         <field name="model">sf.haccp.site</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_haccp.report_haccp_register_template</field>
-        <field name="report_file">sf_haccp.report_haccp_register_template</field>
         <field name="binding_model_id" ref="model_sf_haccp_site"/>
         <field name="binding_type">report</field>
     </record>
@@ -16,7 +15,6 @@
         <field name="model">sf.haccp.nonconformity</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_haccp.report_nonconformities_template</field>
-        <field name="report_file">sf_haccp.report_nonconformities_template</field>
         <field name="binding_model_id" ref="model_sf_haccp_nonconformity"/>
         <field name="binding_type">report</field>
     </record>
