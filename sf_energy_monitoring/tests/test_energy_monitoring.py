@@ -12,10 +12,12 @@ class TestEnergyMonitoring(TransactionCase):
         self.Meter = self.env['sf.energy.meter']
         self.Reading = self.env['sf.energy.reading']
         self.Objective = self.env['sf.energy.objective']
+        _gf = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
         self.manager = self.env['res.users'].create({
             'name': 'Energy Manager',
             'login': 'energy_manager_test',
-            'groups_id': [
+            'email': 'energymgr@example.com',
+            _gf: [
                 (6, 0, [
                     self.env.ref('sf_energy_monitoring.group_energy_manager').id,
                 ]),

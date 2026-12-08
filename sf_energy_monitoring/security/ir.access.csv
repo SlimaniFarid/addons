@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_energy_site_user,sf.energy.site.user,sf.energy.site,group_energy_user,ru,"[(1, '=', 1)]"
+access_energy_site_manager,sf.energy.site.manager,sf.energy.site,group_energy_manager,crud,"[(1, '=', 1)]"
+access_energy_meter_user,sf.energy.meter.user,sf.energy.meter,group_energy_user,cru,"[(1, '=', 1)]"
+access_energy_meter_manager,sf.energy.meter.manager,sf.energy.meter,group_energy_manager,crud,"[(1, '=', 1)]"
+access_energy_reading_user,sf.energy.reading.user,sf.energy.reading,group_energy_user,cru,"[(1, '=', 1)]"
+access_energy_reading_manager,sf.energy.reading.manager,sf.energy.reading,group_energy_manager,crud,"[(1, '=', 1)]"
+access_energy_objective_user,sf.energy.objective.user,sf.energy.objective,group_energy_user,r,"[(1, '=', 1)]"
+access_energy_objective_manager,sf.energy.objective.manager,sf.energy.objective,group_energy_manager,crud,"[(1, '=', 1)]"

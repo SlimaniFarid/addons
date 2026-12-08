@@ -5,6 +5,7 @@ from odoo import api, fields, models
 class EnergyMeter(models.Model):
     _name = 'sf.energy.meter'
     _description = 'Energy Meter'
+    notes = fields.Text(string='Notes')
     _order = 'site_id, name'
 
     name = fields.Char(string='Name', required=True)
