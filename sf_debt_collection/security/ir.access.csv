@@ -1,0 +1,13 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_debt_collection_case_user,sf.debt.collection.case.user,sf.debt.collection.case,sf_debt_collection.group_debt_user,cru,"[(1, '=', 1)]"
+access_sf_debt_collection_case_manager,sf.debt.collection.case.manager,sf.debt.collection.case,sf_debt_collection.group_debt_manager,crud,"[(1, '=', 1)]"
+access_sf_debt_invoice_line_user,sf.debt.invoice.line.user,sf.debt.invoice.line,sf_debt_collection.group_debt_user,r,"[(1, '=', 1)]"
+access_sf_debt_invoice_line_manager,sf.debt.invoice.line.manager,sf.debt.invoice.line,sf_debt_collection.group_debt_manager,crud,"[(1, '=', 1)]"
+access_sf_debt_action_user,sf.debt.action.user,sf.debt.action,sf_debt_collection.group_debt_user,cru,"[(1, '=', 1)]"
+access_sf_debt_action_manager,sf.debt.action.manager,sf.debt.action,sf_debt_collection.group_debt_manager,crud,"[(1, '=', 1)]"
+access_sf_debt_promise_user,sf.debt.promise.user,sf.debt.promise,sf_debt_collection.group_debt_user,cru,"[(1, '=', 1)]"
+access_sf_debt_promise_manager,sf.debt.promise.manager,sf.debt.promise,sf_debt_collection.group_debt_manager,crud,"[(1, '=', 1)]"
+access_sf_debt_dunning_user,sf.debt.dunning.user,sf.debt.dunning,sf_debt_collection.group_debt_user,r,"[(1, '=', 1)]"
+access_sf_debt_dunning_manager,sf.debt.dunning.manager,sf.debt.dunning,sf_debt_collection.group_debt_manager,crud,"[(1, '=', 1)]"
+access_sf_debt_dunning_run_user,sf.debt.dunning.run.user,sf.debt.dunning.run,sf_debt_collection.group_debt_user,cru,"[(1, '=', 1)]"
+access_sf_debt_dunning_run_manager,sf.debt.dunning.run.manager,sf.debt.dunning.run,sf_debt_collection.group_debt_manager,crud,"[(1, '=', 1)]"
