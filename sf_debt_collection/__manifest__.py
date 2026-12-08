@@ -1,6 +1,6 @@
 {
     'name': 'Credit & Debt Collection',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0',
     'category': 'Accounting/Accounting',
     'summary': 'Aging analysis, collection cases, dunning plans and payment promises',
     'description': """
@@ -19,7 +19,7 @@ fully integrated with your existing data.
 
 * One-click workflow from draft to done
 * Kanban view for instant visual overview
-* Smart filters (My records, To-do) to save time daily
+* Smart filters (My records, To-do) save time daily
 * Overdue detection highlights urgent items automatically
 * Responsible user assignment with full tracking
 
@@ -30,14 +30,13 @@ No configuration needed.
 
 """,
     'author': 'Ethan Miller',
-    'support': 'tech5262@gmail.com',
     'license': 'OPL-1',
     'price': 29.95,
     'currency': 'EUR',
     'depends': ['base', 'account', 'mail'],
-    'data': ['security/debt_security.xml', 'security/ir.model.access.csv', 'data/debt_data.xml', 'views/debt_menus.xml', 'views/debt_views.xml'],
+    'data': ['security/debt_security.xml', 'security/ir.model.access.csv', 'data/debt_data.xml', 'views/debt_views.xml', 'views/debt_menus.xml'],
+    'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
     'auto_install': False,
-    'images': ['static/description/banner.png'],
 }
