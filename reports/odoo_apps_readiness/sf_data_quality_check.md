@@ -8,7 +8,7 @@
 ## Validation (.96 - Odoo 19)
 - Install: OK (fresh DB, Docker odoo:19.0 direct instance + template DB (tests on 192.168.10.151), deps base/sale/mail)
 - Tests: `--test-enable --test-tags /sf_data_quality_check` => **1 test, 0 failed, 0 error(s) (3 test cases, template clone on 192.168.10.151)**
-- Demo screenshots: captured on .96 with demo data (list, form, kanban, additional record/state view) - no home, no access error.
+- Demo screenshots: captured on .96 with demo data (list, form, pivot, additional record/state view) - no home, no access error.
 
 ## Fixes / Porting
 - Security: `res.groups` migrated to `privilege_id` (`res.groups.privilege`).
