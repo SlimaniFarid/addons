@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_visit_report_user,sf.visit.report.user,sf.visit.report,group_customer_visit_reports_user,cru,"[(1, '=', 1)]"
+access_sf_visit_report_manager,sf.visit.report.manager,sf.visit.report,group_customer_visit_reports_manager,crud,"[(1, '=', 1)]"
