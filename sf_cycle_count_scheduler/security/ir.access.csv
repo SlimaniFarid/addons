@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_cycle_count_user,sf.cycle.count.user,sf.cycle.count,group_cycle_count_scheduler_user,cru,"[(1, '=', 1)]"
+access_sf_cycle_count_manager,sf.cycle.count.manager,sf.cycle.count,group_cycle_count_scheduler_manager,crud,"[(1, '=', 1)]"
