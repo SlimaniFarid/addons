@@ -26,7 +26,7 @@ class SfDamagedGoods(models.Model):
         ('carrier', 'Carrier'),
         ('customer', 'Customer'),
         ('unknown', 'Unknown'),
-        ], string='Responsible', default=internal)
+        ], string='Responsible', default='internal')
     estimated_cost = fields.Monetary(string='Estimated Cost')
     recovered = fields.Boolean(string='Cost Recovered')
     currency_id = fields.Many2one(related='company_id.currency_id')
