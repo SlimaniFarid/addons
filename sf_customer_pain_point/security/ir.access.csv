@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_customer_pain_point_user,sf.customer_pain_point.user,sf.customer_pain_point,group_customer_pain_point_user,cru,"[(1, '=', 1)]"
+access_sf_customer_pain_point_manager,sf.customer_pain_point.manager,sf.customer_pain_point,group_customer_pain_point_manager,crud,"[(1, '=', 1)]"
