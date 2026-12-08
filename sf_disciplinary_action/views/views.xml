@@ -3,7 +3,7 @@
     <record id="action_sf_disciplinary_action" model="ir.actions.act_window">
         <field name="name">Disciplinary Action Register</field>
         <field name="res_model">sf.disciplinary_action</field>
-        <field name="view_mode">list,form,kanban</field>
+        <field name="view_mode">list,form,pivot</field>
     </record>
     <record id="view_sf_disciplinary_action_form" model="ir.ui.view">
         <field name="name">sf.disciplinary_action.form</field>
