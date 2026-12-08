@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_customer_payment_behavior_user,sf.customer_payment_behavior.user,sf.customer_payment_behavior,group_customer_payment_behavior_user,cru,"[(1, '=', 1)]"
+access_sf_customer_payment_behavior_manager,sf.customer_payment_behavior.manager,sf.customer_payment_behavior,group_customer_payment_behavior_manager,crud,"[(1, '=', 1)]"
