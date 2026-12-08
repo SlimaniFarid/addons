@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_portal_task_user,sf.portal.task.user,sf.portal.task,group_customer_portal_tasks_user,cru,"[(1, '=', 1)]"
+access_sf_portal_task_manager,sf.portal.task.manager,sf.portal.task,group_customer_portal_tasks_manager,crud,"[(1, '=', 1)]"
