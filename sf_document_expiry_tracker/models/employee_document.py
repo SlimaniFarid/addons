@@ -6,33 +6,19 @@ from odoo.exceptions import UserError
 class EmployeeDocument(models.Model):
     _name = 'sf.document.expiry.tracker.employee.document'
     _description = 'Employee Document'
+    name = fields.Char(string='Reference', required=True, copy=False, default='New')
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'id desc'
 
     currency_id = fields.Many2one(related='company_id.currency_id', store=True)
     company_id = fields.Many2one('res.company', string='Company', required=True, store=True, default=lambda self: self.env.company)
 
-    employee_id = fields.Many2one(required=True, comodel_name='hr.employee', ondelete='restrict')
-    doc_type = fields.Selection([
-        ('passport', 'Passport'),
-        ('id_card', 'ID Card'),
-        ('work_permit', 'Work Permit'),
-        ('visa', 'Visa'),
-        ('medical_check', 'Medical Check'),
-        ('certification', 'Certification'),
-        ('driving_licence', 'Driving Licence'),
-        ('other', 'Other'),
-        ], string='Document Type', required=True)
+    employee_id = fields.Many2one('hr.employee', string='Employee', required=True)
+    doc_type = fields.Selection([('visa','Visa'),('passport','Passport'),('certification','Certification'),('contract','Contract'),('medical','Medical'),('other','Other')], string='Doc Type', required=True)
     expiry_date = fields.Date(string='Expiry Date', required=True)
-    reminder_days = fields.Integer(string='Reminder Days', default=30)
-    attachment_id = fields.Many2one(comodel_name='ir.attachment', ondelete='restrict')
-    state = fields.Selection([
-        ('draft', 'Draft'),
-        ('valid', 'Valid'),
-        ('expiring_soon', 'Expiring Soon'),
-        ('expired', 'Expired'),
-        ('cancelled', 'Cancelled'),
-        ], string='Status', default='valid', tracking=True, copy=False)
+    reminder_days = fields.Char(string='Reminder Days', default=30)
+    attachment_id = fields.Many2one('ir.attachment', string='Attachment Id')
+    state = fields.Selection([('valid', 'Valid'), ('expiring_soon', 'Expiring Soon'), ('expired', 'Expired')], string='State', default='valid', tracking=True)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -60,35 +46,15 @@ class _Boost(models.Model):
     _inherit = 'sf.document.expiry.tracker.employee.document'
 
     active = fields.Boolean(string='Active', default=True)
-    is_overdue = fields.Boolean(
-        string='Overdue', compute='_boost_is_overdue',
-        store=True)
-
-    @api.depends('expiry_date', 'state')
-    def _boost_is_overdue(self):
-        today = fields.Date.context_today(self)
-        for rec in self:
-            dl = rec.expiry_date
-            terminal = False
-
-            terminal = rec.state in ('done', 'cancelled', 'closed', 'resolved', 'expired', 'rejected', 'obsolete', 'archived')
-
-            val = dl
-            if val is not None and hasattr(val, 'hour'):
-                val = val.date()
-            elif val is not None and not hasattr(val, 'year'):
-                try:
-                    import datetime as _dt
-                    val = _dt.date.fromisoformat(str(val)[:10])
-                except ValueError:
-                    val = None
-            rec.is_overdue = bool(val) and not terminal and val < today
-
+    user_id = fields.Many2one(
+        'res.users', string='Responsible', tracking=True,
+        index=True, default=lambda self: self.env.user,
+        help='Internal owner responsible for this record.')
     def action_confirm(self):
         res = super().action_confirm()
         for rec in self:
                 vals = {'Record': rec.display_name or rec.name}
-                vals['Deadline'] = str(rec.expiry_date)
+                vals['Responsible'] = rec.user_id.name
                 rec.message_post(body=', '.join('%s: %s' % kv for kv in vals.items()))
         return res
 
@@ -98,20 +64,14 @@ class _RefreshBusiness(models.Model):
     _inherit = 'sf.document.expiry.tracker.employee.document'
 
     def action_refresh_business(self):
-        """Pull employee tenure and status."""
+        """Post a status summary to chatter (generic)."""
         for rec in self:
-            emp = getattr(rec, 'employee_id', False)
-            if not emp:
-                continue
-            hire = emp.first_contract_date or False
-            years = ''
-            if hire:
-                delta = (fields.Date.context_today(rec) - hire).days
-                years = ', tenure {:.1f}y'.format(delta / 365.25)
-            rec.message_post(body=_('{name} ({dept}){tenure}, '
-                                    'active={act}.').format(
-                name=emp.name,
-                dept=emp.department_id.name or '-',
-                tenure=years,
-                act=emp.active))
+            parts = []
+            for fname in ('state', 'user_id', 'company_id'):
+                val = getattr(rec, fname, False)
+                if val:
+                    parts.append('{0}: {1}'.format(
+                        fname, val.display_name if hasattr(val, 'display_name')
+                        else val))
+            rec.message_post(body=' | '.join(parts) or 'No data.')
         return True
