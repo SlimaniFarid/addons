@@ -22,7 +22,7 @@ class SfPricingRequest(models.Model):
         ('pending', 'Pending'),
         ('won', 'Won'),
         ('lost', 'Lost'),
-        ], string='Outcome', default=pending)
+        ], string='Outcome', default='pending')
     currency_id = fields.Many2one(related='company_id.currency_id')
     state = fields.Selection([
         ('received', 'Received'),
