@@ -8,6 +8,17 @@ from odoo.exceptions import UserError
 _KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 
 
+def _cfg_get(env, key, default=None):
+    cfg = env['ir.config_parameter'].sudo()
+    if hasattr(cfg, 'get_param'):
+        return cfg.get_param(key, default)
+    if hasattr(cfg, 'get_str'):
+        return cfg.get_str(key, default if default is not None else '')
+    if hasattr(cfg, 'get_value'):
+        return cfg.get_value(key, default)
+    rec = cfg.search([('key', '=', key)], limit=1)
+    return rec.value if rec else default
+
 class SfDigitalKey(models.Model):
     _name = 'sf.digital.key'
     _description = 'Digital License Key'
@@ -73,7 +84,7 @@ class SfDigitalKey(models.Model):
     def _generate_keys(self, line):
         key_format = line.digital_product_id.key_format
         if not key_format:
-            key_format = self.env['ir.config_parameter'].sudo().get_param(
+            key_format = _cfg_get(self.env, 
                 'sf_digital_delivery.default_key_format', 'XXXX-XXXX-XXXX')
         existing = len(line.key_ids)
         needed = line.quantity - existing
@@ -90,7 +101,7 @@ class SfDigitalKey(models.Model):
 
     def action_activate(self):
         for key in self:
-            if key.state != 'delivered':
+            if key.state not in ('delivered', 'activated'):
                 raise UserError(_('Only delivered keys can be activated.'))
             if key.activation_count >= key.product_id.max_activations:
                 raise UserError(_('The activation limit (%s) has been reached for this key.') %
