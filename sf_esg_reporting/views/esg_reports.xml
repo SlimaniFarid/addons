@@ -6,7 +6,6 @@
         <field name="model">sf.esg.period</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_esg_reporting.report_esg_template</field>
-        <field name="report_file">sf_esg_reporting.report_esg_template</field>
         <field name="binding_model_id" ref="model_sf_esg_period"/>
         <field name="binding_type">report</field>
     </record>
@@ -60,12 +59,10 @@
     <record id="report_esg_csv" model="ir.actions.report">
         <field name="name">ESG Values Export (CSV)</field>
         <field name="model">sf.esg.value</field>
-        <field name="report_type">text</field>
+        <field name="report_type">qweb-text</field>
         <field name="report_name">sf_esg_reporting.esg_csv_template</field>
-        <field name="report_file">sf_esg_reporting.esg_csv_template</field>
         <field name="binding_model_id" ref="model_sf_esg_value"/>
         <field name="binding_type">report</field>
-        <field name="mimetype">text/csv</field>
     </record>
 
     <template id="esg_csv_template"><t t-out="'Period;Indicator;Category;Value;Target;Variation (%);Achievement'"/>&#10;<t t-foreach="docs" t-as="v"><t t-out="v.period_id.name"/>;<t t-out="v.indicator_id.code"/>;<t t-out="v.category"/>;<t t-out="v.value"/>;<t t-out="v.target or ''"/>;<t t-out="v.variation"/>;<t t-out="v.achieved"/>&#10;</t></template>

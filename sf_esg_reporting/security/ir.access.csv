@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_esg_indicator_user,sf.esg.indicator.user,sf.esg.indicator,group_esg_user,ru,"[(1, '=', 1)]"
+access_esg_indicator_manager,sf.esg.indicator.manager,sf.esg.indicator,group_esg_manager,crud,"[(1, '=', 1)]"
+access_esg_period_user,sf.esg.period.user,sf.esg.period,group_esg_user,cru,"[(1, '=', 1)]"
+access_esg_period_manager,sf.esg.period.manager,sf.esg.period,group_esg_manager,crud,"[(1, '=', 1)]"
+access_esg_value_user,sf.esg.value.user,sf.esg.value,group_esg_user,cru,"[(1, '=', 1)]"
+access_esg_value_manager,sf.esg.value.manager,sf.esg.value,group_esg_manager,crud,"[(1, '=', 1)]"
