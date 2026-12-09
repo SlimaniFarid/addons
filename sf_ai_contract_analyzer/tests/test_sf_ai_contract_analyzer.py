@@ -9,8 +9,7 @@ class TestSfAiContractAnalyzer(TransactionCase):
     def _make_attachment(self, name='contract.pdf'):
         return self.env['ir.attachment'].create({
             'name': name,
-            'datas': base64.b64encode(b'%PDF-1.4 test contract content').decode(),
-            'mimetype': 'application/pdf',
+            'raw': b'%PDF-1.4 test contract content',
         })
 
     def test_sequences(self):
