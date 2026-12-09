@@ -44,9 +44,13 @@ class EsgIndicator(models.Model):
          _('This indicator code already exists.')),
     ]
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code('sf.esg.indicator')
-            vals['name'] = 'KPI-%s' % seq
-        return super().create(vals)
+    if hasattr(models, 'Constraint'):
+        _code_uniq = models.Constraint('UNIQUE(code)', _('This indicator code already exists.'))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                seq = self.env['ir.sequence'].next_by_code('sf.esg.indicator')
+                vals['name'] = 'KPI-%s' % seq
+        return super().create(vals_list)

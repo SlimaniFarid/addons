@@ -35,13 +35,14 @@ class EsgPeriod(models.Model):
         for period in self:
             period.total_value = sum(period.value_ids.mapped('value'))
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code('sf.esg.period')
-            year = fields.Date.context_today(self).year
-            vals['name'] = 'ESG-%s-P%s' % (year, seq)
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                seq = self.env['ir.sequence'].next_by_code('sf.esg.period')
+                year = fields.Date.context_today(self).year
+                vals['name'] = 'ESG-%s-P%s' % (year, seq)
+        return super().create(vals_list)
 
     def action_submit(self):
         self.ensure_one()

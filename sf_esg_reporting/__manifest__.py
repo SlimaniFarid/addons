@@ -31,7 +31,7 @@ No configuration needed.
 """,
     'author': 'Ethan Miller',
     'license': 'OPL-1',
-    'price': 17.95,
+    'price': 19.95,
     'currency': 'EUR',
     'depends': ['base', 'mail', 'contacts'],
     'data': ['security/esg_security.xml', 'security/ir.model.access.csv', 'views/esg_views.xml', 'views/res_config_settings_views.xml', 'views/esg_reports.xml', 'views/esg_menus.xml', 'data/esg_data.xml'],

@@ -34,6 +34,11 @@ class EsgValue(models.Model):
            'company.')),
     ]
 
+    if hasattr(models, 'Constraint'):
+        _period_indicator_company_uniq = models.Constraint(
+            'UNIQUE(period_id, indicator_id, company_id)',
+            _('This indicator already has a value for this period and company.'))
+
     @api.depends('period_id.state', 'value', 'target')
     def _compute_variation(self):
         for value in self:

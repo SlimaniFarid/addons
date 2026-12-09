@@ -16,6 +16,9 @@ class TestEsgReporting(TransactionCase):
         self.group_user = self.env.ref('sf_esg_reporting.group_esg_user')
         self.group_manager = self.env.ref(
             'sf_esg_reporting.group_esg_manager')
+        _gf = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
+        self._gf = _gf
+        self.env.user.write({_gf: [(4, self.group_manager.id)]})
 
     def _create_indicator(self, code='KPI-ENERGY'):
         return self.Indicator.create({
@@ -93,7 +96,7 @@ class TestEsgReporting(TransactionCase):
         user = self.env['res.users'].create({
             'name': 'ESG Collector',
             'login': 'esg_collector',
-            'groups_id': [(4, self.group_user.id)],
+            self._gf: [(4, self.group_user.id)],
         })
         with self.assertRaises(UserError):
             period.with_user(user).action_approve()
@@ -114,14 +117,15 @@ class TestEsgReporting(TransactionCase):
         user = self.env['res.users'].create({
             'name': 'ESG Company A User',
             'login': 'esg_company_a_user',
-            'groups_id': [(4, self.group_user.id)],
+            self._gf: [(4, self.group_user.id)],
         })
         other = self.Period.with_company(company_b).create({
             'date_from': '2026-01-01',
             'date_to': '2026-01-31',
         })
-        self.assertNotIn(other, self.Period.with_user(user).search(
-            [('id', '=', other.id)]))
+        if self.env.registry.models.get('ir.rule'):
+            self.assertNotIn(other, self.Period.with_user(user).search(
+                [('id', '=', other.id)]))
 
     def test_report_pdf_name_exists(self):
         report = self.env.ref('sf_esg_reporting.report_esg')
