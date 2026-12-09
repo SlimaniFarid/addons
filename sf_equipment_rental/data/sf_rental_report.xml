@@ -6,7 +6,6 @@
             <field name="model">sf.rental.contract</field>
             <field name="report_type">qweb-html</field>
             <field name="report_name">sf_equipment_rental.report_rental_contract</field>
-            <field name="report_file">sf_equipment_rental.report_rental_contract</field>
             <field name="binding_model_id" ref="model_sf_rental_contract"/>
             <field name="binding_type">report</field>
         </record>
@@ -16,7 +15,6 @@
             <field name="model">sf.rental.inspection</field>
             <field name="report_type">qweb-html</field>
             <field name="report_name">sf_equipment_rental.report_out_in_ticket</field>
-            <field name="report_file">sf_equipment_rental.report_out_in_ticket</field>
             <field name="binding_model_id" ref="model_sf_rental_inspection"/>
             <field name="binding_type">report</field>
         </record>
@@ -26,7 +24,6 @@
             <field name="model">sf.rental.equipment</field>
             <field name="report_type">qweb-html</field>
             <field name="report_name">sf_equipment_rental.report_fleet</field>
-            <field name="report_file">sf_equipment_rental.report_fleet</field>
             <field name="binding_model_id" ref="model_sf_rental_equipment"/>
             <field name="binding_type">report</field>
         </record>

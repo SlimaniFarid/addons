@@ -54,6 +54,9 @@ class SfRentalContract(models.Model):
         for vals in vals_list:
             if not vals.get('name'):
                 vals['name'] = self.env['ir.sequence'].next_by_code('sf.rental.contract')
+                if not vals['name']:
+                    _seq = self.env['ir.sequence'].sudo().search([('code', '=', 'sf.rental.contract')], limit=1)
+                    vals['name'] = _seq.next_by_id() if _seq else vals.get('name')
             if vals.get('state', 'draft') != 'draft':
                 raise UserError(_('Contracts can only be created in draft.'))
         return super().create(vals_list)
@@ -149,9 +152,9 @@ class SfRentalContract(models.Model):
         if not self.invoice_id:
             income_account = self.env['account.account'].search([
                 ('account_type', '=', 'income'),
-                ('company_id', '=', self.company_id.id),
             ], limit=1)
-            penalty_account_id = self.env['ir.config_parameter'].sudo().get_param(
+            _icp = self.env['ir.config_parameter'].sudo()
+            penalty_account_id = _icp.get_str('sf_equipment_rental.penalty_account_id') if hasattr(_icp, 'get_str') else _icp.get_param(
                 'sf_equipment_rental.penalty_account_id')
             penalty_account = self.env['account.account'].browse(
                 int(penalty_account_id)) if penalty_account_id else income_account

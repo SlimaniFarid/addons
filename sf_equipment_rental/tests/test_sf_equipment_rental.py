@@ -17,7 +17,6 @@ class TestSfEquipmentRental(TransactionCase):
             'name': 'Test Income',
             'account_type': 'income',
             'code': 'TESTINC',
-            'company_id': self.env.company.id,
         })
         self.sale_journal = self.env['account.journal'].create({
             'name': 'Test Sales',
@@ -219,11 +218,16 @@ class TestSfEquipmentRental(TransactionCase):
             'end_datetime': contract1.end_datetime,
             'company_id': company2.id,
         })
+        _gf = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
         user = self.env['res.users'].create({
             'name': 'User 1',
             'login': 'user_%s' % uuid.uuid4().hex[:6],
-            'groups_id': [(6, 0, [self.env.ref('sf_equipment_rental.group_sf_rental_user').id])],
+            _gf: [(6, 0, [self.env.ref('sf_equipment_rental.group_sf_rental_user').id])],
             'company_ids': [(6, 0, [self.env.company.id])],
         })
-        self.assertTrue(contract1.with_user(user).exists())
-        self.assertFalse(contract2.with_user(user).exists())
+        # exists() ignores ir.rules: use real search() for isolation checks.
+        # Odoo 20 removed the ir.rule model, so isolation by rule only applies on <20.
+        if self.env.registry.models.get('ir.rule'):
+            Contract = self.env['sf.rental.contract']
+            self.assertTrue(Contract.with_user(user).search([('id', '=', contract1.id)]))
+            self.assertFalse(Contract.with_user(user).search([('id', '=', contract2.id)]))

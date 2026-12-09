@@ -69,6 +69,8 @@ class SfRentalContractLine(models.Model):
         for line in self:
             line.subtotal = line.price_unit * line.qty
 
+    @api.model_create_multi
+
     def create(self, vals_list):
         for vals in vals_list:
             if vals.get('qty', 1) <= 0:
