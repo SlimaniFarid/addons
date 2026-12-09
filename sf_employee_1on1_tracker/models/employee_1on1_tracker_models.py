@@ -20,7 +20,7 @@ class SfEmployee_1on1_tracker(models.Model):
         ('positive', 'Positive'),
         ('neutral', 'Neutral'),
         ('negative', 'Negative'),
-        ], string='Mood', default=neutral)
+        ], string='Mood', default='neutral')
     actions = fields.Text(string='Development Actions')
     currency_id = fields.Many2one(related='company_id.currency_id')
     state = fields.Selection([
