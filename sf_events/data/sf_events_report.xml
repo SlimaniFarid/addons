@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-        <record id="report_event_program" model="ir.actions.report">
+        <record id="action_report_event_program" model="ir.actions.report">
             <field name="name">Event Program</field>
             <field name="model">sf.event</field>
             <field name="report_type">qweb-html</field>
@@ -11,7 +11,7 @@
             <field name="binding_type">report</field>
         </record>
 
-        <record id="report_registration_confirmation" model="ir.actions.report">
+        <record id="action_report_registration_confirmation" model="ir.actions.report">
             <field name="name">Registration Confirmation</field>
             <field name="model">sf.event.registration</field>
             <field name="report_type">qweb-html</field>
@@ -21,7 +21,7 @@
             <field name="binding_type">report</field>
         </record>
 
-        <record id="report_event_budget" model="ir.actions.report">
+        <record id="action_report_event_budget" model="ir.actions.report">
             <field name="name">Event Budget Report</field>
             <field name="model">sf.event</field>
             <field name="report_type">qweb-html</field>
@@ -31,7 +31,7 @@
             <field name="binding_type">report</field>
         </record>
 
-        <record id="report_attendance" model="ir.actions.report">
+        <record id="action_report_attendance" model="ir.actions.report">
             <field name="name">Attendance Report</field>
             <field name="model">sf.event</field>
             <field name="report_type">qweb-html</field>

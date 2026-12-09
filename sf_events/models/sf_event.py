@@ -92,9 +92,10 @@ class SfEvent(models.Model):
         for company in companies:
             scoped = self.with_company(company)
             today = fields.Date.context_today(scoped)
-            reminder_days = int(scoped.env['ir.config_parameter'].sudo().get_param(
-                'sf_events.reminder_days', '7'
-            ))
+            _icp = scoped.env['ir.config_parameter'].sudo()
+            _reminder = _icp.get_str('sf_events.reminder_days', '7') if hasattr(_icp, 'get_str') else _icp.get_param(
+                'sf_events.reminder_days', '7')
+            reminder_days = int(_reminder or '7')
             upcoming = scoped.env['sf.event'].search([
                 ('state', 'in', ('draft', 'confirmed')),
                 ('start_date', '<=', today + timedelta(days=reminder_days)),

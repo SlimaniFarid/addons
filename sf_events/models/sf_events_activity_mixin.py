@@ -8,87 +8,23 @@ class SfEventsActivityMixin(models.AbstractModel):
 
     def _sf_check_todo(self, todo_type, subject, note=None):
         self.ensure_one()
+        if not hasattr(todo_type, '_name'):
+            if isinstance(todo_type, str):
+                todo_type = self.env.ref(todo_type)
+            else:
+                todo_type = self.env['mail.activity.type'].browse(todo_type)
         existing = self.activity_ids.filtered(
             lambda a: a.activity_type_id == todo_type
             and a.summary == subject
-            and not a.done
+            and not a.date_done
         )
         if existing:
             return existing[0]
+        _ext = self.env['ir.model.data'].sudo().search([
+            ('model', '=', 'mail.activity.type'), ('res_id', '=', todo_type.id)], limit=1)
+        _xmlid = _ext.complete_name if _ext else 'mail.mail_activity_data_todo'
         return self.activity_schedule(
-            todo_type,
+            _xmlid,
             summary=subject,
             note=note,
         )
-
-# --- business booster (auto) ---
-class _Boost(models.Model):
-    _inherit = 'sf.event'
-
-    active = fields.Boolean(string='Active', default=True)
-    user_id = fields.Many2one(
-        'res.users', string='Responsible', tracking=True,
-        index=True, default=lambda self: self.env.user,
-        help='Internal owner responsible for this record.')
-    is_overdue = fields.Boolean(
-        string='Overdue', compute='_boost_is_overdue',
-        store=True)
-
-    @api.depends('end_date', 'state')
-    def _boost_is_overdue(self):
-        today = fields.Date.context_today(self)
-        for rec in self:
-            dl = rec.end_date
-            terminal = False
-
-            terminal = rec.state in ('done', 'cancelled', 'closed', 'resolved', 'expired', 'rejected', 'obsolete', 'archived')
-
-            val = dl
-            if val is not None and hasattr(val, 'hour'):
-                val = val.date()
-            elif val is not None and not hasattr(val, 'year'):
-                try:
-                    import datetime as _dt
-                    val = _dt.date.fromisoformat(str(val)[:10])
-                except ValueError:
-                    val = None
-            rec.is_overdue = bool(val) and not terminal and val < today
-
-    def action_confirm(self):
-        res = super().action_confirm()
-        for rec in self:
-                vals = {'Record': rec.display_name or rec.name}
-                vals['Responsible'] = rec.user_id.name
-                vals['Deadline'] = str(rec.end_date)
-                rec.message_post(body=', '.join('%s: %s' % kv for kv in vals.items()))
-        return res
-
-
-# --- wave_final ---
-class _RefreshBusiness(models.Model):
-    _inherit = 'sf.event'
-
-    def action_refresh_business(self):
-        """Pull open / overdue amounts for linked partner."""
-        for rec in self:
-            partner = getattr(rec, 'partner_id', False)
-            if not partner:
-                continue
-            moves = self.env['account.move'].search([
-                ('move_type', '=', 'out_invoice'),
-                ('state', '=', 'posted'),
-                ('partner_id', '=', partner.id)])
-            open_amt = sum(moves.filtered(
-                lambda m: m.payment_state in ('not_paid', 'partial')
-            ).mapped('amount_residual'))
-            today = fields.Date.context_today(rec)
-            overdue = sum(moves.filtered(
-                lambda m: m.payment_state in ('not_paid', 'partial')
-                and m.invoice_date_due
-                and m.invoice_date_due < today
-            ).mapped('amount_residual'))
-            rec.message_post(body=_(
-                'Open: {o:.2f}, Overdue: {d:.2f} '
-                '({c} posted invoice(s)).').format(
-                o=open_amt, d=overdue, c=len(moves)))
-        return True

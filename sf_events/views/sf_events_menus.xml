@@ -6,12 +6,12 @@
     <menuitem id="menu_sf_events_registrations" name="Registrations" parent="menu_sf_events_root" action="action_sf_event_registration" sequence="30"/>
     <menuitem id="menu_sf_events_expenses" name="Expenses" parent="menu_sf_events_root" action="action_sf_event_expense" sequence="40"/>
     <menuitem id="menu_sf_events_config" name="Configuration" parent="menu_sf_events_root" sequence="90"/>
-    <menuitem id="menu_sf_events_settings" name="Settings" parent="menu_sf_events_config" action="action_sf_events_settings" sequence="10"/>
-
     <record id="action_sf_events_settings" model="ir.actions.act_window">
         <field name="name">Settings</field>
         <field name="res_model">res.config.settings</field>
         <field name="view_mode">form</field>
-        <field name="target">inline</field>
     </record>
+
+    <menuitem id="menu_sf_events_settings" name="Settings" parent="menu_sf_events_config" action="action_sf_events_settings" sequence="10"/>
+
 </odoo>
