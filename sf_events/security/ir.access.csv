@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_event_user,sf.event.user,sf.event,sf_events.group_sf_events_user,cru,"[(1, '=', 1)]"
+access_sf_event_session_user,sf.event.session.user,sf.event.session,sf_events.group_sf_events_user,cru,"[(1, '=', 1)]"
+access_sf_event_registration_user,sf.event.registration.user,sf.event.registration,sf_events.group_sf_events_user,cru,"[(1, '=', 1)]"
+access_sf_event_expense_user,sf.event.expense.user,sf.event.expense,sf_events.group_sf_events_user,cru,"[(1, '=', 1)]"
+access_sf_event_manager,sf.event.manager,sf.event,sf_events.group_sf_events_manager,crud,"[(1, '=', 1)]"
+access_sf_event_session_manager,sf.event.session.manager,sf.event.session,sf_events.group_sf_events_manager,crud,"[(1, '=', 1)]"
+access_sf_event_registration_manager,sf.event.registration.manager,sf.event.registration,sf_events.group_sf_events_manager,crud,"[(1, '=', 1)]"
+access_sf_event_expense_manager,sf.event.expense.manager,sf.event.expense,sf_events.group_sf_events_manager,crud,"[(1, '=', 1)]"
+access_sf_events_mail_activity,sf.events.mail.activity.user,mail.activity,sf_events.group_sf_events_user,cru,"[(1, '=', 1)]"

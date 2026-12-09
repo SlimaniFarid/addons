@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo import _, fields, models
+from odoo import api, _, fields, models
 from odoo.exceptions import UserError
 
 
@@ -22,6 +22,8 @@ class SfEventSession(models.Model):
         ('done', 'Done'),
     ], string='Status', default='draft', copy=False)
     company_id = fields.Many2one('res.company', string='Company', store=True, default=lambda self: self.env.company)
+
+    @api.model_create_multi
 
     def create(self, vals_list):
         for vals in vals_list:

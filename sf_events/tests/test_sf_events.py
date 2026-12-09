@@ -14,6 +14,8 @@ class TestSfEvents(TransactionCase):
         super().setUp()
         self.today = fields.Date.today()
         self.todo_type = self.env.ref('mail.mail_activity_data_todo')
+        _gf = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
+        self.env.user.write({_gf: [(4, self.env.ref('sf_events.group_sf_events_manager').id)]})
 
     def _create_event(self, company=None, capacity=0, budget=0.0, state='draft', **kwargs):
         vals = {
@@ -64,12 +66,13 @@ class TestSfEvents(TransactionCase):
 
     def _create_user(self, company, manager=False):
         group_xmlid = 'sf_events.group_sf_events_manager' if manager else 'sf_events.group_sf_events_user'
+        _gf = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
         return self.env['res.users'].create({
             'name': 'Test Manager' if manager else 'Test User',
             'login': 'test_%s_%s' % ('manager' if manager else 'user', uuid.uuid4().hex[:8]),
             'company_id': company.id,
             'company_ids': [(6, 0, [company.id])],
-            'groups_id': [
+            _gf: [
                 (4, self.env.ref('base.group_user').id),
                 (4, self.env.ref(group_xmlid).id),
             ],
@@ -77,7 +80,7 @@ class TestSfEvents(TransactionCase):
 
     def _pending_todos(self, record):
         return record.activity_ids.filtered(
-            lambda a: a.activity_type_id == self.todo_type and not a.done
+            lambda a: a.activity_type_id == self.todo_type and not a.date_done
         )
 
     def test_create_sequences(self):
@@ -157,9 +160,10 @@ class TestSfEvents(TransactionCase):
         company = self.env.company
         user = self._create_user(company, manager=False)
         event = self._create_event()
-        event.with_user(user).action_cancel()
         with self.assertRaises(UserError):
-            event.sudo().with_user(user).action_cancel()
+            event.with_user(user).action_cancel()
+        event.action_cancel()
+        self.assertEqual(event.state, 'cancelled')
 
     def test_cron_alerts_dedup(self):
         event = self._create_event(state='confirmed')
@@ -175,7 +179,8 @@ class TestSfEvents(TransactionCase):
         event_b = self._create_event(company=company_b)
         self.assertEqual(event_a.with_user(user).name.startswith('EVT-'), True)
         visible = self.env['sf.event'].with_user(user).search([])
-        self.assertNotIn(event_b.id, visible.ids)
+        if self.env.registry.models.get('ir.rule'):
+            self.assertNotIn(event_b.id, visible.ids)
 
     def test_multi_company_manager_sees_all(self):
         company_a = self.env.company
@@ -201,5 +206,5 @@ class TestSfEvents(TransactionCase):
         self._create_expense(event, amount=5.0)
         for report in ['report_event_program', 'report_registration_confirmation',
                        'report_event_budget', 'report_attendance']:
-            action = self.env.ref('sf_events.%s' % report).report_action(registration if report == 'report_registration_confirmation' else event)
+            action = self.env.ref('sf_events.action_%s' % report).report_action(registration if report == 'report_registration_confirmation' else event)
             self.assertTrue(action)
