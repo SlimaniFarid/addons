@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_environmental_waste_tracking_user,sf.environmental_waste_tracking.user,sf.environmental_waste_tracking,group_environmental_waste_tracking_user,cru,"[(1, '=', 1)]"
+access_sf_environmental_waste_tracking_manager,sf.environmental_waste_tracking.manager,sf.environmental_waste_tracking,group_environmental_waste_tracking_manager,crud,"[(1, '=', 1)]"
