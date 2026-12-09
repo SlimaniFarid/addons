@@ -13,5 +13,5 @@ access_sf_rental_line_manager,sf.rental.contract.line.manager,model_sf_rental_co
 access_sf_rental_inspection_manager,sf.rental.inspection.manager,model_sf_rental_inspection,sf_equipment_rental.group_sf_rental_manager,1,1,1,1
 access_sf_rental_damage_manager,sf.rental.damage.manager,model_sf_rental_damage,sf_equipment_rental.group_sf_rental_manager,1,1,1,1
 access_sf_rental_maintenance_manager,sf.rental.maintenance.manager,model_sf_rental_maintenance,sf_equipment_rental.group_sf_rental_manager,1,1,1,1
-access_sf_rental_mail_activity,sf.rental.mail.activity.user,mail.activity,sf_equipment_rental.group_sf_rental_user,1,1,1,0
+access_sf_rental_mail_activity,sf.rental.mail.activity.user,mail.model_mail_activity,sf_equipment_rental.group_sf_rental_user,1,1,1,0
 access_sf_rental_activity_mixin,sf.rental.activity.mixin.user,model_sf_rental_activity_mixin,sf_equipment_rental.group_sf_rental_user,1,1,1,0
