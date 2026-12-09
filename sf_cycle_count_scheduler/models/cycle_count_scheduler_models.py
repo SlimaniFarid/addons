@@ -17,7 +17,7 @@ class SfCycleCount(models.Model):
         ('a', 'A - High Value'),
         ('b', 'B'),
         ('c', 'C - Low Value'),
-        ], string='ABC Class', default=b)
+        ], string='ABC Class', default='b')
     scheduled_date = fields.Date(string='Scheduled', required=True)
     counted_lines = fields.Integer(string='Lines Counted')
     variance_lines = fields.Integer(string='Variance Lines')
