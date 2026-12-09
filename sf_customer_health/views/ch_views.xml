@@ -46,11 +46,7 @@
                         <field name="notes"/>
                     </group>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -83,7 +79,7 @@
                 <field name="revenue_12m"/>
                 <field name="days_since_last_order"/>
                 <templates>
-                    <t t-name="kanban-box">
+                    <t t-name="card">
                         <div class="oe_kanban_global_click">
                             <div class="oe_kanban_details">
                                 <strong><field name="partner_id"/></strong><br/>
