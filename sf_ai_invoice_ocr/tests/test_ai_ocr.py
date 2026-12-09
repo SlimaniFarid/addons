@@ -1,3 +1,4 @@
+import base64
 from odoo.tests import TransactionCase
 
 class TestAiOcr(TransactionCase):
@@ -18,8 +19,7 @@ class TestAiOcr(TransactionCase):
     def test_ocr_request_creation(self):
         att = self.env['ir.attachment'].create({
             'name': 'test.pdf',
-            'datas': 'JVBERi0xLjQK',  # minimal PDF base64
-            'mimetype': 'application/pdf',
+            'raw': base64.b64decode('JVBERi0xLjQK'),  # minimal PDF base64
         })
         req = self.env['ai.ocr.request'].create({
             'provider_id': self.provider.id,
@@ -32,7 +32,7 @@ class TestAiOcr(TransactionCase):
         req = self.env['ai.ocr.request'].create({
             'provider_id': self.provider.id,
             'attachment_id': self.env['ir.attachment'].create({
-                'name': 'test.pdf', 'datas': 'JVBERi0xLjQK', 'mimetype': 'application/pdf'}).id,
+                'name': 'test.pdf', 'raw': base64.b64decode('JVBERi0xLjQK')}).id,
         })
         line = self.env['ai.ocr.line'].create({
             'request_id': req.id,
