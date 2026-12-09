@@ -429,7 +429,7 @@
     <record id="action_haccp_check" model="ir.actions.act_window">
         <field name="name">Checks</field>
         <field name="res_model">sf.haccp.check</field>
-        <field name="view_mode">list,pivot,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_haccp_check_search"/>
     </record>
 
@@ -548,7 +548,7 @@
     <record id="action_haccp_dashboard" model="ir.actions.act_window">
         <field name="name">Dashboard</field>
         <field name="res_model">sf.haccp.check</field>
-        <field name="view_mode">graph,pivot</field>
+        <field name="view_mode">graph,kanban</field>
         <field name="view_ids" eval="[(5, 0), (0, 0, {'view_mode': 'graph', 'view_id': ref('view_haccp_dashboard_graph')}), (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_haccp_dashboard_pivot')})]"/>
     </record>
 </odoo>
