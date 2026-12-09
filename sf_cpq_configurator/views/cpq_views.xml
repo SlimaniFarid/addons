@@ -24,13 +24,13 @@
                     <notebook>
                         <page string="Options">
                             <field name="option_ids">
-                                <tree string="Options" editable="bottom">
+                                <list string="Options" editable="bottom">
                                     <field name="name"/>
                                     <field name="code"/>
                                     <field name="sequence"/>
                                     <field name="price_adjust"/>
                                     <field name="active"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -43,12 +43,12 @@
         <field name="name">sf.cpq.attribute.tree</field>
         <field name="model">sf.cpq.attribute</field>
         <field name="arch" type="xml">
-            <tree string="CPQ Attributes">
+            <list string="CPQ Attributes">
                 <field name="name"/>
                 <field name="code"/>
                 <field name="sequence"/>
                 <field name="option_ids" widget="many2many_tags"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -82,12 +82,12 @@
         <field name="name">sf.cpq.option.tree</field>
         <field name="model">sf.cpq.option</field>
         <field name="arch" type="xml">
-            <tree string="CPQ Options">
+            <list string="CPQ Options">
                 <field name="name"/>
                 <field name="attribute_id"/>
                 <field name="code"/>
                 <field name="price_adjust"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -110,13 +110,13 @@
                     <notebook>
                         <page string="Configurations">
                             <field name="configuration_ids">
-                                <tree string="Configurations">
+                                <list string="Configurations">
                                     <field name="name"/>
                                     <field name="partner_id"/>
                                     <field name="quantity"/>
                                     <field name="total_price"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -129,10 +129,10 @@
         <field name="name">sf.cpq.configurator.tree</field>
         <field name="model">sf.cpq.configurator</field>
         <field name="arch" type="xml">
-            <tree string="CPQ Configurators">
+            <list string="CPQ Configurators">
                 <field name="product_id"/>
                 <field name="attribute_ids" widget="many2many_tags"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -144,7 +144,7 @@
             <form string="CPQ Configuration">
                 <header>
                     <button name="action_quote" string="Generate Quote"
-                            type="object" states="draft"/>
+                            type="object" invisible="state != 'draft'"/>
                 </header>
                 <sheet>
                     <div class="oe_title">
@@ -177,14 +177,14 @@
         <field name="name">sf.cpq.configuration.tree</field>
         <field name="model">sf.cpq.configuration</field>
         <field name="arch" type="xml">
-            <tree string="CPQ Configurations">
+            <list string="CPQ Configurations">
                 <field name="name"/>
                 <field name="product_id"/>
                 <field name="partner_id"/>
                 <field name="quantity"/>
                 <field name="total_price"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -208,20 +208,19 @@
     <record id="action_cpq_configuration" model="ir.actions.act_window">
         <field name="name">CPQ Configurations</field>
         <field name="res_model">sf.cpq.configuration</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="cpq_configuration_view_search"/>
     </record>
 
     <record id="action_cpq_configurator" model="ir.actions.act_window">
         <field name="name">CPQ Configurators</field>
         <field name="res_model">sf.cpq.configurator</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
     </record>
 
     <record id="action_cpq_attribute" model="ir.actions.act_window">
         <field name="name">CPQ Attributes</field>
         <field name="res_model">sf.cpq.attribute</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
     </record>
-
 </odoo>
