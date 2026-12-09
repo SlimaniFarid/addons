@@ -22,10 +22,15 @@ class SfRentalMaintenance(models.Model):
     ], string='Status', default='draft', copy=False)
     company_id = fields.Many2one('res.company', string='Company', store=True, default=lambda self: self.env.company)
 
+    @api.model_create_multi
+
     def create(self, vals_list):
         for vals in vals_list:
             if not vals.get('name'):
                 vals['name'] = self.env['ir.sequence'].next_by_code('sf.rental.maintenance')
+                if not vals['name']:
+                    _seq = self.env['ir.sequence'].sudo().search([('code', '=', 'sf.rental.maintenance')], limit=1)
+                    vals['name'] = _seq.next_by_id() if _seq else vals.get('name')
         return super().create(vals_list)
 
     def action_schedule(self):
@@ -79,7 +84,7 @@ class SfRentalMaintenance(models.Model):
         self.state = 'cancelled'
 
 # --- business booster (auto) ---
-class _Boost(models.Model):
+class _Boost(models.AbstractModel):
     _inherit = 'sf.rental.activity.mixin'
 
     active = fields.Boolean(string='Active', default=True)
@@ -97,7 +102,7 @@ class _Boost(models.Model):
 
 
 # --- wave_final ---
-class _RefreshBusiness(models.Model):
+class _RefreshBusiness(models.AbstractModel):
     _inherit = 'sf.rental.activity.mixin'
 
     def action_refresh_business(self):
