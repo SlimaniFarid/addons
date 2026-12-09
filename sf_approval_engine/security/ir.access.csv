@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_approval_template_user,sf.approval.template.user,sf.approval.template,sf_approval_engine.group_approval_user,r,
+access_sf_approval_template_manager,sf.approval.template.manager,sf.approval.template,sf_approval_engine.group_approval_manager,crud,
+access_sf_approval_step_user,sf.approval.step.user,sf.approval.step,sf_approval_engine.group_approval_user,r,
+access_sf_approval_step_manager,sf.approval.step.manager,sf.approval.step,sf_approval_engine.group_approval_manager,crud,
+access_sf_approval_request_user,sf.approval.request.user,sf.approval.request,sf_approval_engine.group_approval_user,cru,
+access_sf_approval_request_manager,sf.approval.request.manager,sf.approval.request,sf_approval_engine.group_approval_manager,crud,
+access_sf_approval_history_user,sf.approval.history.user,sf.approval.history,sf_approval_engine.group_approval_user,r,
+access_sf_approval_history_manager,sf.approval.history.manager,sf.approval.history,sf_approval_engine.group_approval_manager,crud,

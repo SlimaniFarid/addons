@@ -34,7 +34,7 @@ No configuration needed.
     'price': 49.0,
     'currency': 'EUR',
     'depends': ['base', 'mail'],
-    'data': ['security/approval_security.xml', 'security/ir.model.access.csv', 'data/approval_data.xml', 'views/approval_views.xml', 'views/approval_menus.xml'],
+    'data': ['security/approval_security.xml', 'security/ir.access.csv', 'data/approval_data.xml', 'views/approval_views.xml', 'views/approval_menus.xml'],
     'demo': ['demo/approval_demo.xml'],
     'images': ['static/description/banner.png', 'static/description/main_screenshot.png'],
     'installable': True,
