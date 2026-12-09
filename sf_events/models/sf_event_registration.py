@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo import fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -32,6 +32,8 @@ class SfEventRegistration(models.Model):
     ], string='Status', default='draft', copy=False)
     check_in_date = fields.Datetime(string='Check-in Date', readonly=True)
     company_id = fields.Many2one('res.company', string='Company', store=True, default=lambda self: self.env.company)
+
+    @api.model_create_multi
 
     def create(self, vals_list):
         for vals in vals_list:
