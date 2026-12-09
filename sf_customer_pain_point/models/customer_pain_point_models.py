@@ -24,7 +24,7 @@ class SfCustomer_pain_point(models.Model):
         ('identified', 'Identified'),
         ('in_progress', 'Being Addressed'),
         ('resolved', 'Resolved'),
-        ], string='Status', default=identified)
+        ], string='Status', default='identified')
     currency_id = fields.Many2one(related='company_id.currency_id')
     state = fields.Selection([
         ('draft', 'Draft'),
