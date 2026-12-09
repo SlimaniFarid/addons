@@ -15,8 +15,7 @@ class TestSfAiDocIntelligence(TransactionCase):
         })
         self.attachment = self.env['ir.attachment'].create({
             'name': 'test.pdf',
-            'datas': base64.b64encode(b'%PDF-1.4 test').decode(),
-            'mimetype': 'application/pdf',
+            'raw': b'%PDF-1.4 test',
         })
 
     def test_document_creation(self):
