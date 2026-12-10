@@ -6,7 +6,6 @@
         <field name="model">sf.export.dossier</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_export_documents.export_invoice_template</field>
-        <field name="report_file">sf_export_documents.export_invoice_template</field>
         <field name="binding_model_id" ref="model_sf_export_dossier"/>
         <field name="binding_type">report</field>
     </record>
@@ -16,7 +15,6 @@
         <field name="model">sf.export.dossier</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_export_documents.export_packing_template</field>
-        <field name="report_file">sf_export_documents.export_packing_template</field>
         <field name="binding_model_id" ref="model_sf_export_dossier"/>
         <field name="binding_type">report</field>
     </record>
@@ -26,7 +24,6 @@
         <field name="model">sf.export.dossier</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_export_documents.export_origin_template</field>
-        <field name="report_file">sf_export_documents.export_origin_template</field>
         <field name="binding_model_id" ref="model_sf_export_dossier"/>
         <field name="binding_type">report</field>
     </record>
@@ -36,7 +33,6 @@
         <field name="model">sf.export.dossier</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_export_documents.export_eur1_template</field>
-        <field name="report_file">sf_export_documents.export_eur1_template</field>
         <field name="binding_model_id" ref="model_sf_export_dossier"/>
         <field name="binding_type">report</field>
     </record>

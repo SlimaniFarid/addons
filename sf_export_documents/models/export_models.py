@@ -17,6 +17,9 @@ class ExportIncoterm(models.Model):
          _('This Incoterm code already exists.')),
     ]
 
+    if hasattr(models, 'Constraint'):
+        _code_uniq = models.Constraint('UNIQUE(code)', _('This Incoterm code already exists.'))
+
 
 class ExportDossier(models.Model):
     _name = 'sf.export.dossier'
@@ -72,6 +75,9 @@ class ExportDossier(models.Model):
          _('This dossier number already exists.')),
     ]
 
+    if hasattr(models, 'Constraint'):
+        _name_uniq = models.Constraint('UNIQUE(name)', _('This dossier number already exists.'))
+
     @api.depends('doc_invoice_ok', 'doc_packing_ok', 'doc_origin_ok',
                  'doc_eur_ok')
     def _compute_completeness(self):
@@ -83,16 +89,17 @@ class ExportDossier(models.Model):
                 dossier.doc_eur_ok,
             ])
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code('sf.export.dossier')
-            vals['name'] = 'EXP-%s' % seq
-        if not vals.get('origin_country_id'):
-            origin = self.env.company.sf_export_origin_country_id
-            if origin:
-                vals['origin_country_id'] = origin.id
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                seq = self.env['ir.sequence'].next_by_code('sf.export.dossier')
+                vals['name'] = 'EXP-%s' % seq
+            if not vals.get('origin_country_id'):
+                origin = self.env.company.sf_export_origin_country_id
+                if origin:
+                    vals['origin_country_id'] = origin.id
+        return super().create(vals_list)
 
     def action_start_preparation(self):
         self.ensure_one()
