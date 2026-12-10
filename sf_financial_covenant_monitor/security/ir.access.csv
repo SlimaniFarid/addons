@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_covenant_user,sf.covenant.user,sf.covenant,group_financial_covenant_monitor_user,cru,"[(1, '=', 1)]"
+access_sf_covenant_manager,sf.covenant.manager,sf.covenant,group_financial_covenant_monitor_manager,crud,"[(1, '=', 1)]"
