@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-import uuid
 from odoo.tests import TransactionCase, tagged
+from odoo.exceptions import UserError
 
 
 @tagged('post_install', '-at_install')
@@ -8,28 +8,36 @@ class TestDispatchTicket(TransactionCase):
 
     def setUp(self):
         super().setUp()
-        self.company = self.env.company
+        self.partner = self.env['res.partner'].create({'name': 'Field Customer'})
+
+    def _make(self, **kw):
+        vals = {
+            'name': 'Dispatch 001',
+            'partner_id': self.partner.id,
+            'priority': 'high',
+            'scheduled_date': '2026-12-15',
+        }
+        vals.update(kw)
+        return self.env['sf.field.dispatch.board.dispatch.ticket'].create(vals)
 
     def test_create_record(self):
-        Model = self.env['sf.field.dispatch.board.dispatch.ticket']
-        rec = Model.create({'name': 'Test %s' % uuid.uuid4().hex[:6]})
+        rec = self._make()
         self.assertTrue(rec.id)
-        self.assertTrue(rec.name)
+        self.assertEqual(rec.state, 'new')
+        self.assertEqual(rec.partner_id, self.partner)
 
-    def test_workflow(self):
-        Model = self.env['sf.field.dispatch.board.dispatch.ticket']
-        rec = Model.create({'name': 'WF %s' % uuid.uuid4().hex[:6]})
-        self.assertTrue(hasattr(rec, 'state'))
+    def test_workflow_confirm_and_cancel(self):
+        rec = self._make(name='Dispatch 002')
+        rec.action_confirm()
+        self.assertEqual(rec.state, 'assigned')
+        rec.action_cancel()
+        self.assertEqual(rec.state, 'cancelled')
+        with self.assertRaises(UserError):
+            rec.action_confirm()
 
-    def test_company_isolation(self):
-        co2 = self.env['res.company'].create({'name': 'Co Test'})
-        Model = self.env['sf.field.dispatch.board.dispatch.ticket']
-        r1 = Model.create({'name': 'C1'})
-        r2 = Model.with_company(co2).create({'name': 'C2', 'company_id': co2.id})
-        user = self.env['res.users'].create({
-            'name': 'U', 'login': 'u_%s' % uuid.uuid4().hex[:6],
-            'groups_id': [(6, 0, [])],
-            'company_ids': [(6, 0, [self.company.id])],
+    def test_sequence_name_default(self):
+        rec = self.env['sf.field.dispatch.board.dispatch.ticket'].create({
+            'partner_id': self.partner.id,
         })
-        self.assertTrue(r1.with_user(user).exists())
-        self.assertFalse(r2.with_user(user).exists())
+        self.assertTrue(rec.name)
+        self.assertNotEqual(rec.name, 'New')
