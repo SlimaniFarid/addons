@@ -19,7 +19,7 @@ fully integrated with your existing data.
 
 * One-click workflow from draft to done
 * Kanban view for instant visual overview
-* Smart filters (My records, To-do) to save time daily
+* Smart filters (My records, To-do) save time daily
 * Overdue detection highlights urgent items automatically
 * Responsible user assignment with full tracking
 
@@ -30,14 +30,13 @@ No configuration needed.
 
 """,
     'author': 'Ethan Miller',
-    'support': 'tech5262@gmail.com',
     'license': 'OPL-1',
-    'price': 6.95,
+    'price': 17.95,
     'currency': 'EUR',
     'depends': ['base', 'mail'],
-    'data': ['security/ir.model.access.csv', 'security/fac_security.xml', 'data/fac_data.xml', 'views/fac_views.xml'],
+    'data': ['security/fac_security.xml', 'security/ir.model.access.csv', 'data/fac_data.xml', 'views/fac_views.xml'],
+    'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
     'auto_install': False,
-    'images': ['static/description/banner.png'],
 }
