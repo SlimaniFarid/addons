@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_fac_site_user,sf.facility.site.user,sf.facility.site,group_sf_fac_user,cru,"[(1, '=', 1)]"
+access_sf_fac_site_manager,sf.facility.site.manager,sf.facility.site,group_sf_fac_manager,crud,"[(1, '=', 1)]"
+access_sf_fac_room_user,sf.facility.room.user,sf.facility.room,group_sf_fac_user,cru,"[(1, '=', 1)]"
+access_sf_fac_room_manager,sf.facility.room.manager,sf.facility.room,group_sf_fac_manager,crud,"[(1, '=', 1)]"
+access_sf_fac_booking_user,sf.facility.booking.user,sf.facility.booking,group_sf_fac_user,crud,"[(1, '=', 1)]"
+access_sf_fac_booking_manager,sf.facility.booking.manager,sf.facility.booking,group_sf_fac_manager,crud,"[(1, '=', 1)]"
