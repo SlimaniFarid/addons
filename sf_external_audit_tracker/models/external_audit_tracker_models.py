@@ -57,11 +57,16 @@ class _Boost(models.Model):
         string='Overdue', compute='_boost_is_overdue',
         store=True)
 
-    @api.depends('due_date', 'state')
+    @api.depends('state')
     def _boost_is_overdue(self):
         today = fields.Date.context_today(self)
         for rec in self:
-            dl = rec.due_date
+            _date_candidates = ['due_date','end_date','date_deadline','expiration_date','expiry_date','deadline','last_review_date','response_due_date','review_date','download_expiry_date','date']
+            dl = None
+            for _fn in _date_candidates:
+                if _fn in rec._fields:
+                    dl = rec[_fn]
+                    break
             terminal = False
 
             terminal = rec.state in ('done', 'cancelled', 'closed', 'resolved', 'expired', 'rejected', 'obsolete', 'archived')

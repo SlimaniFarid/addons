@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_audit_finding_user,sf.audit.finding.user,sf.audit.finding,group_external_audit_tracker_user,cru,"[(1, '=', 1)]"
+access_sf_audit_finding_manager,sf.audit.finding.manager,sf.audit.finding,group_external_audit_tracker_manager,crud,"[(1, '=', 1)]"
