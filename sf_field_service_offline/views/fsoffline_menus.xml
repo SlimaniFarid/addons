@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="action_fsoffline_technician" model="ir.actions.act_window">
         <field name="name">Technicians</field>
@@ -26,11 +27,8 @@
                     <button name="action_reset_cache" type="object" string="Reset Cache" class="btn-secondary"/>
                 </header>
                 <sheet>
-                    <div class="oe_button_box">
-                        <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-power-off">
-                            <field name="active" widget="boolean_toggle" options="{'terminology': {'on': 'Active', 'off': 'Inactive'}}"/>
-                        </button>
-                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
                     <group>
                         <group>
                             <field name="user_id"/>
@@ -60,11 +58,7 @@
                         </group>
                     </group>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>

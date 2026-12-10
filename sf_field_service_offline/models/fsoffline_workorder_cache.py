@@ -7,20 +7,14 @@ class _RefreshBusiness(models.Model):
     _inherit = 'fsoffline.technician'
 
     def action_refresh_business(self):
-        """Pull employee tenure and status."""
+        """Post a status summary to chatter (generic)."""
         for rec in self:
-            emp = getattr(rec, 'employee_id', False)
-            if not emp:
-                continue
-            hire = emp.first_contract_date or False
-            years = ''
-            if hire:
-                delta = (fields.Date.context_today(rec) - hire).days
-                years = ', tenure {:.1f}y'.format(delta / 365.25)
-            rec.message_post(body=_('{name} ({dept}){tenure}, '
-                                    'active={act}.').format(
-                name=emp.name,
-                dept=emp.department_id.name or '-',
-                tenure=years,
-                act=emp.active))
+            parts = []
+            for fname in ('state', 'user_id', 'company_id'):
+                val = getattr(rec, fname, False)
+                if val:
+                    parts.append('{0}: {1}'.format(
+                        fname, val.display_name if hasattr(val, 'display_name')
+                        else val))
+            rec.message_post(body=' | '.join(parts) or 'No data.')
         return True

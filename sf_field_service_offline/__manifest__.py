@@ -1,43 +1,33 @@
 {
     'name': 'Field Service Offline-First Mobile',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0',
     'category': 'Services',
-    'summary': 'True offline-first mobile app for field technicians with background sync',
+    'summary': 'Offline sync management for field technicians with device, cache, and work-order tracking.',
     'description': """
 Field Service Offline
 =====================
 
-True offline-first mobile app for field technicians with background sync
-
-**Why you need this**
-
-Stop losing time on spreadsheets and manual tracking.
-This module gives your team a dedicated tool inside Odoo,
-fully integrated with your existing data.
+Manage field technician devices, cached work orders, and sync logs for offline field operations.
 
 **Key features**
 
-* One-click workflow from draft to done
-* Kanban view for instant visual overview
-* Smart filters (My records, To-do) to save time daily
-* Overdue detection highlights urgent items automatically
-* Responsible user assignment with full tracking
+* Technician device and sync status tracking
+* Cached work-order records linked to project tasks
+* Sync log history with conflict and error details
+* Manual sync and cache reset actions
 
 **Getting started**
 
-Install and start creating records immediately.
-No configuration needed.
-
+Install, register a technician device, and start tracking sync and cached work orders.
 """,
     'author': 'Ethan Miller',
-    'support': 'tech5262@gmail.com',
     'license': 'OPL-1',
     'price': 25.95,
     'currency': 'EUR',
-    'depends': ['base', 'industry_fsm', 'stock', 'mail', 'hr', 'project'],
-    'data': ['security/ir.model.access.csv', 'views/fsoffline_menus.xml', 'data/fsoffline_data.xml'],
+    'depends': ['base', 'stock', 'mail', 'hr', 'project'],
+    'data': ['security/sf_field_service_offline_security.xml', 'security/ir.access.csv', 'views/fsoffline_menus.xml', 'data/fsoffline_data.xml'],
+    'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
     'auto_install': False,
-    'images': ['static/description/banner.png'],
 }
