@@ -12,12 +12,12 @@ class DispatchTicket(models.Model):
     currency_id = fields.Many2one(related='company_id.currency_id', store=True)
     company_id = fields.Many2one('res.company', string='Company', required=True, store=True, default=lambda self: self.env.company)
 
-    name = fields.Ticket(string='Name', required=True)
-    partner_id = fields.res.partner(string='Partner Id', required=True)
-    technician_id = fields.res.users(string='Technician Id')
-    priority = fields.low,normal,high,urgent(string='Priority', default='normal')
-    scheduled_date = fields.Scheduled(string='Scheduled Date')
-    state = fields.new,assigned,en_route,in_progress,done,cancelled(string='State', default='new tracking', tracking=True)
+    name = fields.Char(string='Name', required=True, default='New', copy=False)
+    partner_id = fields.Many2one('res.partner', string='Partner', required=True)
+    technician_id = fields.Many2one('res.users', string='Technician')
+    priority = fields.Selection([('low', 'Low'), ('normal', 'Normal'), ('high', 'High'), ('urgent', 'Urgent')], string='Priority', default='normal')
+    scheduled_date = fields.Date(string='Scheduled Date')
+    state = fields.Selection([('new', 'New'), ('assigned', 'Assigned'), ('en_route', 'En Route'), ('in_progress', 'In Progress'), ('done', 'Done'), ('cancelled', 'Cancelled')], string='State', default='new', tracking=True)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -26,19 +26,21 @@ class DispatchTicket(models.Model):
                 vals['name'] = self.env['ir.sequence'].next_by_code('sf.field.dispatch.board.dispatch.ticket') or _('New')
         return super().create(vals_list)
 
-    def action_confirm(self):
-        for rec in self:
-            if rec.state not in ('draft',):
-                raise UserError(_('Only draft records can be confirmed.'))
-            rec.state = rec._get_next_state()
-    
     def _get_next_state(self):
         states = [s[0] for s in self._fields['state'].selection]
         idx = states.index(self.state)
         return states[min(idx + 1, len(states) - 1)]
 
+    def action_confirm(self):
+        for rec in self:
+            if rec.state in ('done', 'cancelled'):
+                raise UserError(_('Done or cancelled records cannot be confirmed.'))
+            rec.state = rec._get_next_state()
+        return True
+
     def action_cancel(self):
         self.write({'state': 'cancelled'})
+
 
 # --- business booster (auto) ---
 class _Boost(models.Model):
@@ -49,13 +51,6 @@ class _Boost(models.Model):
         'res.users', string='Responsible', tracking=True,
         index=True, default=lambda self: self.env.user,
         help='Internal owner responsible for this record.')
-    def action_confirm(self):
-        res = super().action_confirm()
-        for rec in self:
-                vals = {'Record': rec.display_name or rec.name}
-                vals['Responsible'] = rec.user_id.name
-                rec.message_post(body=', '.join('%s: %s' % kv for kv in vals.items()))
-        return res
 
 
 # --- wave_final ---

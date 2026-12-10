@@ -2,32 +2,24 @@
     'name': 'Field Dispatch Board',
     'version': '18.0.1.0.0',
     'category': 'Operations',
-    'summary': 'Dispatch board with skills matching, route optimization, SLA timers and mobile check-in/out.',
+    'summary': 'Field dispatch tickets with technician assignment, scheduling, and workflow tracking.',
     'description': """
 Field Dispatch Board
 ====================
 
-Dispatch board with skills matching, route optimization, SLA timers and mobile check-in/out.
-
-**Why you need this**
-
-Stop losing time on spreadsheets and manual tracking.
-This module gives your team a dedicated tool inside Odoo,
-fully integrated with your existing data.
+Manage field dispatch tickets with technician assignment, scheduling, and a clear workflow.
 
 **Key features**
 
-* One-click workflow from draft to done
-* Kanban view for instant visual overview
-* Smart filters (My records, To-do) save time daily
-* Overdue detection highlights urgent items automatically
-* Responsible user assignment with full tracking
+* Dispatch ticket workflow from new to done
+* Technician and customer assignment
+* Scheduled date and priority tracking
+* Kanban, list, and form views
+* Chatter and responsible user tracking
 
 **Getting started**
 
-Install and start creating records immediately.
-No configuration needed.
-
+Install and start creating dispatch tickets immediately.
 """,
     'author': 'Ethan Miller',
     'website': 'https://www.smartersaas.com',
