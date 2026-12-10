@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_field_service_customer_satisfaction_user,sf.field_service_customer_satisfaction.user,sf.field_service_customer_satisfaction,group_field_service_customer_satisfaction_user,cru,"[(1, '=', 1)]"
+access_sf_field_service_customer_satisfaction_manager,sf.field_service_customer_satisfaction.manager,sf.field_service_customer_satisfaction,group_field_service_customer_satisfaction_manager,crud,"[(1, '=', 1)]"
