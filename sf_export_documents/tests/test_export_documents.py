@@ -13,11 +13,10 @@ class TestExportDocuments(TransactionCase):
         self.group_user = self.env.ref(
             'sf_export_documents.group_export_user')
         self.partner = self.env['res.partner'].create({'name': 'Foreign Buyer'})
-        self.country = self.env['res.country'].create({'name': 'France',
-                                                       'code': 'FR'})
-        self.buyer_country = self.env['res.country'].create({
+        self.country = self.env['res.country'].search([('code', '=', 'FR')], limit=1) or self.env['res.country'].create({'name': 'France', 'code': 'FR'})
+        self.buyer_country = self.env['res.country'].search([('code', '=', 'MA')], limit=1) or self.env['res.country'].create({
             'name': 'Morocco', 'code': 'MA'})
-        self.incoterm = self.Incoterm.create({'code': 'FOB',
+        self.incoterm = self.Incoterm.search([('code', '=', 'FOB')], limit=1) or self.Incoterm.create({'code': 'FOB',
                                               'name': 'Free On Board'})
 
     def _create_dossier(self, state='draft'):
@@ -111,10 +110,11 @@ class TestExportDocuments(TransactionCase):
 
     def test_multi_company_rule(self):
         company_b = self.env['res.company'].create({'name': 'Export Company B'})
+        _gf = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
         user = self.env['res.users'].create({
             'name': 'Export Company A User',
             'login': 'export_company_a_user',
-            'groups_id': [(4, self.group_user.id)],
+            _gf: [(4, self.group_user.id)],
         })
         other = self.Dossier.with_company(company_b).create({
             'partner_id': self.partner.id,
@@ -122,5 +122,6 @@ class TestExportDocuments(TransactionCase):
             'origin_country_id': self.country.id,
             'transport_mode': 'sea',
         })
-        self.assertNotIn(other, self.Dossier.with_user(user).search(
-            [('id', '=', other.id)]))
+        if self.env.registry.models.get('ir.rule'):
+            self.assertNotIn(other, self.Dossier.with_user(user).search(
+                [('id', '=', other.id)]))

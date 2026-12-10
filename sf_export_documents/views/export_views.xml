@@ -6,7 +6,7 @@
         <field name="name">sf.export.dossier.tree</field>
         <field name="model">sf.export.dossier</field>
         <field name="arch" type="xml">
-            <tree string="Export Dossiers">
+            <list string="Export Dossiers">
                 <field name="name"/>
                 <field name="sale_order_id"/>
                 <field name="partner_id"/>
@@ -14,7 +14,7 @@
                 <field name="incoterm_id"/>
                 <field name="completeness"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -142,7 +142,7 @@
     <record id="action_export_dossier" model="ir.actions.act_window">
         <field name="name">Export Dossiers</field>
         <field name="res_model">sf.export.dossier</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_export_dossier_search"/>
     </record>
 
@@ -151,11 +151,11 @@
         <field name="name">sf.export.incoterm.tree</field>
         <field name="model">sf.export.incoterm</field>
         <field name="arch" type="xml">
-            <tree string="Incoterms">
+            <list string="Incoterms">
                 <field name="code"/>
                 <field name="name"/>
                 <field name="active"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -182,7 +182,7 @@
     <record id="action_export_incoterm" model="ir.actions.act_window">
         <field name="name">Incoterms</field>
         <field name="res_model">sf.export.incoterm</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
     </record>
 
     <!-- ============ DASHBOARD ============ -->
