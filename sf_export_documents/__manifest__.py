@@ -1,6 +1,6 @@
 {
     'name': 'Export Documents & Customs Compliance',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0',
     'category': 'Operations',
     'summary': 'Export pack documents, Incoterms, completeness control and dossier workflow',
     'description': """
@@ -19,7 +19,7 @@ fully integrated with your existing data.
 
 * One-click workflow from draft to done
 * Kanban view for instant visual overview
-* Smart filters (My records, To-do) to save time daily
+* Smart filters (My records, To-do) save time daily
 * Overdue detection highlights urgent items automatically
 * Responsible user assignment with full tracking
 
@@ -30,14 +30,13 @@ No configuration needed.
 
 """,
     'author': 'Ethan Miller',
-    'support': 'tech5262@gmail.com',
     'license': 'OPL-1',
-    'price': 11.95,
+    'price': 17.95,
     'currency': 'EUR',
     'depends': ['base', 'mail', 'contacts', 'sale', 'product'],
     'data': ['security/export_security.xml', 'security/ir.model.access.csv', 'views/export_views.xml', 'views/export_reports.xml', 'views/res_config_settings_views.xml', 'views/export_menus.xml', 'data/export_data.xml'],
+    'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
     'auto_install': False,
-    'images': ['static/description/banner.png'],
 }
