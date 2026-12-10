@@ -20,6 +20,9 @@ class SfFinancial_ratio_dashboard(models.Model):
     current_ratio = fields.Float(string='Current Ratio')
     debt_ratio = fields.Float(string='Debt Ratio')
     currency_id = fields.Many2one(related='company_id.currency_id')
+    state = fields.Selection([
+        ('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('done', 'Done'),
+    ], string='Status', default='draft', tracking=True)
 
     @api.model_create_multi
     def create(self, vals_list):
