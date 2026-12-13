@@ -81,6 +81,11 @@ class SfFreightInvoice(models.Model):
          'unique(carrier_id, invoice_ref, company_id)',
          'This carrier invoice number already exists for this carrier.'),
     ]
+    if hasattr(models, 'Constraint'):
+        _sql_constraints = []
+        _sf_freight_invoice_uniq = models.Constraint(
+            'unique(carrier_id, invoice_ref, company_id)',
+            'This carrier invoice number already exists for this carrier.')
 
     @api.depends('line_ids.amount_billed', 'line_ids.amount_expected')
     def _compute_totals(self):
@@ -112,7 +117,7 @@ class SfFreightInvoice(models.Model):
     def write(self, vals):
         if 'state' in vals:
             flow = {
-                'draft': {'draft', 'imported', 'cancelled'},
+                'draft': {'draft', 'imported', 'matched', 'discrepancy', 'cancelled'},
                 'imported': {'imported', 'matched', 'validated',
                              'discrepancy', 'cancelled'},
                 'matched': {'matched', 'validated', 'discrepancy',
@@ -206,7 +211,8 @@ class SfFreightInvoice(models.Model):
                         })
                         line.status = 'variance'
                         continue
-                if not picking and line.tracking_ref:
+                can_match_pickings = 'carrier_tracking_ref' in self.env['stock.picking']._fields
+                if not picking and line.tracking_ref and can_match_pickings:
                     new_findings.append({
                         'invoice_id': inv.id,
                         'invoice_line_id': line.id,
@@ -247,7 +253,10 @@ class SfFreightInvoice(models.Model):
         refs = [r for r in inv.line_ids.mapped('tracking_ref') if r]
         if not refs:
             return {}
-        pickings = self.env['stock.picking'].search([
+        Picking = self.env['stock.picking']
+        if 'carrier_tracking_ref' not in Picking._fields:
+            return {}
+        pickings = Picking.search([
             ('carrier_tracking_ref', 'in', refs),
         ])
         return {p.carrier_tracking_ref: p for p in pickings}
@@ -271,14 +280,19 @@ class SfFreightInvoice(models.Model):
         manager_group = self.env.ref(
             'sf_freight_audit.group_sf_freight_audit_manager',
             raise_if_not_found=False)
-        users = manager_group.users if manager_group else self.env.user
+        if manager_group:
+            users = manager_group.users if 'users' in manager_group._fields else manager_group.user_ids
+        else:
+            users = self.env.user
         user = users[:1] or self.env.user
-        existing = self.env['mail.activity'].search([
+        domain = [
             ('res_model', '=', self._name),
             ('res_id', '=', self.id),
             ('activity_type_id', '=', todo.id if todo else False),
-            ('done', '=', False),
-        ])
+        ]
+        if 'done' in self.env['mail.activity']._fields:
+            domain.append(('done', '=', False))
+        existing = self.env['mail.activity'].search(domain)
         if existing:
             return
         self.activity_schedule(

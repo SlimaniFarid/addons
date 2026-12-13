@@ -86,10 +86,6 @@
                 <field name="name"/>
                 <field name="partner_id"/>
                 <filter name="active" string="Active" domain="[('state', '=', 'active')]"/>
-                <group expand="0" string="Group By">
-                    <filter name="by_carrier" string="Carrier" context="{'group_by': 'partner_id'}"/>
-                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
-                </group>
             </search>
         </field>
     </record>

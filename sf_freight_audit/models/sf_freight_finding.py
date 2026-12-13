@@ -44,7 +44,7 @@ class SfFreightFinding(models.Model):
         ('disputed', 'Disputed'),
         ('resolved', 'Resolved'),
         ('waived', 'Waived'),
-    ], string='Status', default='open', tracking=True, index=True)
+    ], string='Status', default='open', index=True)
     dispute_id = fields.Many2one('sf.freight.dispute', string='Dispute',
                                  ondelete='set null')
     note = fields.Html(string='Note')
