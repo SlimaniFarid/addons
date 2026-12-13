@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
+from odoo.exceptions import ValidationError
 
 
 class AssetDepreciation(models.Model):
@@ -22,7 +23,7 @@ class AssetDepreciation(models.Model):
     def _check_amount(self):
         for line in self:
             if line.amount < 0:
-                raise models.ValidationError(
+                raise ValidationError(
                     _('Depreciation amount must be positive.'))
 
 

@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_fixed_asset_category_user,sf.fixed.asset.category.user,sf.fixed.asset.category,group_fixed_assets_user,ru,"[(1, '=', 1)]"
+access_fixed_asset_category_manager,sf.fixed.asset.category.manager,sf.fixed.asset.category,group_fixed_assets_manager,crud,"[(1, '=', 1)]"
+access_fixed_asset_user,sf.fixed.asset.user,sf.fixed.asset,group_fixed_assets_user,ru,"[(1, '=', 1)]"
+access_fixed_asset_manager,sf.fixed.asset.manager,sf.fixed.asset,group_fixed_assets_manager,crud,"[(1, '=', 1)]"
+access_fixed_asset_depreciation_user,sf.fixed.asset.depreciation.user,sf.fixed.asset.depreciation,group_fixed_assets_user,ru,"[(1, '=', 1)]"
+access_fixed_asset_depreciation_manager,sf.fixed.asset.depreciation.manager,sf.fixed.asset.depreciation,group_fixed_assets_manager,crud,"[(1, '=', 1)]"
