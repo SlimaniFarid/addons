@@ -29,6 +29,9 @@ class FreightCarrier(models.Model):
     _sql_constraints = [
         ('code_uniq', 'unique(code)', 'Carrier code must be unique.'),
     ]
+    if hasattr(models, 'Constraint'):
+        _sql_constraints = []
+        _code_uniq = models.Constraint('unique(code)', 'Carrier code must be unique.')
 
     @api.model
     def compute_cost(self, carrier, weight, volume, value):

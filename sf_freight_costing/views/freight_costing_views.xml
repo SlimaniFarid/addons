@@ -25,13 +25,13 @@
                         <group>
                             <field name="cost_method"/>
                             <field name="fixed_price"
-                                   invisible="[('cost_method', '!=', 'fixed')]"/>
+                                   invisible="cost_method != 'fixed'"/>
                             <field name="per_kg"
-                                   invisible="[('cost_method', '!=', 'weight')]"/>
+                                   invisible="cost_method != 'weight'"/>
                             <field name="per_m3"
-                                   invisible="[('cost_method', '!=', 'volume')]"/>
+                                   invisible="cost_method != 'volume'"/>
                             <field name="percent_value"
-                                   invisible="[('cost_method', '!=', 'value')]"/>
+                                   invisible="cost_method != 'value'"/>
                         </group>
                         <group>
                             <field name="min_charge"/>
@@ -46,13 +46,13 @@
         <field name="name">sf.freight.carrier.tree</field>
         <field name="model">sf.freight.carrier</field>
         <field name="arch" type="xml">
-            <tree string="Freight Carriers">
+            <list string="Freight Carriers">
                 <field name="name"/>
                 <field name="code"/>
                 <field name="cost_method"/>
                 <field name="min_charge"/>
                 <field name="currency_id"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -65,7 +65,7 @@
                 <header>
                     <button name="action_mark_actual" type="object"
                             string="Mark Actual" class="btn-primary"
-                            invisible="[('state', 'not in', ('estimated',))]"/>
+                            invisible="state != 'estimated'"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -100,14 +100,14 @@
         <field name="name">sf.freight.cost.tree</field>
         <field name="model">sf.freight.cost</field>
         <field name="arch" type="xml">
-            <tree string="Freight Costs">
+            <list string="Freight Costs">
                 <field name="date"/>
                 <field name="picking_id"/>
                 <field name="carrier_id"/>
                 <field name="weight"/>
                 <field name="total_cost"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -133,14 +133,14 @@
                         </group>
                     </group>
                     <field name="sf_freight_cost_ids">
-                        <tree string="Freight Costs" editable="bottom">
+                        <list string="Freight Costs" editable="bottom">
                             <field name="date"/>
                             <field name="carrier_id"/>
                             <field name="weight"/>
                             <field name="volume"/>
                             <field name="total_cost"/>
                             <field name="state"/>
-                        </tree>
+                        </list>
                     </field>
                 </page>
             </xpath>
@@ -151,13 +151,13 @@
     <record id="action_freight_carrier" model="ir.actions.act_window">
         <field name="name">Carriers</field>
         <field name="res_model">sf.freight.carrier</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
     </record>
 
     <record id="action_freight_cost" model="ir.actions.act_window">
         <field name="name">Freight Costs</field>
         <field name="res_model">sf.freight.cost</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
     </record>
 
 </odoo>
