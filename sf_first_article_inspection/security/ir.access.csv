@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_fai_report_inspector,sf.fai.report.inspector,sf.fai.report,group_fai_inspector,cru,"[(1, '=', 1)]"
+access_fai_report_engineer,sf.fai.report.engineer,sf.fai.report,group_fai_engineer,crud,"[(1, '=', 1)]"
+access_fai_report_manager,sf.fai.report.manager,sf.fai.report,group_fai_manager,crud,"[(1, '=', 1)]"
+access_fai_char_inspector,sf.fai.characteristic.inspector,sf.fai.characteristic,group_fai_inspector,cru,"[(1, '=', 1)]"
+access_fai_char_engineer,sf.fai.characteristic.engineer,sf.fai.characteristic,group_fai_engineer,crud,"[(1, '=', 1)]"
+access_fai_nc_inspector,sf.fai.nonconformance.inspector,sf.fai.nonconformance,group_fai_inspector,cru,"[(1, '=', 1)]"
+access_fai_nc_engineer,sf.fai.nonconformance.engineer,sf.fai.nonconformance,group_fai_engineer,crud,"[(1, '=', 1)]"
+access_fai_approval_inspector,sf.fai.approval.inspector,sf.fai.approval,group_fai_inspector,ru,"[(1, '=', 1)]"
+access_fai_approval_engineer,sf.fai.approval.engineer,sf.fai.approval,group_fai_engineer,crud,"[(1, '=', 1)]"

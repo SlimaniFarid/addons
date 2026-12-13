@@ -47,8 +47,10 @@ class FAIReport(models.Model):
         ('part_fai_type_uniq', 'unique(part_id, fai_type, date)',
          'Only one FAI per part/type/date combination.'),
     ]
+    if hasattr(models, 'Constraint'):
+        _part_fai_type_uniq = models.Constraint('unique(part_id, fai_type, date)', 'Only one FAI per part/type/date combination.')
 
-    @api.depends('part_id', 'date', 'id')
+    @api.depends('part_id', 'date')
     def _compute_display_name(self):
         for report in self:
             report.display_name = f"FAI-{report.id:06d}"
@@ -71,11 +73,11 @@ class FAIReport(models.Model):
         # Create approval records for required approvers
         for report in self:
             if not report.approval_ids:
-                # Add default approvals - supplier quality, customer quality
-                self.env['sf.fai.approval'].create([
-                    {'report_id': report.id, 'role': 'supplier_quality', 'user_id': report.create_uid.id},
-                    {'report_id': report.id, 'role': 'customer_quality'},
-                ])
+                self.env['sf.fai.approval'].create({
+                    'report_id': report.id,
+                    'role': 'supplier_quality',
+                    'user_id': report.create_uid.id,
+                })
 
     def action_approve(self):
         self.write({'state': 'approved'})
@@ -90,6 +92,7 @@ class FAIReport(models.Model):
 # --- wave_final ---
 class _RefreshBusiness(models.Model):
     _inherit = 'sf.fai.approval'
+    _description = 'FAI Approval'
 
     def action_refresh_business(self):
         """Pull active MO count and average yield."""
@@ -100,7 +103,9 @@ class _RefreshBusiness(models.Model):
                   for mo in done if mo.product_qty]
         avg_yield = sum(yields) / len(yields) if yields else 0.0
         for rec in self:
-            rec.message_post(body=_(
-                '{a} active MO(s), avg yield {y:.1f}% on last {d} done.')
-                .format(a=len(active), y=avg_yield, d=len(done)))
+            report = rec.report_id
+            if report:
+                report.message_post(body=_(
+                    '{a} active MO(s), avg yield {y:.1f}% on last {d} done.')
+                    .format(a=len(active), y=avg_yield, d=len(done)))
         return True

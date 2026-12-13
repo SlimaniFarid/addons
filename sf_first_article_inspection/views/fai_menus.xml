@@ -2,7 +2,7 @@
 <odoo>
     <menuitem id="menu_fai_root"
               name="First Article Inspection"
-              parent="quality.menu_quality_root"
+              parent="mrp.menu_mrp_root"
               sequence="95"/>
 
     <menuitem id="menu_fai_reports"
