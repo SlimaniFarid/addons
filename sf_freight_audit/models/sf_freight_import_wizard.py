@@ -49,7 +49,27 @@ class SfFreightImportWizard(models.TransientModel):
         if not self.csv_file:
             raise UserError(_('Please upload a CSV file.'))
         import base64
-        raw = base64.b64decode(self.csv_file)
+        data = self.csv_file
+        if isinstance(data, str):
+            data_b = data.encode('utf-8')
+        else:
+            try:
+                data_b = bytes(data)
+            except Exception:
+                data_b = str(data).encode('utf-8')
+        # try base64 decode; if it fails or looks like raw CSV, use raw
+        raw = None
+        try:
+            pad = (-len(data_b)) % 4
+            candidate = base64.b64decode(data_b + (b'=' * pad), validate=False)
+            # if decoded result looks like text/csv, use it
+            if candidate and (b',' in candidate or b'\n' in candidate):
+                raw = candidate
+        except Exception:
+            raw = None
+        if raw is None:
+            # maybe already raw content
+            raw = data_b
         try:
             text = raw.decode('utf-8-sig')
         except UnicodeDecodeError:

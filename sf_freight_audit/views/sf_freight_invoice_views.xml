@@ -123,11 +123,6 @@
                 <field name="carrier_id"/>
                 <filter name="discrepancy" string="Discrepancy" domain="[('state', '=', 'discrepancy')]"/>
                 <filter name="with_findings" string="Open Findings" domain="[('open_finding_count', '>', 0)]"/>
-                <group expand="0" string="Group By">
-                    <filter name="by_carrier" string="Carrier" context="{'group_by': 'carrier_id'}"/>
-                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
-                    <filter name="by_month" string="Month" context="{'group_by': 'invoice_date:month'}"/>
-                </group>
             </search>
         </field>
     </record>

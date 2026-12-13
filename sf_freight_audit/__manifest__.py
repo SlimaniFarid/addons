@@ -19,7 +19,7 @@ fully integrated with your existing data.
 
 * One-click workflow from draft to done
 * Kanban view for instant visual overview
-* Smart filters (My records, To-do) to save time daily
+* Smart filters (My records, To-do) save time daily
 * Overdue detection highlights urgent items automatically
 * Responsible user assignment with full tracking
 
@@ -30,15 +30,14 @@ No configuration needed.
 
 """,
     'author': 'Ethan Miller',
-    'support': 'tech5262@gmail.com',
     'website': 'https://www.smartersaas.com',
     'license': 'OPL-1',
     'price': 25.95,
     'currency': 'EUR',
     'depends': ['base', 'mail', 'account', 'stock'],
     'data': ['security/sf_freight_audit_security.xml', 'security/ir.model.access.csv', 'data/sf_freight_audit_sequence.xml', 'data/sf_freight_audit_cron.xml', 'views/sf_freight_contract_views.xml', 'views/sf_freight_invoice_views.xml', 'views/sf_freight_rule_views.xml', 'views/sf_freight_audit_menus.xml', 'report/sf_freight_audit_reports.xml'],
+    'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
     'auto_install': False,
-    'images': ['static/description/banner.png'],
 }

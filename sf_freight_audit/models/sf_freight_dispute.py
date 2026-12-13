@@ -122,16 +122,20 @@ class SfFreightDispute(models.Model):
                     'Resolve only from carrier_response state.'))
             if not d.amount_claimed:
                 raise UserError(_('Nothing to claim.'))
-            journal = self.env['account.journal'].search([
-                ('company_id', '=', d.company_id.id),
-                ('type', '=', 'purchase'),
-            ], limit=1)
+            jdomain = [('type', '=', 'purchase')]
+            if 'company_ids' in self.env['account.journal']._fields:
+                jdomain.append(('company_ids', 'in', d.company_id.id))
+            else:
+                jdomain.append(('company_id', '=', d.company_id.id))
+            journal = self.env['account.journal'].search(jdomain, limit=1)
             if not journal:
                 raise UserError(_('No purchase journal found.'))
-            account = self.env['account.account'].search([
-                ('account_type', '=', 'expense'),
-                ('company_id', '=', d.company_id.id),
-            ], limit=1)
+            adomain = [('account_type', '=', 'expense')]
+            if 'company_ids' in self.env['account.account']._fields:
+                adomain.append(('company_ids', 'in', d.company_id.id))
+            else:
+                adomain.append(('company_id', '=', d.company_id.id))
+            account = self.env['account.account'].search(adomain, limit=1)
             move = self.env['account.move'].create({
                 'move_type': 'in_refund',
                 'partner_id': d.carrier_id.id,
@@ -184,11 +188,13 @@ class SfFreightDispute(models.Model):
                 ('write_date', '<', deadline_warn),
             ])
             for d in disputes:
-                existing = self.env['mail.activity'].search([
+                domain = [
                     ('res_model', '=', self._name),
                     ('res_id', '=', d.id),
-                    ('done', '=', False),
-                ], limit=1)
+                ]
+                if 'done' in self.env['mail.activity']._fields:
+                    domain.append(('done', '=', False))
+                existing = self.env['mail.activity'].search(domain, limit=1)
                 if existing:
                     continue
                 d.activity_schedule(
