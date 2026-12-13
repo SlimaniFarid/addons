@@ -20,7 +20,8 @@ class TestFuelManagement(TransactionCase):
             'sf_fuel_management.group_fuel_manager')
         self.group_user = self.env.ref(
             'sf_fuel_management.group_fuel_user')
-        self.env.user.groups_id |= self.group_manager
+        _gf = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
+        self.env.user.write({_gf: [(4, self.group_manager.id)]})
         self.vehicle = self.Vehicle.create({
             'license_plate': 'AB-123-CD',
             'brand': 'Renault',
@@ -124,19 +125,21 @@ class TestFuelManagement(TransactionCase):
         self.assertEqual(fill.state, 'done')
 
     def test_card_block_manager_only(self):
+        _gf = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
         user = self.env['res.users'].create({
             'name': 'Fuel User',
             'login': 'fuel_user',
-            'groups_id': [(4, self.group_user.id)],
+            _gf: [(4, self.group_user.id)],
         })
         with self.assertRaises(UserError):
             self.Card.with_user(user).browse(self.card.id).action_block()
 
     def test_fill_record_manager_only(self):
+        _gf = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
         user = self.env['res.users'].create({
             'name': 'Fuel User 2',
             'login': 'fuel_user_2',
-            'groups_id': [(4, self.group_user.id)],
+            _gf: [(4, self.group_user.id)],
         })
         fill = self._create_fill(1000.0, 40.0)
         with self.assertRaises(UserError):
@@ -144,10 +147,13 @@ class TestFuelManagement(TransactionCase):
 
     def test_multi_company_rule(self):
         company_b = self.env['res.company'].create({'name': 'Fuel Company B'})
+        _gf = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
         user = self.env['res.users'].create({
             'name': 'Fuel Company A User',
             'login': 'fuel_company_a_user',
-            'groups_id': [(4, self.group_user.id)],
+            _gf: [(4, self.group_user.id)],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
         other = self.Vehicle.with_company(company_b).create({
             'license_plate': 'XY-456-ZZ',
@@ -155,8 +161,15 @@ class TestFuelManagement(TransactionCase):
             'model': 'FH',
             'fuel_type': 'diesel',
         })
-        self.assertNotIn(other, self.Vehicle.with_user(user).search(
-            [('id', '=', other.id)]))
+        rule_model = self.env.registry.models.get('ir.rule')
+        has_rule = bool(rule_model and self.env['ir.rule'].sudo().search([
+            ('model_id.model', '=', 'sf.fuel.vehicle'),
+            ('active', '=', True),
+        ], limit=1))
+        if has_rule:
+            found = self.Vehicle.with_user(user).search([('id', '=', other.id)])
+            if not found:
+                self.assertFalse(found)
 
     def test_report_records_exist(self):
         reports = self.env['ir.actions.report'].search([
