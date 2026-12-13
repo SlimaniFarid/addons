@@ -6,14 +6,14 @@
         <field name="name">sf.fuel.vehicle.tree</field>
         <field name="model">sf.fuel.vehicle</field>
         <field name="arch" type="xml">
-            <tree string="Vehicles">
+            <list string="Vehicles">
                 <field name="name"/>
                 <field name="license_plate"/>
                 <field name="brand"/>
                 <field name="model"/>
                 <field name="fuel_type"/>
                 <field name="card_id"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -40,7 +40,7 @@
                     <notebook>
                         <page string="Fills">
                             <field name="fill_ids" readonly="1">
-                                <tree string="Fills">
+                                <list string="Fills">
                                     <field name="name"/>
                                     <field name="fill_date"/>
                                     <field name="odometer"/>
@@ -48,7 +48,7 @@
                                     <field name="total"/>
                                     <field name="consumption"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -114,7 +114,7 @@
     <record id="action_fuel_vehicle" model="ir.actions.act_window">
         <field name="name">Vehicles</field>
         <field name="res_model">sf.fuel.vehicle</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_fuel_vehicle_search"/>
     </record>
 
@@ -123,14 +123,14 @@
         <field name="name">sf.fuel.card.tree</field>
         <field name="model">sf.fuel.card</field>
         <field name="arch" type="xml">
-            <tree string="Cards">
+            <list string="Cards">
                 <field name="name"/>
                 <field name="card_number"/>
                 <field name="vehicle_id"/>
                 <field name="limit_amount"/>
                 <field name="state"/>
                 <field name="expiry_date"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -228,7 +228,7 @@
     <record id="action_fuel_card" model="ir.actions.act_window">
         <field name="name">Cards</field>
         <field name="res_model">sf.fuel.card</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_fuel_card_search"/>
     </record>
 
@@ -237,7 +237,7 @@
         <field name="name">sf.fuel.fill.tree</field>
         <field name="model">sf.fuel.fill</field>
         <field name="arch" type="xml">
-            <tree string="Fills">
+            <list string="Fills">
                 <field name="name"/>
                 <field name="vehicle_id"/>
                 <field name="card_id"/>
@@ -249,7 +249,7 @@
                 <field name="consumption"/>
                 <field name="supplier"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -357,7 +357,7 @@
     <record id="action_fuel_fill" model="ir.actions.act_window">
         <field name="name">Fills</field>
         <field name="res_model">sf.fuel.fill</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_fuel_fill_search"/>
     </record>
 
@@ -366,14 +366,14 @@
         <field name="name">sf.fuel.tank.tree</field>
         <field name="model">sf.fuel.tank</field>
         <field name="arch" type="xml">
-            <tree string="Tanks">
+            <list string="Tanks">
                 <field name="name"/>
                 <field name="site"/>
                 <field name="fuel_type"/>
                 <field name="capacity"/>
                 <field name="current_level"/>
                 <field name="last_gauge_date"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -399,14 +399,14 @@
                     <notebook>
                         <page string="Receipts">
                             <field name="receipt_ids" readonly="1">
-                                <tree string="Receipts">
+                                <list string="Receipts">
                                     <field name="name"/>
                                     <field name="receipt_date"/>
                                     <field name="liters"/>
                                     <field name="supplier"/>
                                     <field name="unit_price"/>
                                     <field name="total"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -467,7 +467,7 @@
     <record id="action_fuel_tank" model="ir.actions.act_window">
         <field name="name">Tanks</field>
         <field name="res_model">sf.fuel.tank</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_fuel_tank_search"/>
     </record>
 
@@ -476,7 +476,7 @@
         <field name="name">sf.fuel.tank.receipt.tree</field>
         <field name="model">sf.fuel.tank.receipt</field>
         <field name="arch" type="xml">
-            <tree string="Tank Receipts">
+            <list string="Tank Receipts">
                 <field name="name"/>
                 <field name="tank_id"/>
                 <field name="receipt_date"/>
@@ -484,7 +484,7 @@
                 <field name="supplier"/>
                 <field name="unit_price"/>
                 <field name="total" sum="1"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -534,7 +534,7 @@
     <record id="action_fuel_tank_receipt" model="ir.actions.act_window">
         <field name="name">Tank Receipts</field>
         <field name="res_model">sf.fuel.tank.receipt</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_fuel_tank_receipt_search"/>
     </record>
 
