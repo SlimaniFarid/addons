@@ -11,12 +11,18 @@ class SfFranchiseActivityMixin(models.AbstractModel):
         existing = self.activity_ids.filtered(
             lambda a: a.activity_type_id == todo_type
             and a.summary == subject
-            and not a.done
+            and a.state != 'done'
         )
         if existing:
             return existing[0]
-        return self.activity_schedule(
-            todo_type,
-            summary=subject,
-            note=note,
-        )
+        act_type_id = todo_type.id if hasattr(todo_type, 'id') else todo_type
+        vals = {
+            'activity_type_id': act_type_id,
+            'summary': subject,
+            'note': note,
+        }
+        # Odoo 18+ activity_schedule signature compatibility
+        try:
+            return self.activity_schedule(act_type_xmlid='', **vals)
+        except TypeError:
+            return self.activity_schedule(**vals)
