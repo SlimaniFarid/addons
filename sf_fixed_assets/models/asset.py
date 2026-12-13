@@ -61,7 +61,7 @@ class Asset(models.Model):
                 asset.category_id.depreciation_method or 'straight_line')
 
     @api.depends('purchase_value', 'residual_value', 'useful_life_months',
-                 'depreciation_ids.amount')
+                 'depreciation_ids.amount', 'depreciation_ids.posted')
     def _compute_depreciation(self):
         for asset in self:
             if asset.useful_life_months:
@@ -70,8 +70,9 @@ class Asset(models.Model):
                     depreciable / asset.useful_life_months, 2)
             else:
                 asset.monthly_depreciation = 0.0
+            posted_lines = asset.depreciation_ids.filtered('posted')
             asset.accumulated_depreciation = sum(
-                asset.depreciation_ids.mapped('amount') or [0.0])
+                posted_lines.mapped('amount') or [0.0])
             asset.book_value = max(
                 asset.purchase_value - asset.accumulated_depreciation,
                 asset.residual_value)

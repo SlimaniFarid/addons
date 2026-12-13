@@ -58,7 +58,7 @@ class TestFixedAssets(TransactionCase):
         })
         asset.action_generate_depreciation()
         self.assertEqual(asset.book_value, 12000.0)
-        asset.depreciation_ids[0].write({'amount': 500.0})
+        asset.depreciation_ids[0].write({'posted': True})
         self.assertEqual(asset.accumulated_depreciation, 500.0)
         self.assertEqual(asset.book_value, 11500.0)
 

@@ -25,3 +25,6 @@ class AssetCategory(models.Model):
     _sql_constraints = [
         ('name_uniq', 'unique(name)', 'Category name must be unique.'),
     ]
+    if hasattr(models, 'Constraint'):
+        _sql_constraints = []
+        _name_uniq = models.Constraint('unique(name)', 'Category name must be unique.')
