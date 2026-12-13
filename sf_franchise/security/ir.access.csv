@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_franchise_contract_user,sf.franchise.contract.user,sf.franchise.contract,sf_franchise.group_sf_franchise_user,cru,"[(1, '=', 1)]"
+access_sf_franchise_declaration_user,sf.franchise.declaration.user,sf.franchise.declaration,sf_franchise.group_sf_franchise_user,cru,"[(1, '=', 1)]"
+access_sf_franchise_contract_manager,sf.franchise.contract.manager,sf.franchise.contract,sf_franchise.group_sf_franchise_manager,crud,"[(1, '=', 1)]"
+access_sf_franchise_declaration_manager,sf.franchise.declaration.manager,sf.franchise.declaration,sf_franchise.group_sf_franchise_manager,crud,"[(1, '=', 1)]"

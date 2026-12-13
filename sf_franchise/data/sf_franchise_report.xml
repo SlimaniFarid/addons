@@ -6,7 +6,6 @@
             <field name="model">sf.franchise.contract</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">sf_franchise.report_franchise_contract</field>
-            <field name="report_file">sf_franchise.report_franchise_contract</field>
             <field name="binding_model_id" ref="model_sf_franchise_contract"/>
             <field name="binding_type">report</field>
         </record>
@@ -16,7 +15,6 @@
             <field name="model">sf.franchise.declaration</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">sf_franchise.report_franchise_declaration</field>
-            <field name="report_file">sf_franchise.report_franchise_declaration</field>
             <field name="binding_model_id" ref="model_sf_franchise_declaration"/>
             <field name="binding_type">report</field>
         </record>
