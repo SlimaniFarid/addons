@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_fixed_asset_transfer_user,sf.fixed_asset_transfer.user,sf.fixed_asset_transfer,group_fixed_asset_transfer_user,cru,"[(1, '=', 1)]"
+access_sf_fixed_asset_transfer_manager,sf.fixed_asset_transfer.manager,sf.fixed_asset_transfer,group_fixed_asset_transfer_manager,crud,"[(1, '=', 1)]"
