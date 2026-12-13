@@ -34,7 +34,7 @@ No configuration needed.
     'price': 17.95,
     'currency': 'EUR',
     'depends': ['base', 'stock', 'account'],
-    'data': ['security/freight_costing_security.xml', 'security/ir.model.access.csv', 'views/freight_costing_menus.xml', 'views/freight_costing_views.xml'],
+    'data': ['security/freight_costing_security.xml', 'security/ir.model.access.csv', 'views/freight_costing_views.xml', 'views/freight_costing_menus.xml'],
     'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
