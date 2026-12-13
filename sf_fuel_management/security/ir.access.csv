@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_fuel_vehicle_user,sf.fuel.vehicle.user,sf.fuel.vehicle,group_fuel_user,cru,"[(1, '=', 1)]"
+access_fuel_vehicle_manager,sf.fuel.vehicle.manager,sf.fuel.vehicle,group_fuel_manager,crud,"[(1, '=', 1)]"
+access_fuel_card_user,sf.fuel.card.user,sf.fuel.card,group_fuel_user,cru,"[(1, '=', 1)]"
+access_fuel_card_manager,sf.fuel.card.manager,sf.fuel.card,group_fuel_manager,crud,"[(1, '=', 1)]"
+access_fuel_fill_user,sf.fuel.fill.user,sf.fuel.fill,group_fuel_user,cru,"[(1, '=', 1)]"
+access_fuel_fill_manager,sf.fuel.fill.manager,sf.fuel.fill,group_fuel_manager,crud,"[(1, '=', 1)]"
+access_fuel_tank_user,sf.fuel.tank.user,sf.fuel.tank,group_fuel_user,cru,"[(1, '=', 1)]"
+access_fuel_tank_manager,sf.fuel.tank.manager,sf.fuel.tank,group_fuel_manager,crud,"[(1, '=', 1)]"
+access_fuel_tank_receipt_user,sf.fuel.tank.receipt.user,sf.fuel.tank.receipt,group_fuel_user,cru,"[(1, '=', 1)]"
+access_fuel_tank_receipt_manager,sf.fuel.tank.receipt.manager,sf.fuel.tank.receipt,group_fuel_manager,crud,"[(1, '=', 1)]"

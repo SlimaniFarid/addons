@@ -35,12 +35,13 @@ class FuelVehicle(models.Model):
          _('This license plate is already in use.')),
     ]
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code('sf.fuel.vehicle')
-            vals['name'] = seq
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                seq = self.env['ir.sequence'].next_by_code('sf.fuel.vehicle')
+                vals['name'] = seq or 'New'
+        return super().create(vals_list)
 
 
 class FuelCard(models.Model):
@@ -70,12 +71,13 @@ class FuelCard(models.Model):
          _('This card number is already in use.')),
     ]
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code('sf.fuel.card')
-            vals['name'] = seq
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                seq = self.env['ir.sequence'].next_by_code('sf.fuel.card')
+                vals['name'] = seq or 'New'
+        return super().create(vals_list)
 
     def action_block(self):
         self.ensure_one()
@@ -156,14 +158,15 @@ class FuelFill(models.Model):
                 fill.consumption = (fill.liters / diff) * 100 if diff > 0 \
                     else 0.0
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.fuel.fill')
-        fill = super().create(vals)
-        fill._check_card()
-        return fill
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code(
+                    'sf.fuel.fill') or 'New'
+        fills = super().create(vals_list)
+        fills._check_card()
+        return fills
 
     def write(self, vals):
         res = super().write(vals)
@@ -250,12 +253,13 @@ class FuelTank(models.Model):
                                  default=lambda self: self.env.company,
                                  required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code('sf.fuel.tank')
-            vals['name'] = seq
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                seq = self.env['ir.sequence'].next_by_code('sf.fuel.tank')
+                vals['name'] = seq or 'New'
+        return super().create(vals_list)
 
 
 class FuelTankReceipt(models.Model):
@@ -281,10 +285,11 @@ class FuelTankReceipt(models.Model):
         for receipt in self:
             receipt.total = receipt.liters * receipt.unit_price
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code(
-                'sf.fuel.tank.receipt')
-            vals['name'] = seq
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                seq = self.env['ir.sequence'].next_by_code(
+                    'sf.fuel.tank.receipt')
+                vals['name'] = seq or 'New'
+        return super().create(vals_list)
