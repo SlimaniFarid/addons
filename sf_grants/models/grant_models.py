@@ -27,12 +27,13 @@ class GrantProgram(models.Model):
                                  default=lambda self: self.env.company,
                                  required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.grant.program')
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code(
+                    'sf.grant.program') or 'PRG-NEW'
+        return super().create(vals_list)
 
 
 class GrantCall(models.Model):
@@ -62,12 +63,13 @@ class GrantCall(models.Model):
                                  default=lambda self: self.env.company,
                                  required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.grant.call')
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code(
+                    'sf.grant.call') or 'CAL-NEW'
+        return super().create(vals_list)
 
     def action_open(self):
         self.ensure_one()
@@ -190,12 +192,13 @@ class GrantApplication(models.Model):
                 application.expense_ids.filtered(
                     lambda e: e.state == 'validated').mapped('amount'))
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.grant.application')
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code(
+                    'sf.grant.application') or 'APP-NEW'
+        return super().create(vals_list)
 
     def _check_manager(self):
         if not self.env.user.has_group('sf_grants.group_grant_manager'):
@@ -287,12 +290,13 @@ class GrantExpense(models.Model):
                                  default=lambda self: self.env.company,
                                  required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.grant.expense')
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code(
+                    'sf.grant.expense') or 'EXP-NEW'
+        return super().create(vals_list)
 
     def _check_manager(self):
         if not self.env.user.has_group('sf_grants.group_grant_manager'):
