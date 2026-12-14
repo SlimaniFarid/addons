@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_fx_exposure_user,sf.fx.exposure.user,sf.fx.exposure,group_sf_fx_user,cru,"[(1, '=', 1)]"
+access_sf_fx_exposure_manager,sf.fx.exposure.manager,sf.fx.exposure,group_sf_fx_manager,crud,"[(1, '=', 1)]"
+access_sf_fx_exposure_line_user,sf.fx.exposure.line.user,sf.fx.exposure.line,group_sf_fx_user,cru,"[(1, '=', 1)]"
+access_sf_fx_exposure_line_manager,sf.fx.exposure.line.manager,sf.fx.exposure.line,group_sf_fx_manager,crud,"[(1, '=', 1)]"
+access_sf_fx_hedge_user,sf.fx.hedge.user,sf.fx.hedge,group_sf_fx_user,cru,"[(1, '=', 1)]"
+access_sf_fx_hedge_manager,sf.fx.hedge.manager,sf.fx.hedge,group_sf_fx_manager,crud,"[(1, '=', 1)]"
