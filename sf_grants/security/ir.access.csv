@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_grant_program_user,sf.grant.program.user,sf.grant.program,group_grant_user,cru,"[(1, '=', 1)]"
+access_grant_program_manager,sf.grant.program.manager,sf.grant.program,group_grant_manager,crud,"[(1, '=', 1)]"
+access_grant_call_user,sf.grant.call.user,sf.grant.call,group_grant_user,cru,"[(1, '=', 1)]"
+access_grant_call_manager,sf.grant.call.manager,sf.grant.call,group_grant_manager,crud,"[(1, '=', 1)]"
+access_grant_application_user,sf.grant.application.user,sf.grant.application,group_grant_user,cru,"[(1, '=', 1)]"
+access_grant_application_manager,sf.grant.application.manager,sf.grant.application,group_grant_manager,crud,"[(1, '=', 1)]"
+access_grant_expense_user,sf.grant.expense.user,sf.grant.expense,group_grant_user,cru,"[(1, '=', 1)]"
+access_grant_expense_manager,sf.grant.expense.manager,sf.grant.expense,group_grant_manager,crud,"[(1, '=', 1)]"

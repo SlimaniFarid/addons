@@ -6,7 +6,6 @@
         <field name="model">sf.grant.program</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_grants.report_financial_template</field>
-        <field name="report_file">sf_grants.report_financial_template</field>
         <field name="binding_model_id" ref="model_sf_grant_program"/>
         <field name="binding_type">report</field>
     </record>
@@ -60,7 +59,6 @@
         <field name="model">sf.grant.application</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_grants.report_aid_register_template</field>
-        <field name="report_file">sf_grants.report_aid_register_template</field>
         <field name="binding_model_id" ref="model_sf_grant_application"/>
         <field name="binding_type">report</field>
     </record>

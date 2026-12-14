@@ -6,11 +6,11 @@
         <field name="name">sf.grant.program.tree</field>
         <field name="model">sf.grant.program</field>
         <field name="arch" type="xml">
-            <tree string="Programs">
+            <list string="Programs">
                 <field name="name"/>
                 <field name="funder"/>
                 <field name="funder_type"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -35,13 +35,13 @@
                     <notebook>
                         <page string="Calls for Projects">
                             <field name="call_ids" readonly="1">
-                                <tree string="Calls">
+                                <list string="Calls">
                                     <field name="name"/>
                                     <field name="title"/>
                                     <field name="budget"/>
                                     <field name="deadline_date"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -94,7 +94,7 @@
     <record id="action_grant_program" model="ir.actions.act_window">
         <field name="name">Programs</field>
         <field name="res_model">sf.grant.program</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_grant_program_search"/>
     </record>
 
@@ -103,7 +103,7 @@
         <field name="name">sf.grant.call.tree</field>
         <field name="model">sf.grant.call</field>
         <field name="arch" type="xml">
-            <tree string="Calls for Projects">
+            <list string="Calls for Projects">
                 <field name="name"/>
                 <field name="program_id"/>
                 <field name="title"/>
@@ -111,7 +111,7 @@
                 <field name="open_date"/>
                 <field name="deadline_date"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -149,12 +149,12 @@
                     <notebook>
                         <page string="Applications">
                             <field name="application_ids" readonly="1">
-                                <tree string="Applications">
+                                <list string="Applications">
                                     <field name="name"/>
                                     <field name="applicant"/>
                                     <field name="requested_amount"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -212,7 +212,7 @@
     <record id="action_grant_call" model="ir.actions.act_window">
         <field name="name">Calls for Projects</field>
         <field name="res_model">sf.grant.call</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_grant_call_search"/>
     </record>
 
@@ -221,7 +221,7 @@
         <field name="name">sf.grant.application.tree</field>
         <field name="model">sf.grant.application</field>
         <field name="arch" type="xml">
-            <tree string="Applications">
+            <list string="Applications">
                 <field name="name"/>
                 <field name="call_id"/>
                 <field name="title"/>
@@ -229,7 +229,7 @@
                 <field name="requested_amount"/>
                 <field name="granted_amount"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -284,14 +284,14 @@
                     <notebook>
                         <page string="Expenses">
                             <field name="expense_ids">
-                                <tree string="Expenses">
+                                <list string="Expenses">
                                     <field name="name"/>
                                     <field name="expense_date"/>
                                     <field name="category"/>
                                     <field name="amount"/>
                                     <field name="justification"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -356,7 +356,7 @@
     <record id="action_grant_application" model="ir.actions.act_window">
         <field name="name">Applications</field>
         <field name="res_model">sf.grant.application</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_grant_application_search"/>
     </record>
 
@@ -365,7 +365,7 @@
         <field name="name">sf.grant.expense.tree</field>
         <field name="model">sf.grant.expense</field>
         <field name="arch" type="xml">
-            <tree string="Expenses">
+            <list string="Expenses">
                 <field name="name"/>
                 <field name="application_id"/>
                 <field name="expense_date"/>
@@ -373,7 +373,7 @@
                 <field name="amount"/>
                 <field name="justification"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -465,7 +465,7 @@
     <record id="action_grant_expense" model="ir.actions.act_window">
         <field name="name">Expenses</field>
         <field name="res_model">sf.grant.expense</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_grant_expense_search"/>
     </record>
 
