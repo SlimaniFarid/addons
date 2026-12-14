@@ -142,8 +142,8 @@ class SfFxHedge(models.Model):
             raise UserError(_('Only active hedges can be settled.'))
         company = self.company_id
         currency = self.currency_id
-        spot = currency.with_company(company)._get_conversion_rate(
-            currency, company.currency_id,
+        spot = currency._get_conversion_rate(
+            currency, company.currency_id, company,
             fields.Date.context_today(self))
         self.spot_rate_at_settlement = spot
         if self.direction == 'buy':
