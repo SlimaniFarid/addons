@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_gift_hospitality_user,sf.gift.hospitality.user,sf.gift.hospitality,sf_gifts_hospitality.group_sf_gifts_hospitality_user,cru,"[(1, '=', 1)]"
+access_sf_gift_hospitality_manager,sf.gift.hospitality.manager,sf.gift.hospitality,sf_gifts_hospitality.group_sf_gifts_hospitality_manager,crud,"[(1, '=', 1)]"
+access_sf_gifts_hospitality_mail_activity,sf.gifts.hospitality.mail.activity.user,mail.activity,sf_gifts_hospitality.group_sf_gifts_hospitality_user,cru,"[(1, '=', 1)]"

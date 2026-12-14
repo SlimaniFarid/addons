@@ -34,7 +34,7 @@ class SfGiftHospitality(models.Model):
         related='company_id.currency_id', readonly=True, store=True)
     justification = fields.Text(string='Justification')
     requires_approval = fields.Boolean(
-        string='Approval Required', compute='_compute_requires_approval')
+        string='Approval Required', compute='_compute_requires_approval', store=True)
     state = fields.Selection([
         ('draft', 'Draft'),
         ('submitted', 'Submitted'),
@@ -57,8 +57,13 @@ class SfGiftHospitality(models.Model):
 
     @api.model
     def _get_approval_threshold(self):
-        param = self.env['ir.config_parameter'].sudo().get_param(
-            'sf_gifts_hospitality.approval_threshold')
+        ICP = self.env['ir.config_parameter'].sudo()
+        key = 'sf_gifts_hospitality.approval_threshold'
+        if hasattr(ICP, 'get_param'):
+            param = ICP.get_param(key)
+        else:
+            rec = ICP.search([('key', '=', key)], limit=1)
+            param = rec.value if rec else False
         return float(param) if param else 0.0
 
     @api.model_create_multi
@@ -66,7 +71,7 @@ class SfGiftHospitality(models.Model):
         for vals in vals_list:
             if not vals.get('name'):
                 vals['name'] = self.env['ir.sequence'].next_by_code(
-                    'sf.gift.hospitality')
+                    'sf.gift.hospitality') or 'GFT-NEW'
         return super().create(vals_list)
 
     def _check_manager(self):
@@ -94,7 +99,7 @@ class SfGiftHospitality(models.Model):
         if self.requires_approval:
             self._set_state('submitted')
             self._sf_check_todo(
-                self.env.ref('mail.mail_activity_data_todo').id,
+                'mail.mail_activity_data_todo',
                 _('Declaration submitted for approval: %s', self.name),
                 _('Please review this gift/hospitality declaration.')
             )
@@ -105,7 +110,7 @@ class SfGiftHospitality(models.Model):
             })
             self._set_state('approved')
             self._sf_check_todo(
-                self.env.ref('mail.mail_activity_data_todo').id,
+                'mail.mail_activity_data_todo',
                 _('Declaration auto-approved: %s', self.name),
                 _('Declaration was auto-approved as it is below the approval threshold.')
             )
@@ -121,7 +126,7 @@ class SfGiftHospitality(models.Model):
         })
         self._set_state('approved')
         self._sf_check_todo(
-            self.env.ref('mail.mail_activity_data_todo').id,
+            'mail.mail_activity_data_todo',
             _('Declaration approved: %s', self.name),
             _('Your declaration has been approved.')
         )
@@ -133,7 +138,7 @@ class SfGiftHospitality(models.Model):
             raise UserError(_('Only submitted declarations can be rejected.'))
         self._set_state('rejected')
         self._sf_check_todo(
-            self.env.ref('mail.mail_activity_data_todo').id,
+            'mail.mail_activity_data_todo',
             _('Declaration rejected: %s', self.name),
             _('Your declaration has been rejected. Please review and resubmit if needed.')
         )
@@ -144,7 +149,7 @@ class SfGiftHospitality(models.Model):
             raise UserError(_('Only rejected declarations can be resubmitted.'))
         self._set_state('submitted')
         self._sf_check_todo(
-            self.env.ref('mail.mail_activity_data_todo').id,
+            'mail.mail_activity_data_todo',
             _('Declaration resubmitted: %s', self.name),
             _('Please review this gift/hospitality declaration.')
         )
@@ -156,7 +161,7 @@ class SfGiftHospitality(models.Model):
             raise UserError(_('Only approved declarations can be archived.'))
         self._set_state('archived')
         self._sf_check_todo(
-            self.env.ref('mail.mail_activity_data_todo').id,
+            'mail.mail_activity_data_todo',
             _('Declaration archived: %s', self.name),
             _('This declaration has been archived.')
         )
