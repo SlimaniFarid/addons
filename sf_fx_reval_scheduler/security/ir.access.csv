@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_fx_reval_user,sf.fx.reval.user,sf.fx.reval,group_fx_reval_scheduler_user,cru,"[(1, '=', 1)]"
+access_sf_fx_reval_manager,sf.fx.reval.manager,sf.fx.reval,group_fx_reval_scheduler_manager,crud,"[(1, '=', 1)]"
