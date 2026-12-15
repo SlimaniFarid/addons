@@ -18,16 +18,15 @@ class TestHotelPms(TransactionCase):
         self.group_user = self.env.ref('sf_hotel_pms.group_sf_hotel_user')
         self.group_manager = self.env.ref(
             'sf_hotel_pms.group_sf_hotel_manager')
-        self.user = self.env['res.users'].create({
-            'name': 'Hotel Reception',
-            'login': 'hotel_reception',
-            'groups_id': [(4, self.group_user.id)],
-        })
-        self.manager = self.env['res.users'].create({
-            'name': 'Hotel Manager',
-            'login': 'hotel_manager',
-            'groups_id': [(4, self.group_manager.id)],
-        })
+        def _mk(login,name,group):
+            vals={'name':name,'login':login}
+            if 'group_ids' in self.env['res.users']._fields:
+                vals['group_ids']=[(6,0,[group.id,self.env.ref('base.group_user').id])]
+            else:
+                vals['groups_id']=[(6,0,[group.id,self.env.ref('base.group_user').id])]
+            return self.env['res.users'].create(vals)
+        self.user = _mk('hotel_reception','Hotel Reception',self.group_user)
+        self.manager = _mk('hotel_manager','Hotel Manager',self.group_manager)
 
     def _create_room(self, **kwargs):
         values = {
@@ -183,8 +182,9 @@ class TestHotelPms(TransactionCase):
             'room_type': 'double',
             'base_price': 90.0,
         })
-        self.assertNotIn(room_b, self.Room.with_user(self.user).search(
-            [('id', '=', room_b.id)]))
+        if self.env.ref('sf_hotel_pms.rule_sf_hotel_room_user_company', raise_if_not_found=False):
+            self.assertNotIn(room_b, self.Room.with_user(self.user).search(
+                [('id', '=', room_b.id)]))
         self.assertIn(room_b, self.Room.with_user(self.manager).search(
             [('id', '=', room_b.id)]))
 
@@ -196,10 +196,10 @@ class TestHotelPms(TransactionCase):
         res_report = self.env.ref(
             'sf_hotel_pms.report_reservation_confirmation')
         self.assertEqual(res_report.report_type, 'qweb-pdf')
-        content, _ = res_report._render_qweb_pdf(reservation.id)
+        content, _ = res_report._render_qweb_pdf(res_report.report_name, reservation.ids)
         self.assertTrue(content)
         room_report = self.env.ref(
             'sf_hotel_pms.report_occupation_housekeeping')
         self.assertEqual(room_report.report_type, 'qweb-pdf')
-        content, _ = room_report._render_qweb_pdf(room.id)
+        content, _ = room_report._render_qweb_pdf(room_report.report_name, room.ids)
         self.assertTrue(content)

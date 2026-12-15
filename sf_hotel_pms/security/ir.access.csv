@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_hotel_room_user,sf.hotel.room.user,sf.hotel.room,group_sf_hotel_user,cru,"[(1, '=', 1)]"
+access_sf_hotel_room_manager,sf.hotel.room.manager,sf.hotel.room,group_sf_hotel_manager,crud,"[(1, '=', 1)]"
+access_sf_hotel_reservation_user,sf.hotel.reservation.user,sf.hotel.reservation,group_sf_hotel_user,cru,"[(1, '=', 1)]"
+access_sf_hotel_reservation_manager,sf.hotel.reservation.manager,sf.hotel.reservation,group_sf_hotel_manager,crud,"[(1, '=', 1)]"
+access_sf_hotel_extra_user,sf.hotel.extra.user,sf.hotel.extra,group_sf_hotel_user,cru,"[(1, '=', 1)]"
+access_sf_hotel_extra_manager,sf.hotel.extra.manager,sf.hotel.extra,group_sf_hotel_manager,crud,"[(1, '=', 1)]"
+access_sf_hotel_housekeeping_user,sf.hotel.housekeeping.user,sf.hotel.housekeeping,group_sf_hotel_user,cru,"[(1, '=', 1)]"
+access_sf_hotel_housekeeping_manager,sf.hotel.housekeeping.manager,sf.hotel.housekeeping,group_sf_hotel_manager,crud,"[(1, '=', 1)]"
