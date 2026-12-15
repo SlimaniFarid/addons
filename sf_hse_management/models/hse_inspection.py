@@ -76,6 +76,26 @@ class HseInspection(models.Model):
                 }))
             self.items = items
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        records = super().create(vals_list)
+        for rec in records:
+            if rec.checklist_id and not rec.items:
+                lines = [(0, 0, {'question': item.name, 'result': 'na', 'sequence': item.sequence}) for item in rec.checklist_id.item_ids]
+                if lines:
+                    rec.write({'items': lines})
+        return records
+
+    def write(self, vals):
+        res = super().write(vals)
+        if 'checklist_id' in vals:
+            for rec in self:
+                if rec.checklist_id and not rec.items:
+                    lines = [(0, 0, {'question': item.name, 'result': 'na', 'sequence': item.sequence}) for item in rec.checklist_id.item_ids]
+                    if lines:
+                        rec.write({'items': lines})
+        return res
+
     def action_do(self):
         for inspection in self:
             if inspection.state != 'draft':

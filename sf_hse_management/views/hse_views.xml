@@ -58,14 +58,14 @@
                         </page>
                         <page string="Corrective Actions">
                             <field name="actions" context="{'tree_view_ref': 'hse_incident_action_view_tree'}">
-                                <tree string="Actions" editable="bottom">
+                                <list string="Actions" editable="bottom">
                                     <field name="action_type"/>
                                     <field name="description"/>
                                     <field name="responsible_id"/>
                                     <field name="due_date"/>
                                     <field name="state"/>
                                     <field name="completion_note"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Attachments">
@@ -85,14 +85,14 @@
         <field name="name">sf.hse.incident.tree</field>
         <field name="model">sf.hse.incident</field>
         <field name="arch" type="xml">
-            <tree string="Incidents">
+            <list string="Incidents">
                 <field name="name"/>
                 <field name="incident_type"/>
                 <field name="incident_date"/>
                 <field name="severity"/>
                 <field name="employee_id"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -153,13 +153,13 @@
         <field name="name">sf.hse.incident.action.tree</field>
         <field name="model">sf.hse.incident.action</field>
         <field name="arch" type="xml">
-            <tree string="Actions">
+            <list string="Actions">
                 <field name="action_type"/>
                 <field name="description"/>
                 <field name="responsible_id"/>
                 <field name="due_date"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -195,12 +195,12 @@
                     <notebook>
                         <page string="Checklist">
                             <field name="items" context="{'tree_view_ref': 'hse_inspection_item_view_tree'}">
-                                <tree string="Inspection Items" editable="bottom">
+                                <list string="Inspection Items" editable="bottom">
                                     <field name="question"/>
                                     <field name="result"/>
                                     <field name="observation"/>
                                     <field name="is_nonconformity"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Findings">
@@ -220,12 +220,12 @@
         <field name="name">sf.hse.inspection.item.tree</field>
         <field name="model">sf.hse.inspection.item</field>
         <field name="arch" type="xml">
-            <tree string="Inspection Items">
+            <list string="Inspection Items">
                 <field name="question"/>
                 <field name="result"/>
                 <field name="observation"/>
                 <field name="is_nonconformity"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -234,13 +234,13 @@
         <field name="name">sf.hse.inspection.tree</field>
         <field name="model">sf.hse.inspection</field>
         <field name="arch" type="xml">
-            <tree string="Inspections">
+            <list string="Inspections">
                 <field name="name"/>
                 <field name="inspection_date"/>
                 <field name="checklist_id"/>
                 <field name="location"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -261,11 +261,11 @@
                         </group>
                     </group>
                     <field name="item_ids" context="{'tree_view_ref': 'hse_checklist_item_view_tree'}">
-                        <tree string="Checklist Items" editable="bottom">
+                        <list string="Checklist Items" editable="bottom">
                             <field name="sequence"/>
                             <field name="name"/>
                             <field name="expected_answer"/>
-                        </tree>
+                        </list>
                     </field>
                 </sheet>
             </form>
@@ -277,11 +277,11 @@
         <field name="name">sf.hse.inspection.checklist.item.tree</field>
         <field name="model">sf.hse.inspection.checklist.item</field>
         <field name="arch" type="xml">
-            <tree string="Checklist Items">
+            <list string="Checklist Items">
                 <field name="sequence"/>
                 <field name="name"/>
                 <field name="expected_answer"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -290,10 +290,10 @@
         <field name="name">sf.hse.inspection.checklist.tree</field>
         <field name="model">sf.hse.inspection.checklist</field>
         <field name="arch" type="xml">
-            <tree string="Inspection Checklists">
+            <list string="Inspection Checklists">
                 <field name="name"/>
                 <field name="category"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -345,7 +345,7 @@
         <field name="name">sf.hse.risk.tree</field>
         <field name="model">sf.hse.risk</field>
         <field name="arch" type="xml">
-            <tree string="Risks">
+            <list string="Risks">
                 <field name="name"/>
                 <field name="category"/>
                 <field name="probability"/>
@@ -353,7 +353,7 @@
                 <field name="risk_level"/>
                 <field name="risk_class"/>
                 <field name="responsible_id"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -462,7 +462,7 @@
         <field name="name">sf.hse.permit.tree</field>
         <field name="model">sf.hse.permit</field>
         <field name="arch" type="xml">
-            <tree string="Work Permits">
+            <list string="Work Permits">
                 <field name="name"/>
                 <field name="permit_type"/>
                 <field name="employee_id"/>
@@ -470,7 +470,7 @@
                 <field name="start_date"/>
                 <field name="end_date"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -501,7 +501,7 @@
         <field name="name">sf.hse.ppe.tree</field>
         <field name="model">sf.hse.ppe</field>
         <field name="arch" type="xml">
-            <tree string="PPE &amp; Equipment">
+            <list string="PPE &amp; Equipment">
                 <field name="name"/>
                 <field name="ppe_type"/>
                 <field name="serial_number"/>
@@ -509,7 +509,7 @@
                 <field name="assignment_date"/>
                 <field name="expiry_date"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -569,23 +569,23 @@
                     <page string="HSE" name="hse">
                         <group string="Incidents">
                             <field name="sf_hse_incident_ids" context="{'tree_view_ref': 'hse_incident_view_tree'}">
-                                <tree string="Incidents">
+                                <list string="Incidents">
                                     <field name="name"/>
                                     <field name="incident_type"/>
                                     <field name="incident_date"/>
                                     <field name="severity"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </group>
                         <group string="PPE Equipment">
                             <field name="sf_hse_ppe_ids" context="{'tree_view_ref': 'hse_ppe_view_tree'}">
-                                <tree string="PPE">
+                                <list string="PPE">
                                     <field name="name"/>
                                     <field name="ppe_type"/>
                                     <field name="expiry_date"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </group>
                     </page>
@@ -598,40 +598,40 @@
     <record id="action_hse_incident" model="ir.actions.act_window">
         <field name="name">Incidents</field>
         <field name="res_model">sf.hse.incident</field>
-        <field name="view_mode">tree,form,kanban</field>
+        <field name="view_mode">list,form,kanban</field>
         <field name="search_view_id" ref="hse_incident_view_search"/>
     </record>
 
     <record id="action_hse_inspection" model="ir.actions.act_window">
         <field name="name">Inspections</field>
         <field name="res_model">sf.hse.inspection</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
     </record>
 
     <record id="action_hse_checklist" model="ir.actions.act_window">
         <field name="name">Inspection Checklists</field>
         <field name="res_model">sf.hse.inspection.checklist</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
     </record>
 
     <record id="action_hse_risk" model="ir.actions.act_window">
         <field name="name">Risks</field>
         <field name="res_model">sf.hse.risk</field>
-        <field name="view_mode">tree,form,kanban</field>
+        <field name="view_mode">list,form,kanban</field>
         <field name="search_view_id" ref="hse_risk_view_search"/>
     </record>
 
     <record id="action_hse_permit" model="ir.actions.act_window">
         <field name="name">Work Permits</field>
         <field name="res_model">sf.hse.permit</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="hse_permit_view_search"/>
     </record>
 
     <record id="action_hse_ppe" model="ir.actions.act_window">
         <field name="name">PPE &amp; Equipment</field>
         <field name="res_model">sf.hse.ppe</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="hse_ppe_view_search"/>
     </record>
 

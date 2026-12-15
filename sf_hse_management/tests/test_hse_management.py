@@ -18,27 +18,23 @@ class TestHseIncident(TransactionCase):
         self.employee = self.env['hr.employee'].create({
             'name': 'Test Employee',
         })
+        gf = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
         self.manager = self.env['res.users'].create({
             'name': 'Manager',
             'login': 'hse_manager_test',
-            'groups_id': [
-                (6, 0, [
-                    self.env.ref('sf_hse_management.group_hse_manager').id,
-                ]),
-            ],
+            'email': 'hse_manager_test@example.com',
+            gf: [(6, 0, [self.env.ref('sf_hse_management.group_hse_manager').id, self.env.ref('base.group_user').id])],
         })
         self.user = self.env['res.users'].create({
             'name': 'User',
             'login': 'hse_user_test',
-            'groups_id': [
-                (6, 0, [
-                    self.env.ref('sf_hse_management.group_hse_user').id,
-                ]),
-            ],
+            'email': 'hse_user_test@example.com',
+            gf: [(6, 0, [self.env.ref('sf_hse_management.group_hse_user').id, self.env.ref('base.group_user').id])],
         })
         self.responsible = self.env['res.users'].create({
             'name': 'Responsible',
             'login': 'hse_resp_test',
+            'email': 'hse_resp_test@example.com',
         })
 
     def _make_incident(self, **kw):
