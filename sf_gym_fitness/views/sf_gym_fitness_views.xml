@@ -4,14 +4,14 @@
         <field name="name">sf.gym.member.tree</field>
         <field name="model">sf.gym.member</field>
         <field name="arch" type="xml">
-            <tree string="Gym Members">
+            <list string="Gym Members">
                 <field name="name"/>
                 <field name="partner_id"/>
                 <field name="phone"/>
                 <field name="email"/>
                 <field name="birth_date"/>
                 <field name="active"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -58,7 +58,7 @@
     <record id="action_sf_gym_member" model="ir.actions.act_window">
         <field name="name">Members</field>
         <field name="res_model">sf.gym.member</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_sf_gym_member_search"/>
     </record>
 
@@ -66,14 +66,14 @@
         <field name="name">sf.gym.plan.tree</field>
         <field name="model">sf.gym.plan</field>
         <field name="arch" type="xml">
-            <tree string="Gym Plans">
+            <list string="Gym Plans">
                 <field name="name"/>
                 <field name="code"/>
                 <field name="price_monthly"/>
                 <field name="duration_months"/>
                 <field name="lesson_ids"/>
                 <field name="active"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -122,7 +122,7 @@
     <record id="action_sf_gym_plan" model="ir.actions.act_window">
         <field name="name">Plans</field>
         <field name="res_model">sf.gym.plan</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_sf_gym_plan_search"/>
     </record>
 
@@ -130,11 +130,11 @@
         <field name="name">sf.gym.lesson.tree</field>
         <field name="model">sf.gym.lesson</field>
         <field name="arch" type="xml">
-            <tree string="Gym Lessons">
+            <list string="Gym Lessons">
                 <field name="name"/>
                 <field name="plan_ids"/>
                 <field name="capacity"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -173,7 +173,7 @@
     <record id="action_sf_gym_lesson" model="ir.actions.act_window">
         <field name="name">Lessons</field>
         <field name="res_model">sf.gym.lesson</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_sf_gym_lesson_search"/>
     </record>
 
@@ -181,7 +181,7 @@
         <field name="name">sf.gym.subscription.tree</field>
         <field name="model">sf.gym.subscription</field>
         <field name="arch" type="xml">
-            <tree string="Gym Subscriptions">
+            <list string="Gym Subscriptions">
                 <field name="name"/>
                 <field name="member_id"/>
                 <field name="plan_id"/>
@@ -190,7 +190,7 @@
                 <field name="price"/>
                 <field name="paid"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -226,13 +226,13 @@
                     <notebook>
                         <page string="Payments">
                             <field name="payment_ids" readonly="1">
-                                <tree string="Payments">
+                                <list string="Payments">
                                     <field name="name"/>
                                     <field name="amount"/>
                                     <field name="payment_date"/>
                                     <field name="method"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -268,7 +268,7 @@
     <record id="action_sf_gym_subscription" model="ir.actions.act_window">
         <field name="name">Subscriptions</field>
         <field name="res_model">sf.gym.subscription</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_sf_gym_subscription_search"/>
     </record>
 
@@ -276,7 +276,7 @@
         <field name="name">sf.gym.session.tree</field>
         <field name="model">sf.gym.session</field>
         <field name="arch" type="xml">
-            <tree string="Gym Sessions">
+            <list string="Gym Sessions">
                 <field name="name"/>
                 <field name="lesson_id"/>
                 <field name="coach_id"/>
@@ -285,7 +285,7 @@
                 <field name="capacity"/>
                 <field name="attendance_count"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -329,11 +329,11 @@
                     <notebook>
                         <page string="Attendances">
                             <field name="attendance_ids">
-                                <tree string="Attendances">
+                                <list string="Attendances">
                                     <field name="name"/>
                                     <field name="member_id"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -372,7 +372,7 @@
     <record id="action_sf_gym_session" model="ir.actions.act_window">
         <field name="name">Sessions</field>
         <field name="res_model">sf.gym.session</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_sf_gym_session_search"/>
     </record>
 
@@ -380,12 +380,12 @@
         <field name="name">sf.gym.attendance.tree</field>
         <field name="model">sf.gym.attendance</field>
         <field name="arch" type="xml">
-            <tree string="Gym Attendances">
+            <list string="Gym Attendances">
                 <field name="name"/>
                 <field name="session_id"/>
                 <field name="member_id"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -432,7 +432,7 @@
     <record id="action_sf_gym_attendance" model="ir.actions.act_window">
         <field name="name">Attendances</field>
         <field name="res_model">sf.gym.attendance</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_sf_gym_attendance_search"/>
     </record>
 
@@ -440,7 +440,7 @@
         <field name="name">sf.gym.payment.tree</field>
         <field name="model">sf.gym.payment</field>
         <field name="arch" type="xml">
-            <tree string="Gym Payments">
+            <list string="Gym Payments">
                 <field name="name"/>
                 <field name="subscription_id"/>
                 <field name="partner_id"/>
@@ -448,7 +448,7 @@
                 <field name="payment_date"/>
                 <field name="method"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -506,7 +506,7 @@
     <record id="action_sf_gym_payment" model="ir.actions.act_window">
         <field name="name">Payments</field>
         <field name="res_model">sf.gym.payment</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_sf_gym_payment_search"/>
     </record>
 </odoo>

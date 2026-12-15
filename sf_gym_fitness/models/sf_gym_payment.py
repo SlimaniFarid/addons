@@ -33,20 +33,20 @@ class SfGymPayment(models.Model):
         'res.company', string='Company',
         default=lambda self: self.env.company, required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.gym.payment')
-        if not vals.get('partner_id') and vals.get('subscription_id'):
-            subscription = self.env['sf.gym.subscription'].browse(
-                vals['subscription_id'])
-            if subscription.member_id.partner_id:
-                vals['partner_id'] = subscription.member_id.partner_id.id
-        payment = super().create(vals)
-        if payment.state == 'done':
-            payment.subscription_id.paid = True
-        return payment
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code('sf.gym.payment') or 'NEW'
+            if not vals.get('partner_id') and vals.get('subscription_id'):
+                subscription = self.env['sf.gym.subscription'].browse(
+                    vals['subscription_id'])
+                if subscription.member_id.partner_id:
+                    vals['partner_id'] = subscription.member_id.partner_id.id
+            payment = super().create(vals)
+            if payment.state == 'done':
+                payment.subscription_id.paid = True
+            return payment
 
     def action_done(self):
         if not (self.env.user.has_group(
