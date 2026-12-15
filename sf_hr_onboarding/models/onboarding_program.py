@@ -108,8 +108,9 @@ class OnboardingProgram(models.Model):
                 'name': task.name,
                 'category': task.category,
                 'required': task.required,
-                'notes': task.notes,
             }
+            if 'notes' in self.env['sf.onboarding.task']._fields and task.notes:
+                vals['notes'] = task.notes
             if self.key_date:
                 from datetime import timedelta
                 vals['due_date'] = self.key_date + timedelta(
@@ -139,7 +140,7 @@ class OnboardingProgram(models.Model):
             group = self.env.ref(groups[responsible_type],
                                  raise_if_not_found=False)
             if group:
-                return group.users[:1]
+                return (group.user_ids if 'user_ids' in group._fields else group.users)[:1]
         return False
 
     def action_start(self):
@@ -192,6 +193,7 @@ class OnboardingProgram(models.Model):
 class OnboardingTask(models.Model):
     _name = 'sf.onboarding.task'
     _description = 'Onboarding Task'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'sequence'
 
     program_id = fields.Many2one('sf.onboarding.program',
@@ -260,7 +262,7 @@ class OnboardingTask(models.Model):
             ('due_date', '<', today),
         ])
         for task in late:
-            if task.responsible_id:
+            if task.responsible_id and hasattr(task, 'activity_schedule'):
                 existing = task.activity_ids.filtered(
                     lambda a: a.summary ==
                     _('Late onboarding task: %s') % task.name)
