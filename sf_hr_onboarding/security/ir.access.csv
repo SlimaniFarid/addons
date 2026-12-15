@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_onboarding_template_user,sf.onboarding.template.user,sf.onboarding.template,group_onboarding_user,r,"[(1, '=', 1)]"
+access_onboarding_template_manager,sf.onboarding.template.manager,sf.onboarding.template,group_onboarding_manager,crud,"[(1, '=', 1)]"
+access_onboarding_template_task_user,sf.onboarding.template.task.user,sf.onboarding.template.task,group_onboarding_user,r,"[(1, '=', 1)]"
+access_onboarding_template_task_manager,sf.onboarding.template.task.manager,sf.onboarding.template.task,group_onboarding_manager,crud,"[(1, '=', 1)]"
+access_onboarding_program_user,sf.onboarding.program.user,sf.onboarding.program,group_onboarding_user,r,"[(1, '=', 1)]"
+access_onboarding_program_manager,sf.onboarding.program.manager,sf.onboarding.program,group_onboarding_manager,crud,"[(1, '=', 1)]"
+access_onboarding_task_user,sf.onboarding.task.user,sf.onboarding.task,group_onboarding_user,ru,"[(1, '=', 1)]"
+access_onboarding_task_manager,sf.onboarding.task.manager,sf.onboarding.task,group_onboarding_manager,crud,"[(1, '=', 1)]"
+access_onboarding_generate_wizard_user,sf.onboarding.generate.wizard.user,sf.onboarding.generate.wizard,group_onboarding_user,cru,"[(1, '=', 1)]"
+access_onboarding_generate_wizard_manager,sf.onboarding.generate.wizard.manager,sf.onboarding.generate.wizard,group_onboarding_manager,crud,"[(1, '=', 1)]"
