@@ -23,7 +23,7 @@ class SfGrievance_tracker(models.Model):
         ('low', 'Low'),
         ('medium', 'Medium'),
         ('high', 'High'),
-        ], string='Severity', default=medium)
+        ], string='Severity', default='medium')
     resolution = fields.Text(string='Resolution')
     currency_id = fields.Many2one(related='company_id.currency_id')
     state = fields.Selection([
@@ -69,7 +69,7 @@ class _RefreshBusiness(models.Model):
             emp = getattr(rec, 'employee_id', False)
             if not emp:
                 continue
-            hire = emp.first_contract_date or False
+            hire = emp.first_contract_date if 'first_contract_date' in emp._fields else False
             years = ''
             if hire:
                 delta = (fields.Date.context_today(rec) - hire).days
