@@ -64,12 +64,12 @@ class SfHotelReservation(models.Model):
                     reservation.check_out <= reservation.check_in:
                 raise ValidationError(_('Check-out must be after check-in.'))
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.hotel.reservation')
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code('sf.hotel.reservation') or 'NEW'
+        return super().create(vals_list)
 
     def _check_manager(self):
         if not self.env.user.has_group('sf_hotel_pms.group_sf_hotel_manager'):

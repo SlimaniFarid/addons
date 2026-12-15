@@ -6,7 +6,7 @@
         <field name="name">sf.hotel.room.tree</field>
         <field name="model">sf.hotel.room</field>
         <field name="arch" type="xml">
-            <tree string="Rooms">
+            <list string="Rooms">
                 <field name="name"/>
                 <field name="number"/>
                 <field name="floor"/>
@@ -14,7 +14,7 @@
                 <field name="capacity"/>
                 <field name="base_price"/>
                 <field name="status"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -42,13 +42,13 @@
                     <notebook>
                         <page string="Housekeeping">
                             <field name="housekeeping_ids" readonly="1">
-                                <tree string="Housekeeping tasks">
+                                <list string="Housekeeping tasks">
                                     <field name="name"/>
                                     <field name="date"/>
                                     <field name="task_type"/>
                                     <field name="assigned_to"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -87,7 +87,7 @@
     <record id="action_sf_hotel_room" model="ir.actions.act_window">
         <field name="name">Rooms</field>
         <field name="res_model">sf.hotel.room</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_sf_hotel_room_search"/>
     </record>
 
@@ -96,7 +96,7 @@
         <field name="name">sf.hotel.reservation.tree</field>
         <field name="model">sf.hotel.reservation</field>
         <field name="arch" type="xml">
-            <tree string="Reservations">
+            <list string="Reservations">
                 <field name="name"/>
                 <field name="guest_name"/>
                 <field name="guest_id"/>
@@ -106,7 +106,7 @@
                 <field name="nights"/>
                 <field name="total"/>
                 <field name="status"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -155,13 +155,13 @@
                     <notebook>
                         <page string="Extras">
                             <field name="extra_ids">
-                                <tree string="Extras" editable="bottom">
+                                <list string="Extras" editable="bottom">
                                     <field name="name"/>
                                     <field name="description"/>
                                     <field name="amount"/>
                                     <field name="date"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -198,7 +198,7 @@
     <record id="action_sf_hotel_reservation" model="ir.actions.act_window">
         <field name="name">Reservations</field>
         <field name="res_model">sf.hotel.reservation</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_sf_hotel_reservation_search"/>
     </record>
 
@@ -207,14 +207,14 @@
         <field name="name">sf.hotel.extra.tree</field>
         <field name="model">sf.hotel.extra</field>
         <field name="arch" type="xml">
-            <tree string="Extras">
+            <list string="Extras">
                 <field name="name"/>
                 <field name="reservation_id"/>
                 <field name="description"/>
                 <field name="amount"/>
                 <field name="date"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -251,7 +251,7 @@
     <record id="action_sf_hotel_extra" model="ir.actions.act_window">
         <field name="name">Extras</field>
         <field name="res_model">sf.hotel.extra</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
     </record>
 
     <!-- ============ HOUSEKEEPING ============ -->
@@ -259,14 +259,14 @@
         <field name="name">sf.hotel.housekeeping.tree</field>
         <field name="model">sf.hotel.housekeeping</field>
         <field name="arch" type="xml">
-            <tree string="Housekeeping">
+            <list string="Housekeeping">
                 <field name="name"/>
                 <field name="room_id"/>
                 <field name="date"/>
                 <field name="task_type"/>
                 <field name="assigned_to"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -306,7 +306,7 @@
     <record id="action_sf_hotel_housekeeping" model="ir.actions.act_window">
         <field name="name">Housekeeping</field>
         <field name="res_model">sf.hotel.housekeeping</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
     </record>
 
 </odoo>
