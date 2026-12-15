@@ -49,12 +49,12 @@ class SfGymSession(models.Model):
         for session in self:
             session.attendance_count = len(session.attendance_ids)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.gym.session')
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code('sf.gym.session') or 'NEW'
+        return super().create(vals_list)
 
     def _check_coach_or_manager(self):
         for session in self:
