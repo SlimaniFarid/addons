@@ -2,7 +2,7 @@
 <odoo>
 
     <menuitem id="menu_onboarding_root" name="Onboarding"
-              parent="hr.menu_human_resources"
+              parent="hr.menu_hr_root"
               sequence="96"/>
 
     <menuitem id="menu_onboarding_programs" name="Programs"

@@ -12,25 +12,16 @@ class TestOnboarding(TransactionCase):
         self.Program = self.env['sf.onboarding.program']
         self.Task = self.env['sf.onboarding.task']
         self.Wizard = self.env['sf.onboarding.generate.wizard']
+        gf = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
         self.manager = self.env['res.users'].create({
             'name': 'Manager',
             'login': 'onboarding_manager_test',
-            'groups_id': [
-                (6, 0, [
-                    self.env.ref(
-                        'sf_hr_onboarding.group_onboarding_manager').id,
-                ]),
-            ],
+            gf: [(6, 0, [self.env.ref('sf_hr_onboarding.group_onboarding_manager').id, self.env.ref('base.group_user').id])],
         })
         self.user = self.env['res.users'].create({
             'name': 'User',
             'login': 'onboarding_user_test',
-            'groups_id': [
-                (6, 0, [
-                    self.env.ref(
-                        'sf_hr_onboarding.group_onboarding_user').id,
-                ]),
-            ],
+            gf: [(6, 0, [self.env.ref('sf_hr_onboarding.group_onboarding_user').id, self.env.ref('base.group_user').id])],
         })
         self.responsible = self.env['res.users'].create({
             'name': 'Responsible',
