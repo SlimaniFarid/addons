@@ -34,7 +34,7 @@ No configuration needed.
     'price': 25.95,
     'currency': 'EUR',
     'depends': ['base', 'hr'],
-    'data': ['security/hse_security.xml', 'security/ir.model.access.csv', 'views/hse_menus.xml', 'views/hse_views.xml'],
+    'data': ['security/hse_security.xml', 'security/ir.model.access.csv', 'views/hse_views.xml', 'views/hse_menus.xml'],
     'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
