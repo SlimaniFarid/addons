@@ -9,7 +9,6 @@
                 <header>
                     <button name="action_calculate_limits" type="object" string="Calculate Limits" class="btn-primary"/>
                     <button name="action_check_rules" type="object" string="Check Rules" class="btn-secondary"/>
-                    <field name="state" widget="statusbar" invisible="1"/>  <!-- No state field on chart -->
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
@@ -32,7 +31,7 @@
                         </group>
                         <group>
                             <field name="chart_type"/>
-                            <field name="subgroup_size" attrs="{'invisible': [('chart_type', '=', 'imr')]}"/>
+                            <field name="subgroup_size" invisible="chart_type == 'imr'"/>
                             <field name="frequency"/>
                             <field name="equipment_id"/>
                             <field name="company_id" groups="base.group_multi_company"/>
@@ -43,7 +42,7 @@
                         <field name="spec_lsl"/>
                         <field name="spec_target"/>
                     </group>
-                    <group string="Calculated Control Limits" attrs="{'invisible': [('state', 'in', ('draft','in_progress'))]}">
+                    <group string="Calculated Control Limits">
                         <group>
                             <field name="ucl" readonly="1" string="UCL (X-bar)"/>
                             <field name="lcl" readonly="1" string="LCL (X-bar)"/>
@@ -55,7 +54,7 @@
                             <field name="cl_attr" readonly="1" string="CL (R/S)"/>
                         </group>
                     </group>
-                    <group string="Process Capability" attrs="{'invisible': [('spec_usl', '=', False), ('spec_lsl', '=', False)]}">
+                    <group string="Process Capability" invisible="not spec_usl and not spec_lsl">
                         <field name="cp" readonly="1" optional="hide"/>
                         <field name="cpk" readonly="1" optional="hide"/>
                         <field name="pp" readonly="1" optional="hide"/>
@@ -63,7 +62,7 @@
                     </group>
                     <group string="IoT Integration">
                         <field name="iot_enabled"/>
-                        <field name="iot_topic" attrs="{'invisible': [('iot_enabled', '=', False)]}"/>
+                        <field name="iot_topic" invisible="not iot_enabled"/>
                     </group>
                     <notebook>
                         <page string="Measurements" name="measurements">
@@ -92,11 +91,7 @@
                         </page>
                     </notebook>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -137,7 +132,7 @@
                 <field name="cpk"/>
                 <field name="iot_enabled"/>
                 <templates>
-                    <t t-name="kanban-box">
+                    <t t-name="card">
                         <div class="oe_kanban_global_click">
                             <div class="oe_kanban_header">
                                 <span class="oe_kanban_label"><t t-esc="record.chart_number"/>: <t t-esc="record.name"/></span>
@@ -185,17 +180,13 @@
                     <group string="Description">
                         <field name="description" readonly="1"/>
                     </group>
-                    <group string="Resolution" attrs="{'invisible': [('state', 'in', ('new','acknowledged'))]}">
+                    <group string="Resolution" invisible="state in ('new', 'acknowledged')">
                         <field name="resolved_by_id" readonly="1"/>
                         <field name="resolved_date" readonly="1"/>
                         <field name="resolution_notes"/>
                     </group>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>

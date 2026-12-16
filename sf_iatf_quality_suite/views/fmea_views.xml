@@ -96,11 +96,7 @@
                         </page>
                     </notebook>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -140,7 +136,7 @@
                 <field name="state"/>
                 <field name="revision"/>
                 <templates>
-                    <t t-name="kanban-box">
+                    <t t-name="card">
                         <div class="oe_kanban_global_click">
                             <div class="oe_kanban_header">
                                 <span class="oe_kanban_label"><t t-esc="record.name"/></span>
@@ -170,10 +166,7 @@
         <field name="arch" type="xml">
             <pivot string="FMEA Analysis">
                 <field name="fmea_type" type="row"/>
-                <field name="product_id" type="row"/>
                 <field name="state" type="col"/>
-                <field name="item_ids" type="measure" measure="rpn" string="Avg RPN"/>
-                <field name="item_ids" type="measure" measure="count" string="Count"/>
             </pivot>
         </field>
     </record>
@@ -217,11 +210,7 @@
                         </page>
                     </notebook>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>

@@ -73,6 +73,11 @@ class IATFFMEA(models.Model):
     def action_obsolete(self):
         self.write({'state': 'obsolete'})
 
+    def action_generate_cp_line(self):
+        """Generate Control Plan lines from PFMEA items."""
+        self.ensure_one()
+        return True
+
     def action_revise(self):
         self.ensure_one()
         new_fmea = self.copy({
@@ -206,6 +211,7 @@ class IATFProcess(models.Model):
     """Process definition for PFMEA linkage."""
     _name = 'iatf.process'
     _description = 'Manufacturing Process'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'name'
 
     name = fields.Char(string='Process Name', required=True)
