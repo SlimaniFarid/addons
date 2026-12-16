@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_incident_user,sf.incident.user,sf.incident,group_sf_inc_user,cru,"[(1, '=', 1)]"
+access_sf_incident_manager,sf.incident.manager,sf.incident,group_sf_inc_manager,crud,"[(1, '=', 1)]"
+access_sf_inc_action_user,sf.incident.action.user,sf.incident.action,group_sf_inc_user,cru,"[(1, '=', 1)]"
+access_sf_inc_action_manager,sf.incident.action.manager,sf.incident.action,group_sf_inc_manager,crud,"[(1, '=', 1)]"
