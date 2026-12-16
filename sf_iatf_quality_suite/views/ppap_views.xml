@@ -99,11 +99,7 @@
                         </page>
                     </notebook>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -144,23 +140,13 @@
                 <field name="submission_date"/>
                 <field name="due_date"/>
                 <templates>
-                    <t t-name="kanban-box">
-                        <div class="oe_kanban_global_click">
-                            <div class="oe_kanban_header">
-                                <span class="oe_kanban_label"><t t-esc="record.name"/></span>
-                                <field name="state" widget="badge"
-                                       decoration-danger="state in ('rejected','withdrawn')"
-                                       decoration-success="state == 'approved'"
-                                       decoration-info="state == 'customer_review'"
-                                       decoration-warning="state in ('preparing','submitted')"
-                                       decoration-muted="state == 'draft'"/>
-                            </div>
-                            <div class="oe_kanban_details">
-                                <field name="customer_id"/>
-                                <br/><field name="product_id"/> - Level <field name="level"/>
-                                <br/>Submitted: <field name="submission_date"/> / Due: <field name="due_date"/>
-                            </div>
-                        </div>
+                    <t t-name="card">
+                        <field name="customer_id"/>
+                        <field name="product_id"/>
+                        <field name="level"/>
+                        <field name="submission_date"/>
+                        <field name="due_date"/>
+                        <field name="name"/>
                     </t>
                 </templates>
             </kanban>
@@ -201,11 +187,7 @@
                         <field name="comments"/>
                     </group>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>

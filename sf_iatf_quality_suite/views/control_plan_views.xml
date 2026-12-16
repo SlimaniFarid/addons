@@ -61,8 +61,7 @@
                                     <field name="responsible_id"/>
                                     <field name="operation_id" invisible="1"/>
                                     <field name="fmea_item_id" invisible="1"/>
-                                    <field name="quality_point_id" readonly="1" invisible="1"/>
-                                    <field name="active_sync" invisible="1"/>
+                                                                        <field name="active_sync" invisible="1"/>
                                 </list>
                             </field>
                         </page>
@@ -84,11 +83,7 @@
                         </page>
                     </notebook>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -131,23 +126,12 @@
                 <field name="state"/>
                 <field name="pfmea_id"/>
                 <templates>
-                    <t t-name="kanban-box">
-                        <div class="oe_kanban_global_click">
-                            <div class="oe_kanban_header">
-                                <span class="oe_kanban_label"><t t-esc="record.name"/></span>
-                                <field name="state" widget="badge"
-                                       decoration-danger="state == 'obsolete'"
-                                       decoration-success="state == 'active'"
-                                       decoration-info="state == 'approved'"
-                                       decoration-warning="state == 'review'"
-                                       decoration-muted="state == 'draft'"/>
-                            </div>
-                            <div class="oe_kanban_details">
-                                <t t-esc="record.product_id.display_name"/>
-                                <br/>Phase: <field name="phase"/> v<field name="version"/>
-                                <br/>PFMEA: <field name="pfmea_id"/>
-                            </div>
-                        </div>
+                    <t t-name="card">
+                        <field name="phase"/>
+                        <field name="version"/>
+                        <field name="pfmea_id"/>
+                        <field name="name"/>
+                        <field name="product_id"/>
                     </t>
                 </templates>
             </kanban>

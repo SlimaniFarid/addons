@@ -43,7 +43,7 @@
                         <field name="team_member_ids" widget="many2many_tags"/>
                     </group>
                     <notebook>
-                        <page string="Phase 1: Plan &amp; Define" name="phase1" attrs="{'invisible': [('phase_current', '!=', 'phase1')]}">
+                        <page string="Phase 1: Plan &amp; Define" name="phase1" invisible="phase_current != 'phase1'">
                             <field name="element_ids" domain="[('phase', '=', 'phase1')]">
                                 <list editable="bottom" create="0" delete="0">
                                     <field name="element_number"/>
@@ -55,7 +55,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="Phase 2: Product Design" name="phase2" attrs="{'invisible': [('phase_current', '!=', 'phase2')]}">
+                        <page string="Phase 2: Product Design" name="phase2" invisible="phase_current != 'phase2'">
                             <field name="element_ids" domain="[('phase', '=', 'phase2')]">
                                 <list editable="bottom" create="0" delete="0">
                                     <field name="element_number"/>
@@ -67,7 +67,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="Phase 3: Process Design" name="phase3" attrs="{'invisible': [('phase_current', '!=', 'phase3')]}">
+                        <page string="Phase 3: Process Design" name="phase3" invisible="phase_current != 'phase3'">
                             <field name="element_ids" domain="[('phase', '=', 'phase3')]">
                                 <list editable="bottom" create="0" delete="0">
                                     <field name="element_number"/>
@@ -79,7 +79,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="Phase 4: Validation" name="phase4" attrs="{'invisible': [('phase_current', '!=', 'phase4')]}">
+                        <page string="Phase 4: Validation" name="phase4" invisible="phase_current != 'phase4'">
                             <field name="element_ids" domain="[('phase', '=', 'phase4')]">
                                 <list editable="bottom" create="0" delete="0">
                                     <field name="element_number"/>
@@ -91,7 +91,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="Phase 5: Production" name="phase5" attrs="{'invisible': [('phase_current', '!=', 'phase5')]}">
+                        <page string="Phase 5: Production" name="phase5" invisible="phase_current != 'phase5'">
                             <field name="element_ids" domain="[('phase', '=', 'phase5')]">
                                 <list editable="bottom" create="0" delete="0">
                                     <field name="element_number"/>
@@ -136,11 +136,7 @@
                         </page>
                     </notebook>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -183,43 +179,17 @@
                 <field name="target_sop_date"/>
                 <field name="project_manager_id"/>
                 <templates>
-                    <t t-name="kanban-box">
-                        <div class="oe_kanban_global_click">
-                            <div class="oe_kanban_header">
-                                <span class="oe_kanban_label"><t t-esc="record.project_number"/>: <t t-esc="record.name"/></span>
-                                <field name="state" widget="badge"
-                                       decoration-danger="state == 'closed'"
-                                       decoration-success="state == 'completed'"
-                                       decoration-info="state in ('phase1_complete','phase2_complete','phase3_complete','phase4_complete')"
-                                       decoration-warning="state == 'active'"
-                                       decoration-muted="state == 'draft'"/>
-                            </div>
-                            <div class="oe_kanban_details">
-                                <field name="customer_id"/>
-                                <br/><field name="product_id"/>
-                                <br/>Phase: <field name="phase_current"/>
-                                <br/>SOP: <field name="target_sop_date"/>
-                                <br/><field name="project_manager_id"/>
-                            </div>
-                        </div>
+                    <t t-name="card">
+                        <field name="customer_id"/>
+                        <field name="product_id"/>
+                        <field name="phase_current"/>
+                        <field name="target_sop_date"/>
+                        <field name="project_manager_id"/>
+                        <field name="project_number"/>
+                        <field name="name"/>
                     </t>
                 </templates>
             </kanban>
-        </field>
-    </record>
-
-    <!-- APQP Gantt View (using project.task style) -->
-    <record id="view_iatf_apqp_project_gantt" model="ir.ui.view">
-        <field name="name">iatf.apqp.project.gantt</field>
-        <field name="model">iatf.apqp.project</field>
-        <field name="arch" type="xml">
-            <gantt string="APQP Timeline" date_start="start_date" date_stop="target_sop_date"
-                   default_group_by="phase_current" precision="month">
-                <field name="name"/>
-                <field name="customer_id"/>
-                <field name="product_id"/>
-                <field name="phase_current"/>
-            </gantt>
         </field>
     </record>
 
@@ -262,11 +232,7 @@
                         <field name="linked_msa_id"/>
                     </group>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>

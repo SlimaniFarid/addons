@@ -150,6 +150,7 @@ class IATFAPQPElement(models.Model):
     """APQP Element - One of the 23 standard elements."""
     _name = 'iatf.apqp.element'
     _description = 'APQP Element'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'phase, element_number'
 
     project_id = fields.Many2one('iatf.apqp.project', string='APQP Project', required=True, ondelete='cascade')

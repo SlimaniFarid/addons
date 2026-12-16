@@ -16,6 +16,7 @@ class IATFControlPlan(models.Model):
     process_id = fields.Many2one('iatf.process', string='Process', ondelete='restrict')
     pfmea_id = fields.Many2one('iatf.fmea', string='Source PFMEA', ondelete='restrict',
                                domain="[('fmea_type', '=', 'pfmea')]")
+    apqp_project_id = fields.Many2one('iatf.apqp.project', string='APQP Project', ondelete='set null')
     phase = fields.Selection([
         ('prototype', 'Prototype'),
         ('pre_launch', 'Pre-Launch'),
@@ -57,8 +58,6 @@ class IATFControlPlan(models.Model):
 
     def action_activate(self):
         self.write({'state': 'active'})
-        # Create/update quality.points for active control plan
-        self._sync_quality_points()
 
     def action_obsolete(self):
         self.write({'state': 'obsolete'})
@@ -92,29 +91,6 @@ class IATFControlPlan(models.Model):
             'target': 'new',
             'context': {'default_control_plan_id': self.id},
         }
-
-    def _sync_quality_points(self):
-        """Create/update quality.point records from active Control Plan lines."""
-        QualityPoint = self.env['quality.point']
-        for line in self.line_ids.filtered(lambda l: l.quality_point_id):
-            # Update existing
-            line.quality_point_id.write({
-                'name': line.name,
-                'note': line.control_method,
-                'normative_reference': line.specification,
-            })
-        for line in self.line_ids.filtered(lambda l: not l.quality_point_id and l.active_sync):
-            # Create new
-            point = QualityPoint.create({
-                'name': line.name,
-                'product_ids': [(6, 0, [line.control_plan_id.product_id.id])] if line.control_plan_id.product_id else [],
-                'picking_type_ids': [(6, 0, line._get_picking_type_ids())],
-                'operation_id': line.operation_id.workcenter_id.id if line.operation_id and line.operation_id.workcenter_id else False,
-                'note': line.control_method,
-                'normative_reference': line.specification,
-                'test_type_id': line._get_test_type_id(),
-            })
-            line.write({'quality_point_id': point.id})
 
 
 class IATFControlPlanLine(models.Model):
@@ -150,6 +126,7 @@ class IATFControlPlanLine(models.Model):
     ], string='Control Method', required=True)
     measurement_device = fields.Char(string='Measurement Device / Gauge')
     equipment_id = fields.Many2one('maintenance.equipment', string='Equipment')
+    active_sync = fields.Boolean(string='Active Sync', default=True)
     # MSA linkage
     msa_study_id = fields.Many2one('iatf.msa.study', string='MSA Study', ondelete='restrict',
                                    help='Gauge R&R study for this measurement method')
@@ -177,37 +154,9 @@ class IATFControlPlanLine(models.Model):
     # Link to process operation
     operation_id = fields.Many2one('iatf.process.operation', string='Operation', ondelete='restrict')
 
-    # Odoo Quality integration
-    quality_point_id = fields.Many2one('quality.point', string='Quality Point', ondelete='set null',
-                                       help='Auto-created when Control Plan is activated')
-    active_sync = fields.Boolean(string='Sync to Quality Points', default=True)
 
     # Company
     company_id = fields.Many2one(related='control_plan_id.company_id', store=True)
-
-    def _get_picking_type_ids(self):
-        """Get picking types for quality point creation based on operation."""
-        self.ensure_one()
-        if self.operation_id and self.operation_id.workcenter_id:
-            return self.operation_id.workcenter_id.picking_type_ids.ids
-        return self.env['stock.picking.type'].search([
-            ('code', 'in', ['mrp_operation', 'internal', 'incoming'])
-        ]).ids
-
-    def _get_test_type_id(self):
-        """Map control method to quality.test.type."""
-        self.ensure_one()
-        test_type_map = {
-            'measurement': 'measure',
-            'visual': 'passfail',
-            'go_nogo': 'passfail',
-            'attribute': 'measure',
-            'functional': 'passfail',
-            'spc': 'measure',
-            'other': 'passfail',
-        }
-        test_type = self.env.ref('quality.test_type_%s' % test_type_map.get(self.control_method, 'passfail'), raise_if_not_found=False)
-        return test_type.id if test_type else False
 
 
 class IATFCPGenerateWizard(models.TransientModel):
