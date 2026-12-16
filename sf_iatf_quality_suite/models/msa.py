@@ -19,6 +19,14 @@ class IATFMSAStudy(models.Model):
         ('nested', 'Nested (Destructive Testing)'),
         ('attribute', 'Attribute Agreement Analysis'),
     ], string='Study Type', required=True, tracking=True)
+    state = fields.Selection([
+        ('draft', 'Draft'),
+        ('in_progress', 'In Progress'),
+        ('calculating', 'Calculating'),
+        ('complete', 'Complete'),
+        ('accepted', 'Accepted'),
+        ('rejected', 'Rejected'),
+    ], string='Status', default='draft', tracking=True)
     # What is being measured
     characteristic_name = fields.Char(string='Characteristic Name', required=True)
     specification = fields.Char(string='Specification / Tolerance')
@@ -27,7 +35,7 @@ class IATFMSAStudy(models.Model):
     spec_target = fields.Float(string='Target')
     # Equipment
     equipment_id = fields.Many2one('maintenance.equipment', string='Measurement Equipment', required=True, tracking=True)
-    equipment_calibration_date = fields.Date(related='equipment_id.last_calibration_date', string='Last Calibration')
+    equipment_calibration_date = fields.Date(string='Last Calibration')
     # Study parameters
     part_ids = fields.Many2many('product.product', string='Parts / Samples', required=True)
     operator_ids = fields.Many2many('res.users', string='Operators / Appraisers', required=True)

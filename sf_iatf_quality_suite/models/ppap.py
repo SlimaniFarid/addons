@@ -150,6 +150,7 @@ class IATFPPAPElement(models.Model):
     """PPAP Element - One of the 18 AIAG PPAP-4 elements."""
     _name = 'iatf.ppap.element'
     _description = 'PPAP Element'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'element_number'
 
     submission_id = fields.Many2one('iatf.ppap.submission', string='PPAP Submission', required=True, ondelete='cascade')

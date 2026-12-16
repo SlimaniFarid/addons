@@ -61,8 +61,7 @@
                                     <field name="responsible_id"/>
                                     <field name="operation_id" invisible="1"/>
                                     <field name="fmea_item_id" invisible="1"/>
-                                    <field name="quality_point_id" readonly="1" invisible="1"/>
-                                    <field name="active_sync" invisible="1"/>
+                                                                        <field name="active_sync" invisible="1"/>
                                 </list>
                             </field>
                         </page>

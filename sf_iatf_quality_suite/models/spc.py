@@ -329,7 +329,7 @@ class IATFSPCMeasurement(models.Model):
     subgroup_range = fields.Float(string='Subgroup Range', compute='_compute_subgroup_stats', store=True)
     subgroup_std = fields.Float(string='Subgroup Std Dev', compute='_compute_subgroup_stats', store=True)
     # Out-of-control rules triggered
-    ooc_rules_triggered = fields.Json(string='OOC Rules Triggered', default=list)
+    ooc_rules_triggered = fields.Json(string='OOC Rules Triggered', default='list')
     # Company
     company_id = fields.Many2one(related='chart_id.company_id', store=True)
 
@@ -355,6 +355,7 @@ class IATFSPCAlert(models.Model):
     """SPC Alert - Out-of-Control Signal."""
     _name = 'iatf.spc.alert'
     _description = 'SPC Alert'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'create_date desc'
 
     chart_id = fields.Many2one('iatf.spc.chart', string='SPC Chart', required=True, ondelete='cascade')
@@ -407,11 +408,16 @@ class _Boost(models.Model):
         string='Overdue', compute='_boost_is_overdue',
         store=True)
 
-    @api.depends('due_date', 'state')
+    @api.depends('state')
     def _boost_is_overdue(self):
         today = fields.Date.context_today(self)
         for rec in self:
-            dl = rec.due_date
+            _date_candidates = ['due_date','end_date','date_deadline','expiration_date','expiry_date','deadline','last_review_date','response_due_date','review_date','download_expiry_date','date']
+            dl = None
+            for _fn in _date_candidates:
+                if _fn in rec._fields:
+                    dl = rec[_fn]
+                    break
             terminal = False
 
             terminal = rec.state in ('done', 'cancelled', 'closed', 'resolved', 'expired', 'rejected', 'obsolete', 'archived')

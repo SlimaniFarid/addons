@@ -7,12 +7,10 @@
         <field name="arch" type="xml">
             <form string="MSA / Gauge R&amp;R Study">
                 <header>
-                    <button name="action_start_collection" type="object" string="Start Data Collection" class="btn-primary" invisible="state != 'draft'"/>
-                    <button name="action_calculate" type="object" string="Calculate Results" class="btn-primary" invisible="state != 'in_progress'"/>
-                    <button name="action_accept" type="object" string="Accept" class="btn-success" invisible="state != 'complete'"/>
-                    <button name="action_reject" type="object" string="Reject" class="btn-danger" invisible="state != 'complete'"/>
-                    <field name="state" widget="statusbar"
-                           statusbar_visible="draft,in_progress,calculating,complete,accepted,rejected"/>
+                    <button name="action_start_collection" type="object" string="Start Data Collection" class="btn-primary"/>
+                    <button name="action_calculate" type="object" string="Calculate Results" class="btn-primary"/>
+                    <button name="action_accept" type="object" string="Accept" class="btn-success"/>
+                    <button name="action_reject" type="object" string="Reject" class="btn-danger"/>
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
@@ -22,24 +20,24 @@
                     <group>
                         <group>
                             <field name="name" readonly="1"/>
-                            <field name="study_type" readonly="state != 'draft'"/>
-                            <field name="characteristic_name" readonly="state != 'draft'"/>
-                            <field name="specification" readonly="state != 'draft'"/>
-                            <field name="spec_usl" readonly="state != 'draft'"/>
-                            <field name="spec_lsl" readonly="state != 'draft'"/>
-                            <field name="spec_target" readonly="state != 'draft'"/>
+                            <field name="study_type"/>
+                            <field name="characteristic_name"/>
+                            <field name="specification"/>
+                            <field name="spec_usl"/>
+                            <field name="spec_lsl"/>
+                            <field name="spec_target"/>
                         </group>
                         <group>
-                            <field name="equipment_id" readonly="state != 'draft'"/>
+                            <field name="equipment_id"/>
                             <field name="equipment_calibration_date" readonly="1"/>
-                            <field name="trial_count" readonly="state != 'draft'"/>
+                            <field name="trial_count"/>
                         </group>
                     </group>
                     <group string="Study Design">
-                        <field name="part_ids" widget="many2many_tags" readonly="state != 'draft'"/>
-                        <field name="operator_ids" widget="many2many_tags" readonly="state != 'draft'"/>
+                        <field name="part_ids" widget="many2many_tags"/>
+                        <field name="operator_ids" widget="many2many_tags"/>
                     </group>
-                    <group string="GRR Results (ANOVA)" attrs="{'invisible': [('state', 'in', ('draft','in_progress'))]}">
+                    <group string="GRR Results (ANOVA)">
                         <group>
                             <field name="grr_percent" readonly="1" string="%GRR (TV)"/>
                             <field name="grr_percent_tolerance" readonly="1" string="%GRR (Tol)"/>
@@ -56,7 +54,7 @@
                             <field name="cpk" readonly="1"/>
                         </group>
                     </group>
-                    <group string="ANOVA p-values" attrs="{'invisible': [('study_type', '!=', 'crossed'), ('state', 'in', ('draft','in_progress'))]}">
+                    <group string="ANOVA p-values">
                         <field name="anova_p_value_part" readonly="1" string="Part p-value"/>
                         <field name="anova_p_value_operator" readonly="1" string="Operator p-value"/>
                         <field name="anova_p_value_interaction" readonly="1" string="Interaction p-value"/>
@@ -64,7 +62,7 @@
                     <notebook>
                         <page string="Measurements" name="measurements">
                             <field name="measurement_ids">
-                                <list editable="bottom" create="state == 'in_progress'" delete="state == 'in_progress'">
+                                <list editable="bottom">
                                     <field name="part_id"/>
                                     <field name="operator_id"/>
                                     <field name="trial"/>
@@ -99,12 +97,6 @@
                        decoration-danger="conclusion == 'unacceptable'"
                        decoration-warning="conclusion == 'marginal'"
                        decoration-success="conclusion == 'acceptable'"/>
-                <field name="state" widget="badge"
-                       decoration-danger="state == 'rejected'"
-                       decoration-success="state == 'accepted'"
-                       decoration-info="state == 'complete'"
-                       decoration-warning="state == 'in_progress'"
-                       decoration-muted="state == 'draft'"/>
                 <field name="create_date"/>
             </list>
         </field>
@@ -123,18 +115,11 @@
                 <field name="grr_percent"/>
                 <field name="ndc"/>
                 <field name="conclusion"/>
-                <field name="state"/>
                 <templates>
                     <t t-name="kanban-box">
                         <div class="oe_kanban_global_click">
                             <div class="oe_kanban_header">
                                 <span class="oe_kanban_label"><t t-esc="record.name"/></span>
-                                <field name="state" widget="badge"
-                                       decoration-danger="state == 'rejected'"
-                                       decoration-success="state == 'accepted'"
-                                       decoration-info="state == 'complete'"
-                                       decoration-warning="state == 'in_progress'"
-                                       decoration-muted="state == 'draft'"/>
                             </div>
                             <div class="oe_kanban_details">
                                 <field name="study_type"/> — <t t-esc="record.characteristic_name"/>

@@ -170,10 +170,7 @@
         <field name="arch" type="xml">
             <pivot string="FMEA Analysis">
                 <field name="fmea_type" type="row"/>
-                <field name="product_id" type="row"/>
                 <field name="state" type="col"/>
-                <field name="item_ids" type="measure" measure="rpn" string="Avg RPN"/>
-                <field name="item_ids" type="measure" measure="count" string="Count"/>
             </pivot>
         </field>
     </record>
