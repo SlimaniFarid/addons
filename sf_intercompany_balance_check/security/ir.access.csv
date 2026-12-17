@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_ic_balance_check_user,sf.ic.balance.check.user,sf.ic.balance.check,group_intercompany_balance_check_user,cru,"[(1, '=', 1)]"
+access_sf_ic_balance_check_manager,sf.ic.balance.check.manager,sf.ic.balance.check,group_intercompany_balance_check_manager,crud,"[(1, '=', 1)]"
