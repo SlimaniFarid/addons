@@ -4,14 +4,19 @@
         <field name="name">Internal Job Postings &amp; Mobility</field>
         <field name="sequence">5</field>
     </record>
+
+    <record id="privilege_sf_internal_mobility" model="res.groups.privilege">
+        <field name="name">Internal Job Postings &amp; Mobility</field>
+        <field name="category_id" ref="module_category_internal_mobility"/>
+    </record>
     <record id="group_internal_mobility_user" model="res.groups">
         <field name="name">Internal Job Postings &amp; Mobility User</field>
-        <field name="category_id" ref="module_category_internal_mobility"/>
+        <field name="privilege_id" ref="privilege_sf_internal_mobility"/>
 
     </record>
     <record id="group_internal_mobility_manager" model="res.groups">
         <field name="name">Internal Job Postings &amp; Mobility Manager</field>
-        <field name="category_id" ref="module_category_internal_mobility"/>
+        <field name="privilege_id" ref="privilege_sf_internal_mobility"/>
         <field name="implied_ids" eval="[(4, ref('group_internal_mobility_user'))]"/>
     </record>
     <record id="rule_internal_mobility_sf_internal_posting" model="ir.rule">
@@ -20,8 +25,4 @@
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
 
-    <record id="group_id" model="res.groups">
-        <field name="name">Id</field>
-        <field name="category_id" ref="module_category_internal_mobility"/>
-    </record>
 </odoo>
