@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_insurance_company_user,sf.insurance.company.user,sf.insurance.company,group_insurance_user,cru,"[(1, '=', 1)]"
+access_insurance_company_manager,sf.insurance.company.manager,sf.insurance.company,group_insurance_manager,crud,"[(1, '=', 1)]"
+access_insurance_policy_user,sf.insurance.policy.user,sf.insurance.policy,group_insurance_user,cru,"[(1, '=', 1)]"
+access_insurance_policy_manager,sf.insurance.policy.manager,sf.insurance.policy,group_insurance_manager,crud,"[(1, '=', 1)]"
+access_insurance_guarantee_user,sf.insurance.guarantee.user,sf.insurance.guarantee,group_insurance_user,cru,"[(1, '=', 1)]"
+access_insurance_guarantee_manager,sf.insurance.guarantee.manager,sf.insurance.guarantee,group_insurance_manager,crud,"[(1, '=', 1)]"
+access_insurance_claim_user,sf.insurance.claim.user,sf.insurance.claim,group_insurance_user,cru,"[(1, '=', 1)]"
+access_insurance_claim_manager,sf.insurance.claim.manager,sf.insurance.claim,group_insurance_manager,crud,"[(1, '=', 1)]"

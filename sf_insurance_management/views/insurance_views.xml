@@ -6,12 +6,12 @@
         <field name="name">sf.insurance.company.tree</field>
         <field name="model">sf.insurance.company</field>
         <field name="arch" type="xml">
-            <tree string="Insurers">
+            <list string="Insurers">
                 <field name="name"/>
                 <field name="partner_id"/>
                 <field name="reference"/>
                 <field name="rating"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -36,7 +36,7 @@
                     <notebook>
                         <page string="Policies">
                             <field name="policy_ids" readonly="1">
-                                <tree string="Policies">
+                                <list string="Policies">
                                     <field name="name"/>
                                     <field name="policy_number"/>
                                     <field name="policy_type"/>
@@ -44,7 +44,7 @@
                                     <field name="end_date"/>
                                     <field name="premium_amount"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -96,7 +96,7 @@
     <record id="action_insurance_company" model="ir.actions.act_window">
         <field name="name">Insurers</field>
         <field name="res_model">sf.insurance.company</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_insurance_company_search"/>
     </record>
 
@@ -105,7 +105,7 @@
         <field name="name">sf.insurance.policy.tree</field>
         <field name="model">sf.insurance.policy</field>
         <field name="arch" type="xml">
-            <tree string="Policies">
+            <list string="Policies">
                 <field name="name"/>
                 <field name="policy_number"/>
                 <field name="insurer_id"/>
@@ -116,7 +116,7 @@
                 <field name="premium_frequency"/>
                 <field name="auto_renew"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -162,24 +162,24 @@
                     <notebook>
                         <page string="Guarantees">
                             <field name="guarantee_ids">
-                                <tree string="Guarantees" editable="bottom">
+                                <list string="Guarantees" editable="bottom">
                                     <field name="name"/>
                                     <field name="guarantee_type"/>
                                     <field name="coverage_amount"/>
                                     <field name="deductible"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Claims">
                             <field name="claim_ids" readonly="1">
-                                <tree string="Claims">
+                                <list string="Claims">
                                     <field name="name"/>
                                     <field name="claim_number"/>
                                     <field name="date_occurred"/>
                                     <field name="estimated_amount"/>
                                     <field name="settlement_amount"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -250,7 +250,7 @@
     <record id="action_insurance_policy" model="ir.actions.act_window">
         <field name="name">Policies</field>
         <field name="res_model">sf.insurance.policy</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_insurance_policy_search"/>
     </record>
 
@@ -259,13 +259,13 @@
         <field name="name">sf.insurance.guarantee.tree</field>
         <field name="model">sf.insurance.guarantee</field>
         <field name="arch" type="xml">
-            <tree string="Guarantees">
+            <list string="Guarantees">
                 <field name="name"/>
                 <field name="policy_id"/>
                 <field name="guarantee_type"/>
                 <field name="coverage_amount"/>
                 <field name="deductible"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -338,7 +338,7 @@
     <record id="action_insurance_guarantee" model="ir.actions.act_window">
         <field name="name">Guarantees</field>
         <field name="res_model">sf.insurance.guarantee</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_insurance_guarantee_search"/>
     </record>
 
@@ -347,7 +347,7 @@
         <field name="name">sf.insurance.claim.tree</field>
         <field name="model">sf.insurance.claim</field>
         <field name="arch" type="xml">
-            <tree string="Claims">
+            <list string="Claims">
                 <field name="name"/>
                 <field name="claim_number"/>
                 <field name="policy_id"/>
@@ -356,7 +356,7 @@
                 <field name="estimated_amount"/>
                 <field name="settlement_amount"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -471,7 +471,7 @@
     <record id="action_insurance_claim" model="ir.actions.act_window">
         <field name="name">Claims</field>
         <field name="res_model">sf.insurance.claim</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_insurance_claim_search"/>
     </record>
 
@@ -502,7 +502,7 @@
         <field name="name">Insurance Dashboard</field>
         <field name="res_model">sf.insurance.policy</field>
         <field name="view_mode">pivot</field>
-        <field name="view_ids" eval="[(5, 0), (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_insurance_dashboard_pivot_type')}), (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_insurance_dashboard_pivot_state')})]"/>
+        <field name="view_id" ref="view_insurance_dashboard_pivot_type"/>
     </record>
 
 </odoo>

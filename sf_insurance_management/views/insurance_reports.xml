@@ -6,7 +6,6 @@
         <field name="model">sf.insurance.policy</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_insurance_management.insurance_program_template</field>
-        <field name="report_file">sf_insurance_management.insurance_program_template</field>
         <field name="binding_model_id" ref="model_sf_insurance_policy"/>
         <field name="binding_type">report</field>
     </record>
@@ -65,7 +64,6 @@
         <field name="model">sf.insurance.claim</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_insurance_management.claims_report_template</field>
-        <field name="report_file">sf_insurance_management.claims_report_template</field>
         <field name="binding_model_id" ref="model_sf_insurance_claim"/>
         <field name="binding_type">report</field>
     </record>
