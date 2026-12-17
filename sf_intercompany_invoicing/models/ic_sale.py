@@ -13,16 +13,11 @@ class IcSale(models.Model):
     company_id = fields.Many2one('res.company', string='Company', required=True, store=True, default=lambda self: self.env.company)
 
     name = fields.Char(string='Name', required=True)
-    source_company_id = fields.Many2one(required=True, comodel_name='res.company', ondelete='restrict')
-    dest_company_id = fields.Many2one(required=True, comodel_name='res.company', ondelete='restrict')
-    sale_order_id = fields.Many2one(comodel_name='sale.order', ondelete='restrict')
+    source_company_id = fields.Many2one('res.company', string='Source Company Id', required=True)
+    dest_company_id = fields.Many2one('res.company', string='Dest Company Id', required=True)
+    sale_order_id = fields.Many2one('sale.order', string='Sale Order Id')
     amount = fields.Monetary(string='Amount', currency_field='currency_id')
-    state = fields.Selection([
-        ('draft', 'Draft'),
-        ('confirmed', 'Confirmed'),
-        ('done', 'Done'),
-        ('cancelled', 'Cancelled'),
-        ], string='Status', default='draft', tracking=True, copy=False)
+    state = fields.Selection([('draft','Draft'),('invoiced','Invoiced'),('matched','Matched'),('eliminated','Eliminated')], string='State', default='draft', tracking=True)
 
     @api.model_create_multi
     def create(self, vals_list):
