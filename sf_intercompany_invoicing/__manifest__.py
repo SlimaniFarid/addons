@@ -34,7 +34,7 @@ No configuration needed.
     'license': 'OPL-1',
     'price': 17.95,
     'currency': 'EUR',
-    'depends': ['base', 'mail', 'account', 'stock'],
+    'depends': ['base', 'mail', 'account', 'stock', 'sale'],
     'data': ['security/sf_intercompany_invoicing_security.xml', 'security/ir.model.access.csv', 'data/sf_intercompany_invoicing_sequence.xml', 'views/ic_sale_views.xml', 'views/sf_intercompany_invoicing_menus.xml'],
     'images': ['static/description/banner.png'],
     'installable': True,
