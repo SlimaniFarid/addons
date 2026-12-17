@@ -2,7 +2,7 @@
 from datetime import timedelta
 
 from odoo import api, fields, models, _
-from odoo.exceptions import UserError, UserWarning, ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 
 class InsuranceCompany(models.Model):
@@ -22,12 +22,13 @@ class InsuranceCompany(models.Model):
                                  default=lambda self: self.env.company,
                                  required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.insurance.company')
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code(
+                    'sf.insurance.company')
+        return super().create(vals_list)
 
 
 class InsurancePolicy(models.Model):
@@ -82,14 +83,15 @@ class InsurancePolicy(models.Model):
                                  default=lambda self: self.env.company,
                                  required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.insurance.policy')
-        if not vals.get('policy_number'):
-            vals['policy_number'] = vals['name']
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code(
+                    'sf.insurance.policy')
+            if not vals.get('policy_number'):
+                vals['policy_number'] = vals['name']
+        return super().create(vals_list)
 
     @api.constrains('start_date', 'end_date')
     def _check_dates(self):
@@ -254,14 +256,15 @@ class InsuranceClaim(models.Model):
                                  default=lambda self: self.env.company,
                                  required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.insurance.claim')
-        if not vals.get('claim_number'):
-            vals['claim_number'] = vals['name']
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code(
+                    'sf.insurance.claim')
+            if not vals.get('claim_number'):
+                vals['claim_number'] = vals['name']
+        return super().create(vals_list)
 
     def _check_manager(self):
         if not self.env.user.has_group(
@@ -303,7 +306,7 @@ class InsuranceClaim(models.Model):
                               'the claim.'))
         if self.estimated_amount and \
                 self.settlement_amount > self.estimated_amount:
-            raise UserWarning(_('The settlement amount exceeds the estimated '
+            raise UserError(_('The settlement amount exceeds the estimated '
                                 'amount.'))
         self.write({'state': 'settled',
                     'closed_date': fields.Date.today()})
