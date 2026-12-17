@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_intercompany_invoicing_ic_sale_user,sf.intercompany.invoicing.ic.sale.user,sf.intercompany.invoicing.ic.sale,group_intercompany_invoicing_user,cru,"[(1, '=', 1)]"
+access_sf_intercompany_invoicing_ic_sale_manager,sf.intercompany.invoicing.ic.sale.manager,sf.intercompany.invoicing.ic.sale,group_intercompany_invoicing_manager,crud,"[(1, '=', 1)]"
+access_sf_intercompany_invoicing_ic_sale_user,sf_intercompany_invoicing_ic_sale.user,sf.intercompany.invoicing.ic.sale,group_intercompany_invoicing_user,cru,"[(1, '=', 1)]"
+access_sf_intercompany_invoicing_ic_sale_manager,sf_intercompany_invoicing_ic_sale.manager,sf.intercompany.invoicing.ic.sale,group_intercompany_invoicing_manager,crud,"[(1, '=', 1)]"
