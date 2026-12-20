@@ -29,7 +29,7 @@ class SfInventory_abc_classification(models.Model):
         ('monthly', 'Monthly'),
         ('quarterly', 'Quarterly'),
         ('annual', 'Annual'),
-        ], string='Count Frequency', default=quarterly)
+        ], string='Count Frequency', default='quarterly')
     currency_id = fields.Many2one(related='company_id.currency_id')
     state = fields.Selection([
         ('draft', 'Draft'),
