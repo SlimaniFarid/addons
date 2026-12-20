@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_aging_analysis_user,sf.aging.analysis.user,sf.aging.analysis,group_sf_aging_user,cru,"[(1, '=', 1)]"
+access_sf_aging_analysis_manager,sf.aging.analysis.manager,sf.aging.analysis,group_sf_aging_manager,crud,"[(1, '=', 1)]"
+access_sf_aging_line_user,sf.aging.line.user,sf.aging.line,group_sf_aging_user,cru,"[(1, '=', 1)]"
+access_sf_aging_line_manager,sf.aging.line.manager,sf.aging.line,group_sf_aging_manager,crud,"[(1, '=', 1)]"
