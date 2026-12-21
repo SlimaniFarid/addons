@@ -6,14 +6,14 @@
         <field name="name">sf.invest.portfolio.tree</field>
         <field name="model">sf.invest.portfolio</field>
         <field name="arch" type="xml">
-            <tree string="Portfolios">
+            <list string="Portfolios">
                 <field name="name"/>
                 <field name="company_account"/>
                 <field name="bank"/>
                 <field name="currency"/>
                 <field name="responsible_id"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -47,7 +47,7 @@
                     <notebook>
                         <page string="Investment Lines">
                             <field name="line_ids">
-                                <tree string="Investment Lines" editable="bottom">
+                                <list string="Investment Lines" editable="bottom">
                                     <field name="name"/>
                                     <field name="security_type"/>
                                     <field name="security_name"/>
@@ -58,7 +58,7 @@
                                     <field name="latent_gain"/>
                                     <field name="maturity_date"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -122,7 +122,7 @@
     <record id="action_invest_portfolio" model="ir.actions.act_window">
         <field name="name">Portfolios</field>
         <field name="res_model">sf.invest.portfolio</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_invest_portfolio_search"/>
     </record>
 
@@ -131,7 +131,7 @@
         <field name="name">sf.invest.line.tree</field>
         <field name="model">sf.invest.line</field>
         <field name="arch" type="xml">
-            <tree string="Investment Lines">
+            <list string="Investment Lines">
                 <field name="name"/>
                 <field name="portfolio_id"/>
                 <field name="security_type"/>
@@ -144,7 +144,7 @@
                 <field name="latent_gain"/>
                 <field name="maturity_date"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -200,24 +200,24 @@
                     <notebook>
                         <page string="Valuations">
                             <field name="valuation_ids">
-                                <tree string="Valuations" editable="bottom">
+                                <list string="Valuations" editable="bottom">
                                     <field name="name"/>
                                     <field name="date"/>
                                     <field name="price"/>
                                     <field name="computed_value"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Incomes">
                             <field name="income_ids">
-                                <tree string="Incomes" editable="bottom">
+                                <list string="Incomes" editable="bottom">
                                     <field name="name"/>
                                     <field name="income_type"/>
                                     <field name="amount"/>
                                     <field name="date"/>
                                     <field name="reference"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -287,7 +287,7 @@
     <record id="action_invest_line" model="ir.actions.act_window">
         <field name="name">Investments</field>
         <field name="res_model">sf.invest.line</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_invest_line_search"/>
     </record>
 
@@ -296,13 +296,13 @@
         <field name="name">sf.invest.valuation.tree</field>
         <field name="model">sf.invest.valuation</field>
         <field name="arch" type="xml">
-            <tree string="Valuations">
+            <list string="Valuations">
                 <field name="name"/>
                 <field name="line_id"/>
                 <field name="date"/>
                 <field name="price"/>
                 <field name="computed_value"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -377,7 +377,7 @@
     <record id="action_invest_valuation" model="ir.actions.act_window">
         <field name="name">Valuations</field>
         <field name="res_model">sf.invest.valuation</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_invest_valuation_search"/>
     </record>
 
@@ -386,7 +386,7 @@
         <field name="name">sf.invest.income.tree</field>
         <field name="model">sf.invest.income</field>
         <field name="arch" type="xml">
-            <tree string="Incomes">
+            <list string="Incomes">
                 <field name="name"/>
                 <field name="line_id"/>
                 <field name="income_type"/>
@@ -394,7 +394,7 @@
                 <field name="date"/>
                 <field name="reference"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -485,7 +485,7 @@
     <record id="action_invest_income" model="ir.actions.act_window">
         <field name="name">Incomes</field>
         <field name="res_model">sf.invest.income</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_invest_income_search"/>
     </record>
 

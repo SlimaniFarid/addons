@@ -34,7 +34,7 @@ No configuration needed.
     'price': 11.95,
     'currency': 'EUR',
     'depends': ['base', 'mail', 'contacts'],
-    'data': ['security/invest_security.xml', 'security/ir.model.access.csv', 'views/invest_views.xml', 'views/res_config_settings_views.xml', 'views/invest_menus.xml', 'views/invest_reports.xml', 'data/invest_data.xml'],
+    'data': ['security/invest_security.xml', 'security/ir.model.access.csv', 'views/invest_views.xml', 'views/res_config_settings_views.xml', 'views/invest_reports.xml', 'data/invest_data.xml', 'views/invest_menus.xml'],
     'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
