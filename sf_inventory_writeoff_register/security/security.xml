@@ -4,15 +4,20 @@
         <field name="name">Inventory Write-Off Register</field>
         <field name="sequence">23</field>
     </record>
+
+    <record id="privilege_sf_inventory_writeoff_register" model="res.groups.privilege">
+        <field name="name">Inventory Write-Off Register</field>
+        <field name="category_id" ref="module_category_inventory_writeoff_register"/>
+    </record>
     <record id="group_inventory_writeoff_register_user" model="res.groups">
         <field name="name">Inventory Write-Off Register User</field>
-        <field name="category_id" ref="module_category_inventory_writeoff_register"/>
+        <field name="privilege_id" ref="privilege_sf_inventory_writeoff_register"/>
         <field name="implied_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
 
     </record>
     <record id="group_inventory_writeoff_register_manager" model="res.groups">
         <field name="name">Inventory Write-Off Register Manager</field>
-        <field name="category_id" ref="module_category_inventory_writeoff_register"/>
+        <field name="privilege_id" ref="privilege_sf_inventory_writeoff_register"/>
         <field name="implied_ids" eval="[(4, ref('group_inventory_writeoff_register_user'))]"/>
     </record>
     <record id="rule_inventory_writeoff_register_sf_writeoff" model="ir.rule">
@@ -21,8 +26,4 @@
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
 
-    <record id="group_id" model="res.groups">
-        <field name="name">Id</field>
-        <field name="category_id" ref="module_category_inventory_writeoff_register"/>
-    </record>
 </odoo>
