@@ -16,10 +16,11 @@ class TestItAssetManagement(TransactionCase):
         })
         self.category = self.env.ref(
             'sf_it_asset_management.it_asset_category_laptop')
+        groups_field = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
         self.manager = self.env['res.users'].create({
             'name': 'IT Manager',
             'login': 'it_manager_test',
-            'groups_id': [
+            groups_field: [
                 (6, 0, [
                     self.env.ref('sf_it_asset_management.group_it_asset_manager').id,
                 ]),
@@ -28,7 +29,7 @@ class TestItAssetManagement(TransactionCase):
         self.user = self.env['res.users'].create({
             'name': 'IT User',
             'login': 'it_user_test',
-            'groups_id': [
+            groups_field: [
                 (6, 0, [
                     self.env.ref('sf_it_asset_management.group_it_asset_user').id,
                 ]),

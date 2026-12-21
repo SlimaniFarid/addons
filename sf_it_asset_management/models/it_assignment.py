@@ -43,23 +43,45 @@ class ItAssignment(models.Model):
                     raise UserError(
                         _('Only assets in stock can be assigned.'))
 
+    @api.model_create_multi
     def create(self, vals_list):
         records = super().create(vals_list)
         for rec in records:
             if rec.state == 'active':
-                rec.asset_id.write({'state': 'assigned'})
+                rec.asset_id.write({
+                    'state': 'assigned',
+                    'active_assignment_id': rec.id,
+                    'assignee_id': rec.employee_id.id,
+                    'assignment_date': rec.date_from,
+                })
         return records
 
     def write(self, vals):
         result = super().write(vals)
         for rec in self:
-            rec.asset_id._compute_assignment()
             if rec.state == 'active':
-                rec.asset_id.write({'state': 'assigned'})
+                rec.asset_id.write({
+                    'state': 'assigned',
+                    'active_assignment_id': rec.id,
+                    'assignee_id': rec.employee_id.id,
+                    'assignment_date': rec.date_from,
+                })
             else:
                 active = rec.asset_id._get_active_assignment()
                 if not active:
-                    rec.asset_id.write({'state': 'in_stock'})
+                    rec.asset_id.write({
+                        'state': 'in_stock',
+                        'active_assignment_id': False,
+                        'assignee_id': False,
+                        'assignment_date': False,
+                    })
+                else:
+                    rec.asset_id.write({
+                        'state': 'assigned',
+                        'active_assignment_id': active.id,
+                        'assignee_id': active.employee_id.id,
+                        'assignment_date': active.date_from,
+                    })
         return result
 
     def action_close(self):
