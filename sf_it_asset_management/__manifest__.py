@@ -34,7 +34,7 @@ No configuration needed.
     'price': 25.95,
     'currency': 'EUR',
     'depends': ['base', 'hr'],
-    'data': ['data/it_asset_data.xml', 'data/it_asset_cron.xml', 'security/it_asset_security.xml', 'security/ir.model.access.csv', 'views/it_asset_menus.xml', 'views/it_asset_views.xml'],
+    'data': ['data/it_asset_data.xml', 'data/it_asset_cron.xml', 'security/it_asset_security.xml', 'security/ir.model.access.csv', 'views/it_asset_views.xml', 'views/it_asset_menus.xml'],
     'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,

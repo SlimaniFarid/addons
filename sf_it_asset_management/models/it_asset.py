@@ -43,11 +43,14 @@ class ItAsset(models.Model):
                                  default=lambda self: self.env.company)
     notes = fields.Text(string='Notes')
 
-    @api.depends('active_assignment_id', 'active_assignment_id.employee_id',
-                 'active_assignment_id.date_from')
     def _compute_assignment(self):
+        Assignment = self.env['sf.it.assignment']
         for asset in self:
-            assignment = asset.active_assignment_id
+            assignment = Assignment.search([
+                ('asset_id', '=', asset.id),
+                ('state', '=', 'active'),
+            ], limit=1, order='date_from desc, id desc')
+            asset.active_assignment_id = assignment
             asset.assignee_id = assignment.employee_id
             asset.assignment_date = assignment.date_from
 
@@ -110,6 +113,8 @@ class ItAsset(models.Model):
             asset.state = 'in_stock'
 
     def action_retire(self):
+        if not self.env.user.has_group('sf_it_asset_management.group_it_asset_manager'):
+            raise UserError(_('Only IT Asset Managers can retire assets.'))
         for asset in self:
             if asset.state == 'assigned':
                 raise UserError(
