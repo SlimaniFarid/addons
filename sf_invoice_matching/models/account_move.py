@@ -175,8 +175,9 @@ class AccountMove(models.Model):
     def _notify_ap_manager(self, summary):
         group = self.env.ref(
             'sf_invoice_matching.group_invoice_matching_manager')
+        groups_field = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
         managers = self.env['res.users'].search([
-            ('groups_id', 'in', group.id),
+            (groups_field, 'in', group.id),
             ('share', '=', False),
         ], limit=1)
         if managers:
