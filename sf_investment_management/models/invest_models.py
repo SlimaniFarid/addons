@@ -29,12 +29,12 @@ class InvestPortfolio(models.Model):
                                  default=lambda self: self.env.company,
                                  required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code('sf.invest.portfolio')
-            vals['name'] = seq
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code('sf.invest.portfolio') or 'PF-NEW'
+        return super().create(vals_list)
 
     def action_open(self):
         self.ensure_one()
@@ -112,12 +112,12 @@ class InvestLine(models.Model):
         for line in self:
             line.coupon_expected = line.quantity * line.coupon_rate
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code('sf.invest.line')
-            vals['name'] = seq
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code('sf.invest.line') or 'LIN-NEW'
+        return super().create(vals_list)
 
     def action_open(self):
         self.ensure_one()
@@ -215,12 +215,12 @@ class InvestValuation(models.Model):
         for val in self:
             val.computed_value = val.line_id.quantity * val.price
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code('sf.invest.valuation')
-            vals['name'] = seq
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code('sf.invest.valuation') or 'VAL-NEW'
+        return super().create(vals_list)
 
 
 class InvestIncome(models.Model):
@@ -252,12 +252,12 @@ class InvestIncome(models.Model):
                                  related='line_id.company_id', store=True,
                                  readonly=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code('sf.invest.income')
-            vals['name'] = seq
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code('sf.invest.income') or 'INC-NEW'
+        return super().create(vals_list)
 
     def action_received(self):
         if not self.env.user.has_group(

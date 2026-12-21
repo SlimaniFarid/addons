@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_invest_portfolio_user,sf.invest.portfolio.user,sf.invest.portfolio,group_invest_user,cru,"[(1, '=', 1)]"
+access_invest_portfolio_manager,sf.invest.portfolio.manager,sf.invest.portfolio,group_invest_manager,crud,"[(1, '=', 1)]"
+access_invest_line_user,sf.invest.line.user,sf.invest.line,group_invest_user,cru,"[(1, '=', 1)]"
+access_invest_line_manager,sf.invest.line.manager,sf.invest.line,group_invest_manager,crud,"[(1, '=', 1)]"
+access_invest_valuation_user,sf.invest.valuation.user,sf.invest.valuation,group_invest_user,cru,"[(1, '=', 1)]"
+access_invest_valuation_manager,sf.invest.valuation.manager,sf.invest.valuation,group_invest_manager,crud,"[(1, '=', 1)]"
+access_invest_income_user,sf.invest.income.user,sf.invest.income,group_invest_user,cru,"[(1, '=', 1)]"
+access_invest_income_manager,sf.invest.income.manager,sf.invest.income,group_invest_manager,crud,"[(1, '=', 1)]"
