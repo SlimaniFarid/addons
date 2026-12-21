@@ -1,6 +1,6 @@
 {
     'name': 'IT Asset & License Manager',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0',
     'category': 'Operations',
     'summary': 'Track IT equipment, software licenses, assignments and warranties',
     'description': """
@@ -19,7 +19,7 @@ fully integrated with your existing data.
 
 * One-click workflow from draft to done
 * Kanban view for instant visual overview
-* Smart filters (My records, To-do) to save time daily
+* Smart filters (My records, To-do) save time daily
 * Overdue detection highlights urgent items automatically
 * Responsible user assignment with full tracking
 
@@ -30,14 +30,13 @@ No configuration needed.
 
 """,
     'author': 'Ethan Miller',
-    'support': 'tech5262@gmail.com',
     'license': 'OPL-1',
     'price': 25.95,
     'currency': 'EUR',
     'depends': ['base', 'hr'],
-    'data': ['data/it_asset_data.xml', 'data/it_asset_cron.xml', 'security/it_asset_security.xml', 'security/ir.model.access.csv', 'views/it_asset_menus.xml', 'views/it_asset_views.xml'],
+    'data': ['data/it_asset_data.xml', 'data/it_asset_cron.xml', 'security/it_asset_security.xml', 'security/ir.access.csv', 'views/it_asset_views.xml', 'views/it_asset_menus.xml'],
+    'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
     'auto_install': False,
-    'images': ['static/description/banner.png'],
 }
