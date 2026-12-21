@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_match_line_user,sf.invoice.match.line.user,sf.invoice.match.line,group_invoice_matching_user,r,"[(1, '=', 1)]"
+access_match_line_manager,sf.invoice.match.line.manager,sf.invoice.match.line,group_invoice_matching_manager,crud,"[(1, '=', 1)]"
+access_match_log_user,sf.invoice.match.log.user,sf.invoice.match.log,group_invoice_matching_user,r,"[(1, '=', 1)]"
+access_match_log_manager,sf.invoice.match.log.manager,sf.invoice.match.log,group_invoice_matching_manager,crud,"[(1, '=', 1)]"
+access_match_exception_user,sf.invoice.exception.user,sf.invoice.exception,group_invoice_matching_user,ru,"[(1, '=', 1)]"
+access_match_exception_manager,sf.invoice.exception.manager,sf.invoice.exception,group_invoice_matching_manager,crud,"[(1, '=', 1)]"
+access_run_match_wizard_user,sf.invoice.run.match.wizard.user,sf.invoice.run.match.wizard,group_invoice_matching_user,cru,"[(1, '=', 1)]"
+access_run_match_wizard_manager,sf.invoice.run.match.wizard.manager,sf.invoice.run.match.wizard,group_invoice_matching_manager,crud,"[(1, '=', 1)]"
+access_exception_wizard_user,sf.invoice.exception.wizard.user,sf.invoice.exception.wizard,group_invoice_matching_user,cru,"[(1, '=', 1)]"
+access_exception_wizard_manager,sf.invoice.exception.wizard.manager,sf.invoice.exception.wizard,group_invoice_matching_manager,crud,"[(1, '=', 1)]"
