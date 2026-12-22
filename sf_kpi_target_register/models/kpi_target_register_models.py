@@ -20,7 +20,7 @@ class SfKpiDefinition(models.Model):
         ('weekly', 'Weekly'),
         ('monthly', 'Monthly'),
         ('quarterly', 'Quarterly'),
-        ], string='Frequency', default=monthly)
+        ], string='Frequency', default='monthly')
     target_value = fields.Float(string='Target')
     actual_value = fields.Float(string='Actual')
     unit = fields.Char(string='Unit')
