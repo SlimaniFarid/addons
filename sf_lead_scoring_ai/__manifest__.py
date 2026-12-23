@@ -1,43 +1,43 @@
 {
     'name': 'Lead Scoring Engine',
     'version': '19.0.1.0.0',
-    'category': 'Sales',
-    'summary': 'Configurable lead scoring rules: engagement, fit, behavior. Auto-prioritize leads for sales teams.',
+    'category': 'Sales/CRM',
+    'summary': 'Configurable lead scoring rules and lead score tracking for CRM pipelines.',
     'description': """
-Lead Scoring Ai
-===============
+Lead Scoring Engine
+===================
 
-Configurable lead scoring rules: engagement, fit, behavior. Auto-prioritize leads for sales teams.
-
-**Why you need this**
-
-Stop losing time on spreadsheets and manual tracking.
-This module gives your team a dedicated tool inside Odoo,
-fully integrated with your existing data.
+Track lead scores and define configurable scoring rules to help sales teams
+prioritize CRM leads.
 
 **Key features**
 
-* One-click workflow from draft to done
-* Kanban view for instant visual overview
-* Smart filters (My records, To-do) to save time daily
-* Overdue detection highlights urgent items automatically
-* Responsible user assignment with full tracking
+* Lead score records linked to CRM leads
+* Configurable scoring rules (operator, score value, sequence)
+* Workflow states for scoring rules and lead scores
+* Kanban, list, and form views
+* Chatter tracking and activities
+* Multi-company support
 
 **Getting started**
 
-Install and start creating records immediately.
-No configuration needed.
-
+Install the module, create scoring rules, then score leads from the Lead Scores menu.
 """,
     'author': 'Ethan Miller',
-    'support': 'tech5262@gmail.com',
     'website': 'https://www.smartersaas.com',
     'license': 'OPL-1',
     'price': 17.95,
     'currency': 'EUR',
-    'depends': ['base', 'mail', 'account', 'stock', 'crm'],
-    'data': ['security/sf_lead_scoring_ai_security.xml', 'security/ir.model.access.csv', 'data/sf_lead_scoring_ai_sequence.xml', 'data/sf_lead_scoring_ai_cron.xml', 'views/scoring_rule_views.xml', 'views/lead_score_views.xml', 'views/sf_lead_scoring_ai_menus.xml'],
+    'depends': ['crm', 'mail'],
+    'data': [
+        'security/sf_lead_scoring_ai_security.xml',
+        'security/ir.model.access.csv',
+        'data/sf_lead_scoring_ai_sequence.xml',
+        'views/scoring_rule_views.xml',
+        'views/lead_score_views.xml',
+        'views/sf_lead_scoring_ai_menus.xml',
+    ],
+    'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
-    'images': ['static/description/banner.png'],
 }
