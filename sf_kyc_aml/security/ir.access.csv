@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_kyc_file_user,sf.kyc.file.user,sf.kyc.file,group_sf_kyc_user,cru,"[(1, '=', 1)]"
+access_sf_kyc_file_manager,sf.kyc.file.manager,sf.kyc.file,group_sf_kyc_manager,crud,"[(1, '=', 1)]"
