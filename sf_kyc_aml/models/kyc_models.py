@@ -1,22 +1,26 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """KYC/AML due diligence files."""
 import dateutil.relativedelta as rd
 
-from odoo import api, fields, models, _
+from odoo import api, fields, models
 
 
 class SfKycFile(models.Model):
     _name = 'sf.kyc.file'
     _description = 'KYC File'
     _inherit = ['mail.thread', 'mail.activity.mixin']
-    _order = 'next_review_date asc'
+    _order = 'next_review_date asc, id desc'
 
     name = fields.Char(string='KYC Reference', required=True, copy=False,
                        readonly=True, default='New')
+    active = fields.Boolean(string='Active', default=True)
     partner_id = fields.Many2one('res.partner', string='Customer / Partner',
                                  required=True, tracking=True)
     company_id = fields.Many2one('res.company', required=True,
                                  default=lambda s: s.env.company)
+    user_id = fields.Many2one(
+        'res.users', string='Responsible', tracking=True,
+        index=True, default=lambda self: self.env.user)
     file_type = fields.Selection([
         ('customer', 'Customer KYC'), ('vendor', 'Vendor KYC'),
         ('ubo', 'UBO Declaration')], required=True, default='customer')
@@ -41,7 +45,9 @@ class SfKycFile(models.Model):
     next_review_date = fields.Date(string='Next Review',
                                    compute='_compute_next_review', store=True)
     review_overdue = fields.Boolean(compute='_compute_next_review',
-                                    store=True)
+                                    store=True, string='Review Overdue')
+    is_overdue = fields.Boolean(string='Overdue', compute='_compute_next_review',
+                                store=True)
     reviewer_id = fields.Many2one('res.users', string='Compliance Reviewer')
     notes = fields.Text(string='Notes')
 
@@ -57,14 +63,14 @@ class SfKycFile(models.Model):
     def _compute_next_review(self):
         today = fields.Date.context_today(self)
         for rec in self:
+            next_review = False
             if rec.last_review_date and rec.review_frequency_months:
-                rec.next_review_date = rec.last_review_date + rd.relativedelta(
+                next_review = rec.last_review_date + rd.relativedelta(
                     months=rec.review_frequency_months)
-                rec.review_overdue = (rec.next_review_date < today
-                                      and rec.state == 'approved')
-            else:
-                rec.next_review_date = False
-                rec.review_overdue = False
+            rec.next_review_date = next_review
+            overdue = bool(next_review) and next_review < today and rec.state == 'approved'
+            rec.review_overdue = overdue
+            rec.is_overdue = overdue
 
     def action_approve(self):
         for rec in self:
@@ -80,37 +86,3 @@ class SfKycFile(models.Model):
     def action_run_screening(self):
         for rec in self:
             rec.screening_date = fields.Date.context_today(rec)
-
-# --- business booster (auto) ---
-class _Boost(models.Model):
-    _inherit = 'sf.kyc.file'
-
-    active = fields.Boolean(string='Active', default=True)
-    user_id = fields.Many2one(
-        'res.users', string='Responsible', tracking=True,
-        index=True, default=lambda self: self.env.user,
-        help='Internal owner responsible for this record.')
-    is_overdue = fields.Boolean(
-        string='Overdue', compute='_boost_is_overdue',
-        store=True)
-
-    @api.depends('last_review_date', 'state')
-    def _boost_is_overdue(self):
-        today = fields.Date.context_today(self)
-        for rec in self:
-            dl = rec.last_review_date
-            terminal = False
-
-            terminal = rec.state in ('done', 'cancelled', 'closed', 'resolved', 'expired', 'rejected', 'obsolete', 'archived')
-
-            val = dl
-            if val is not None and hasattr(val, 'hour'):
-                val = val.date()
-            elif val is not None and not hasattr(val, 'year'):
-                try:
-                    import datetime as _dt
-                    val = _dt.date.fromisoformat(str(val)[:10])
-                except ValueError:
-                    val = None
-            rec.is_overdue = bool(val) and not terminal and val < today
-
