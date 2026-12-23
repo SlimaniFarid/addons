@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_maintenance_schedule_optimizer_user,sf.maintenance_schedule_optimizer.user,sf.maintenance_schedule_optimizer,group_maintenance_schedule_optimizer_user,cru,"[(1, '=', 1)]"
+access_sf_maintenance_schedule_optimizer_manager,sf.maintenance_schedule_optimizer.manager,sf.maintenance_schedule_optimizer,group_maintenance_schedule_optimizer_manager,crud,"[(1, '=', 1)]"
+
