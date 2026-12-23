@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_litigation_case_user,sf.litigation.case.user,sf.litigation.case,group_litigation_user,cru,"[(1, '=', 1)]"
+access_litigation_case_manager,sf.litigation.case.manager,sf.litigation.case,group_litigation_manager,crud,"[(1, '=', 1)]"
+access_litigation_deadline_user,sf.litigation.deadline.user,sf.litigation.deadline,group_litigation_user,cru,"[(1, '=', 1)]"
+access_litigation_deadline_manager,sf.litigation.deadline.manager,sf.litigation.deadline,group_litigation_manager,crud,"[(1, '=', 1)]"
+access_litigation_fee_user,sf.litigation.fee.user,sf.litigation.fee,group_litigation_user,cru,"[(1, '=', 1)]"
+access_litigation_fee_manager,sf.litigation.fee.manager,sf.litigation.fee,group_litigation_manager,crud,"[(1, '=', 1)]"
+access_litigation_decision_user,sf.litigation.decision.user,sf.litigation.decision,group_litigation_user,cru,"[(1, '=', 1)]"
+access_litigation_decision_manager,sf.litigation.decision.manager,sf.litigation.decision,group_litigation_manager,crud,"[(1, '=', 1)]"

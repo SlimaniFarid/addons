@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
     <!-- ============ CASE ============ -->
@@ -6,7 +6,7 @@
         <field name="name">sf.litigation.case.tree</field>
         <field name="model">sf.litigation.case</field>
         <field name="arch" type="xml">
-            <tree string="Litigation Cases">
+            <list string="Litigation Cases">
                 <field name="name"/>
                 <field name="title"/>
                 <field name="case_type"/>
@@ -15,7 +15,7 @@
                 <field name="claim_amount"/>
                 <field name="state"/>
                 <field name="opened_date"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -73,39 +73,40 @@
                     <notebook>
                         <page string="Deadlines">
                             <field name="deadline_ids">
-                                <tree string="Procedural Deadlines" editable="bottom">
+                                <list string="Procedural Deadlines" editable="bottom">
                                     <field name="name"/>
                                     <field name="deadline_type"/>
                                     <field name="due_date"/>
                                     <field name="state"/>
                                     <field name="met_date"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Fees">
                             <field name="fee_ids">
-                                <tree string="Fees &amp; Honoraries" editable="bottom">
+                                <list string="Fees &amp; Honoraries" editable="bottom">
                                     <field name="name"/>
                                     <field name="fee_type"/>
                                     <field name="amount"/>
                                     <field name="date"/>
                                     <field name="paid"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Decisions">
                             <field name="decision_ids">
-                                <tree string="Decisions">
+                                <list string="Decisions">
                                     <field name="name"/>
                                     <field name="decision_date"/>
                                     <field name="outcome"/>
                                     <field name="amount_awarded"/>
                                     <field name="state"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
                 </sheet>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -175,7 +176,7 @@
     <record id="action_litigation_case" model="ir.actions.act_window">
         <field name="name">Cases</field>
         <field name="res_model">sf.litigation.case</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_litigation_case_search"/>
     </record>
 
@@ -184,14 +185,14 @@
         <field name="name">sf.litigation.deadline.tree</field>
         <field name="model">sf.litigation.deadline</field>
         <field name="arch" type="xml">
-            <tree string="Procedural Deadlines">
+            <list string="Procedural Deadlines">
                 <field name="name"/>
                 <field name="case_id"/>
                 <field name="deadline_type"/>
                 <field name="due_date"/>
                 <field name="state"/>
                 <field name="met_date"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -223,6 +224,7 @@
                     </group>
                     <field name="description"/>
                 </sheet>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -285,7 +287,7 @@
     <record id="action_litigation_deadline" model="ir.actions.act_window">
         <field name="name">Deadlines</field>
         <field name="res_model">sf.litigation.deadline</field>
-        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_litigation_deadline_search"/>
     </record>
 
@@ -294,14 +296,14 @@
         <field name="name">sf.litigation.fee.tree</field>
         <field name="model">sf.litigation.fee</field>
         <field name="arch" type="xml">
-            <tree string="Fees &amp; Honoraries">
+            <list string="Fees &amp; Honoraries">
                 <field name="name"/>
                 <field name="case_id"/>
                 <field name="fee_type"/>
                 <field name="amount"/>
                 <field name="date"/>
                 <field name="paid"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -326,6 +328,7 @@
                     </group>
                     <field name="note"/>
                 </sheet>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -355,7 +358,7 @@
     <record id="action_litigation_fee" model="ir.actions.act_window">
         <field name="name">Fees</field>
         <field name="res_model">sf.litigation.fee</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_litigation_fee_search"/>
     </record>
 
@@ -364,14 +367,14 @@
         <field name="name">sf.litigation.decision.tree</field>
         <field name="model">sf.litigation.decision</field>
         <field name="arch" type="xml">
-            <tree string="Decisions">
+            <list string="Decisions">
                 <field name="name"/>
                 <field name="case_id"/>
                 <field name="decision_date"/>
                 <field name="outcome"/>
                 <field name="amount_awarded"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -402,6 +405,7 @@
                     </group>
                     <field name="summary"/>
                 </sheet>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -427,7 +431,7 @@
     <record id="action_litigation_decision" model="ir.actions.act_window">
         <field name="name">Decisions</field>
         <field name="res_model">sf.litigation.decision</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_litigation_decision_search"/>
     </record>
 
@@ -438,7 +442,7 @@
         <field name="arch" type="xml">
             <graph string="Cases by Legal Domain">
                 <field name="case_type"/>
-                <field name="__count" type="measure" string="Cases"/>
+                <field name="id" type="measure" string="Cases"/>
             </graph>
         </field>
     </record>
@@ -450,7 +454,7 @@
             <pivot string="Cases by Domain and Status">
                 <field name="case_type" type="row"/>
                 <field name="state" type="col"/>
-                <field name="__count" type="measure" string="Cases"/>
+                <field name="id" type="measure" string="Cases"/>
             </pivot>
         </field>
     </record>

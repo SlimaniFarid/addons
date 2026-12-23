@@ -6,7 +6,6 @@
         <field name="model">sf.litigation.case</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_litigation.report_legal_activity_template</field>
-        <field name="report_file">sf_litigation.report_legal_activity_template</field>
         <field name="binding_model_id" ref="model_sf_litigation_case"/>
         <field name="binding_type">report</field>
     </record>
@@ -42,7 +41,6 @@
         <field name="model">sf.litigation.case</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_litigation.case_sheet_template</field>
-        <field name="report_file">sf_litigation.case_sheet_template</field>
         <field name="binding_model_id" ref="model_sf_litigation_case"/>
         <field name="binding_type">report</field>
     </record>
