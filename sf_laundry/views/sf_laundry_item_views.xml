@@ -25,10 +25,10 @@
         <field name="arch" type="xml">
             <form string="Laundry Item">
                 <header>
-                    <button name="action_start" string="Start Treatment" type="object" class="btn-primary" invisible="[('state', '!=', 'received')]"/>
-                    <button name="action_ready" string="Mark Ready" type="object" class="btn-primary" invisible="[('state', '!=', 'in_progress')]"/>
-                    <button name="action_mark_lost" string="Mark Lost" type="object" invisible="[('state', 'in', ('delivered', 'lost'))]"/>
-                    <button name="action_regularize" string="Regularize" type="object" invisible="[('state', '!=', 'lost')]"/>
+                    <button name="action_start" string="Start Treatment" type="object" class="btn-primary" invisible="state != 'received'"/>
+                    <button name="action_ready" string="Mark Ready" type="object" class="btn-primary" invisible="state != 'in_progress'"/>
+                    <button name="action_mark_lost" string="Mark Lost" type="object" invisible="state in ('delivered', 'lost')"/>
+                    <button name="action_regularize" string="Regularize" type="object" invisible="state != 'lost'"/>
                     <field name="state" widget="statusbar" readonly="1"/>
                 </header>
                 <sheet>
@@ -48,6 +48,7 @@
                         </group>
                     </group>
                 </sheet>
+                <chatter/>
             </form>
         </field>
     </record>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-        <record id="report_deposit_receipt" model="ir.actions.report">
+        <record id="action_report_deposit_receipt" model="ir.actions.report">
             <field name="name">Deposit Receipt</field>
             <field name="model">sf.laundry.order</field>
             <field name="report_type">qweb-html</field>
@@ -11,7 +11,7 @@
             <field name="binding_type">report</field>
         </record>
 
-        <record id="report_delivery_ticket" model="ir.actions.report">
+        <record id="action_report_delivery_ticket" model="ir.actions.report">
             <field name="name">Delivery Ticket</field>
             <field name="model">sf.laundry.order</field>
             <field name="report_type">qweb-html</field>
@@ -21,7 +21,7 @@
             <field name="binding_type">report</field>
         </record>
 
-        <record id="report_activity" model="ir.actions.report">
+        <record id="action_report_activity" model="ir.actions.report">
             <field name="name">Laundry Activity Report</field>
             <field name="model">sf.laundry.item</field>
             <field name="report_type">qweb-html</field>
@@ -31,7 +31,7 @@
             <field name="binding_type">report</field>
         </record>
 
-        <record id="report_overdue_list" model="ir.actions.report">
+        <record id="action_report_overdue_list" model="ir.actions.report">
             <field name="name">Overdue Orders List</field>
             <field name="model">sf.laundry.order</field>
             <field name="report_type">qweb-html</field>
