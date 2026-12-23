@@ -23,11 +23,11 @@
         <field name="arch" type="xml">
             <form string="Laundry Order">
                 <header>
-                    <button name="action_receive" string="Receive" type="object" class="btn-primary" invisible="[('state', '!=', 'draft')]"/>
-                    <button name="action_start" string="Start Treatment" type="object" class="btn-primary" invisible="[('state', '!=', 'received')]"/>
-                    <button name="action_ready" string="Mark Ready" type="object" class="btn-primary" invisible="[('state', '!=', 'in_progress')]"/>
-                    <button name="action_deliver" string="Deliver" type="object" class="btn-primary" invisible="[('state', '!=', 'ready')]"/>
-                    <button name="action_cancel" string="Cancel Order" type="object" invisible="[('state', 'in', ('delivered', 'cancelled'))]"/>
+                    <button name="action_receive" string="Receive" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_start" string="Start Treatment" type="object" class="btn-primary" invisible="state != 'received'"/>
+                    <button name="action_ready" string="Mark Ready" type="object" class="btn-primary" invisible="state != 'in_progress'"/>
+                    <button name="action_deliver" string="Deliver" type="object" class="btn-primary" invisible="state != 'ready'"/>
+                    <button name="action_cancel" string="Cancel Order" type="object" invisible="state in ('delivered', 'cancelled')"/>
                     <field name="state" widget="statusbar" readonly="1"/>
                 </header>
                 <sheet>
@@ -75,6 +75,7 @@
                         <field name="delivery_date"/>
                     </group>
                 </sheet>
+                <chatter/>
             </form>
         </field>
     </record>

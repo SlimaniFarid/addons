@@ -43,10 +43,12 @@ class SfLaundryOrder(models.Model):
             if not vals.get('name'):
                 vals['name'] = self.env['ir.sequence'].next_by_code('sf.laundry.order')
             if not vals.get('expected_delivery_date'):
-                delay_days = int(self.env['ir.config_parameter'].sudo().get_param(
-                    'sf_laundry.expected_delivery_days', '3'
-                ))
+                icp = self.env['ir.config_parameter'].sudo()
+                get_param = getattr(icp, 'get_param', None) or getattr(icp, 'get_str', None) or (lambda k, d=None: d)
+                delay_days = int(get_param('sf_laundry.expected_delivery_days', '3'))
                 deposit = vals.get('deposit_date') or fields.Date.context_today(self)
+                if isinstance(deposit, str):
+                    deposit = fields.Date.to_date(deposit)
                 vals['expected_delivery_date'] = deposit + timedelta(days=delay_days)
         return super().create(vals_list)
 
@@ -79,13 +81,13 @@ class SfLaundryOrder(models.Model):
         if self.state != 'received':
             raise UserError(_('Only received orders can be started.'))
         self.state = 'in_progress'
-        self.item_ids.write({'state': 'in_progress'})
+        self.item_ids.filtered(lambda i: i.state != 'lost').write({'state': 'in_progress'})
 
     def action_ready(self):
         self.ensure_one()
         if self.state != 'in_progress':
             raise UserError(_('Only in-progress orders can be marked ready.'))
-        self.item_ids.write({'state': 'ready'})
+        self.item_ids.filtered(lambda i: i.state != 'lost').write({'state': 'ready'})
         self.state = 'ready'
 
     def action_deliver(self):
@@ -96,7 +98,7 @@ class SfLaundryOrder(models.Model):
         self.item_ids.write({'state': 'delivered'})
         self.state = 'delivered'
         self.delivery_date = fields.Datetime.now()
-        return self.env.ref('sf_laundry.report_delivery_ticket').report_action(self)
+        return self.env.ref('sf_laundry.action_report_delivery_ticket').report_action(self)
 
     def action_cancel(self):
         self.ensure_one()
@@ -121,9 +123,9 @@ class SfLaundryOrder(models.Model):
                     'Order %s is overdue for delivery' % order.name,
                     'Reminder: the expected delivery date (%s) has passed.' % order.expected_delivery_date,
                 )
-            slow_hours = int(scoped.env['ir.config_parameter'].sudo().get_param(
-                'sf_laundry.slow_threshold_hours', '72'
-            ))
+            icp = scoped.env['ir.config_parameter'].sudo()
+            get_param = getattr(icp, 'get_param', None) or getattr(icp, 'get_str', None) or (lambda k, d=None: d)
+            slow_hours = int(get_param('sf_laundry.slow_threshold_hours', '72'))
             slow = scoped.env['sf.laundry.item'].search([
                 ('state', '=', 'in_progress'),
             ]).filtered(
@@ -137,7 +139,7 @@ class SfLaundryOrder(models.Model):
                 )
 
 # --- business booster (auto) ---
-class _Boost(models.Model):
+class _Boost(models.AbstractModel):
     _inherit = 'sf.laundry.activity.mixin'
 
     active = fields.Boolean(string='Active', default=True)
@@ -148,7 +150,7 @@ class _Boost(models.Model):
 
 
 # --- wave_final ---
-class _RefreshBusiness(models.Model):
+class _RefreshBusiness(models.AbstractModel):
     _inherit = 'sf.laundry.activity.mixin'
 
     def action_refresh_business(self):

@@ -14,6 +14,12 @@ class TestSfLaundry(TransactionCase):
         super().setUp()
         self.today = fields.Date.today()
         self.todo_type = self.env.ref('mail.mail_activity_data_todo')
+        # Ensure current user can perform manager actions in tests
+        manager_group = self.env.ref('sf_laundry.group_sf_laundry_manager')
+        users_field = 'user_ids' if 'user_ids' in manager_group._fields else 'users'
+        current_users = manager_group[users_field]
+        if self.env.user not in current_users:
+            manager_group.sudo().write({users_field: [(4, self.env.user.id)]})
 
     def _create_order(self, customer=None, state='draft', expected=None):
         vals = {
@@ -47,7 +53,7 @@ class TestSfLaundry(TransactionCase):
 
     def _pending_todos(self, record):
         return record.activity_ids.filtered(
-            lambda a: a.activity_type_id == self.todo_type and not a.done
+            lambda a: a.activity_type_id.id == self.todo_type.id
         )
 
     def test_sequences(self):
@@ -109,21 +115,23 @@ class TestSfLaundry(TransactionCase):
         item.action_regularize()
         self.assertEqual(item.state, 'in_progress')
 
+    def _make_user(self, name, groups_xmlids):
+        company = self.env.company
+        groups_field = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
+        vals = {
+            'name': name,
+            'login': 'laundry_%s_%s' % (name.lower().replace(' ', '_')[:12], uuid.uuid4().hex[:8]),
+            'company_id': company.id,
+            'company_ids': [(6, 0, [company.id])],
+            groups_field: [(4, self.env.ref(x).id) for x in groups_xmlids],
+        }
+        return self.env['res.users'].create(vals)
+
     def test_cancel_received_requires_manager(self):
         order = self._create_order()
         self._create_item(order)
         order.action_receive()
-        company = self.env.company
-        user = self.env['res.users'].create({
-            'name': 'Laundry User %s' % uuid.uuid4().hex[:6],
-            'login': 'laundry_user_%s' % uuid.uuid4().hex[:8],
-            'company_id': company.id,
-            'company_ids': [(6, 0, [company.id])],
-            'groups_id': [
-                (4, self.env.ref('base.group_user').id),
-                (4, self.env.ref('sf_laundry.group_sf_laundry_user').id),
-            ],
-        })
+        user = self._make_user('Laundry User', ['base.group_user', 'sf_laundry.group_sf_laundry_user'])
         with self.assertRaises(UserError):
             order.with_user(user).action_cancel()
 
@@ -162,17 +170,7 @@ class TestSfLaundry(TransactionCase):
 
     def test_item_type_price_change_manager_only(self):
         item_type = self._create_item_type()
-        company = self.env.company
-        user = self.env['res.users'].create({
-            'name': 'Laundry User2 %s' % uuid.uuid4().hex[:6],
-            'login': 'laundry_user2_%s' % uuid.uuid4().hex[:8],
-            'company_id': company.id,
-            'company_ids': [(6, 0, [company.id])],
-            'groups_id': [
-                (4, self.env.ref('base.group_user').id),
-                (4, self.env.ref('sf_laundry.group_sf_laundry_user').id),
-            ],
-        })
+        user = self._make_user('Laundry User2', ['base.group_user', 'sf_laundry.group_sf_laundry_user'])
         with self.assertRaises(UserError):
             item_type.with_user(user).write({'price_unit': 9.0})
 
@@ -180,6 +178,6 @@ class TestSfLaundry(TransactionCase):
         order = self._create_order()
         self._create_item(order)
         order.action_receive()
-        for report in ['report_deposit_receipt', 'report_delivery_ticket']:
+        for report in ['action_report_deposit_receipt', 'action_report_delivery_ticket']:
             action = self.env.ref('sf_laundry.%s' % report).report_action(order)
             self.assertTrue(action)

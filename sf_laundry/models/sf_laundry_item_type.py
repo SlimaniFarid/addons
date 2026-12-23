@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo import _, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -19,10 +19,12 @@ class SfLaundryItemType(models.Model):
     currency_id = fields.Many2one('res.currency', string='Currency', related='company_id.currency_id', readonly=True, store=True)
     company_id = fields.Many2one('res.company', string='Company', store=True, default=lambda self: self.env.company)
 
+    @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
             if not vals.get('name'):
                 vals['name'] = self.env['ir.sequence'].next_by_code('sf.laundry.item.type')
+            vals.setdefault('company_id', self.env.company.id)
         return super().create(vals_list)
 
     def _check_manager(self):
