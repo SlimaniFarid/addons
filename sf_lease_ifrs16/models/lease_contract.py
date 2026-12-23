@@ -223,39 +223,38 @@ class SfLeaseContract(models.Model):
             n = contract._number_of_periods()
             ppy = contract._periods_per_year()
             rate = contract.incremental_borrowing_rate / 100.0 / ppy
-            opening = contract.rou_asset_initial if not contract.is_exempt else 0.0
             liability = contract.lease_liability_initial
             vals_list = []
             for t in range(n):
                 due_date = contract._add_period(contract.start_date, t)
                 if contract.is_exempt:
                     interest = 0.0
-                    principal = contract.payment_amount
-                    liability = 0.0
+                    principal = 0.0
+                    opening_liability = 0.0
+                    closing_liability = 0.0
                 else:
+                    opening_liability = liability
                     if contract.payment_timing == 'advance':
-                        principal = contract.payment_amount - liability * rate
-                        interest = liability * rate - contract.payment_amount + principal
-                        # interest accrued on balance after advance payment
                         interest = max(0.0, liability * rate)
                         principal = contract.payment_amount - interest
                     else:
                         interest = liability * rate
                         principal = contract.payment_amount - interest
-                    closing = liability - principal
+                    closing_liability = liability - principal
                 vals_list.append({
                     'contract_id': contract.id,
                     'sequence': t + 1,
                     'period_index': t + 1,
                     'due_date': due_date,
                     'payment_amount': contract.payment_amount,
-                    'opening_liability': round(liability, 2),
+                    'opening_liability': round(opening_liability, 2),
                     'interest': round(interest, 2),
                     'principal': round(principal, 2),
-                    'closing_liability': round(liability - principal, 2),
+                    'closing_liability': round(closing_liability, 2),
                     'depreciation': contract.monthly_depreciation,
                 })
-                liability -= principal
+                if not contract.is_exempt:
+                    liability -= principal
             self.env['sf.lease.payment.line'].create(vals_list)
 
     def action_activate(self):
@@ -352,10 +351,10 @@ class SfLeaseContract(models.Model):
                 'account_id': self.accumulated_depreciation_account_id.id,
                 'debit': 0.0, 'credit': line.depreciation,
             }))
+        payment_account = self.payment_journal_id.default_account_id or self._liability_account()
         lines.append((0, 0, {
             'name': _('Lease payment %s P%s') % (self.name, line.period_index),
-            'account_id': self.payment_journal_id.payment_credit_account_id.id
-            or self._liability_account().id,
+            'account_id': payment_account.id,
             'debit': 0.0, 'credit': payment,
         }))
         move_vals['line_ids'] = lines
