@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 from datetime import timedelta
 
 from odoo import api, fields, models, _
@@ -11,7 +11,7 @@ class SfLibraryReservation(models.Model):
     _order = 'id desc'
     _inherit = ['mail.thread', 'mail.activity.mixin']
 
-    name = fields.Char(string='Number', required=True, index=True)
+    name = fields.Char(string='Number', required=True, index=True, default='/')
     item_id = fields.Many2one(
         'sf.library.item', string='Item', ondelete='restrict',
         index=True, required=True, tracking=True)
@@ -33,87 +33,46 @@ class SfLibraryReservation(models.Model):
         'res.company', string='Company',
         default=lambda self: self.env.company, required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.library.reservation')
-        reservation = super().create(vals)
-        reservation._process_ready_reservations()
-        return reservation
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name') or vals.get('name') == '/':
+                vals['name'] = self.env['ir.sequence'].next_by_code(
+                    'sf.library.reservation') or '/'
+        reservations = super().create(vals_list)
+        reservations._process_ready_reservations()
+        return reservations
 
     def _process_ready_reservations(self):
         for company in self.env['res.company'].search([]):
             today = fields.Date.context_today(self.with_company(company))
             reservations = self.with_company(company).search([
                 ('status', '=', 'waiting'),
+                ('company_id', '=', company.id),
             ])
             for reservation in reservations:
                 if reservation.item_id.available_copies >= 1:
-                    reservation.status = 'ready'
-                    reservation.expiry_date = today + timedelta(
-                        days=company.sf_library_hold_days)
+                    reservation.write({
+                        'status': 'ready',
+                        'expiry_date': today + timedelta(
+                            days=company.sf_library_hold_days),
+                    })
 
     def action_check_availability(self):
         self._process_ready_reservations()
 
     def action_fulfil(self):
         if not self.env.user.has_group('sf_library.group_sf_library_manager'):
-            raise UserError(_('Only a library manager can fulfil a '
-                              'reservation.'))
+            raise UserError(_('Only a library manager can fulfil a reservation.'))
         for reservation in self:
             if reservation.status != 'ready':
                 raise UserError(_('Only ready reservations can be fulfilled.'))
-        self.status = 'fulfilled'
+        self.write({'status': 'fulfilled'})
 
     def action_cancel(self):
         if not self.env.user.has_group('sf_library.group_sf_library_manager'):
-            raise UserError(_('Only a library manager can cancel a '
-                              'reservation.'))
+            raise UserError(_('Only a library manager can cancel a reservation.'))
         for reservation in self:
             if reservation.status not in ('waiting', 'ready'):
-                raise UserError(_('Only waiting or ready reservations can be '
-                                  'cancelled.'))
-        self.status = 'cancelled'
-
-# --- business booster (auto) ---
-class _Boost(models.Model):
-    _inherit = 'sf.library.category'
-
-    user_id = fields.Many2one(
-        'res.users', string='Responsible', tracking=True,
-        index=True, default=lambda self: self.env.user,
-        help='Internal owner responsible for this record.')
-    is_overdue = fields.Boolean(
-        string='Overdue', compute='_boost_is_overdue',
-        store=True)
-
-    @api.depends('due_date', 'state')
-    def _boost_is_overdue(self):
-        today = fields.Date.context_today(self)
-        for rec in self:
-            dl = rec.due_date
-            terminal = False
-
-            terminal = rec.state in ('done', 'cancelled', 'closed', 'resolved', 'expired', 'rejected', 'obsolete', 'archived')
-
-            val = dl
-            if val is not None and hasattr(val, 'hour'):
-                val = val.date()
-            elif val is not None and not hasattr(val, 'year'):
-                try:
-                    import datetime as _dt
-                    val = _dt.date.fromisoformat(str(val)[:10])
-                except ValueError:
-                    val = None
-            rec.is_overdue = bool(val) and not terminal and val < today
-
-    def action_confirm(self):
-        res = super().action_confirm()
-        for rec in self:
-                vals = {'Record': rec.display_name or rec.name}
-                vals['Responsible'] = rec.user_id.name
-                vals['Deadline'] = str(rec.due_date)
-                rec.message_post(body=', '.join('%s: %s' % kv for kv in vals.items()))
-        return res
-
+                raise UserError(_('Only waiting or ready reservations can be cancelled.'))
+        self.write({'status': 'cancelled'})

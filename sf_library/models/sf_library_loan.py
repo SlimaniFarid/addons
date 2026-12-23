@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 from datetime import timedelta
 
 from odoo import api, fields, models, _
@@ -11,7 +11,7 @@ class SfLibraryLoan(models.Model):
     _order = 'id desc'
     _inherit = ['mail.thread', 'mail.activity.mixin']
 
-    name = fields.Char(string='Number', required=True, index=True)
+    name = fields.Char(string='Number', required=True, index=True, default='/')
     item_id = fields.Many2one(
         'sf.library.item', string='Item', ondelete='restrict',
         index=True, required=True, tracking=True)
@@ -51,12 +51,13 @@ class SfLibraryLoan(models.Model):
         for loan in self:
             loan.late_fee = loan.late_days * loan.company_id.sf_library_fine_per_day
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.library.loan')
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name') or vals.get('name') == '/':
+                vals['name'] = self.env['ir.sequence'].next_by_code(
+                    'sf.library.loan') or '/'
+        return super().create(vals_list)
 
     def action_confirm(self):
         for loan in self:
@@ -66,9 +67,11 @@ class SfLibraryLoan(models.Model):
                 raise UserError(_('A blocked member cannot take out a new loan.'))
             if loan.item_id.available_copies < 1:
                 raise UserError(_('No copy of this item is available.'))
-            loan.due_date = loan.loan_date + timedelta(
-                days=loan.company_id.sf_library_loan_days)
-        self.state = 'on_loan'
+            loan.write({
+                'due_date': loan.loan_date + timedelta(
+                    days=loan.company_id.sf_library_loan_days),
+                'state': 'on_loan',
+            })
 
     def action_return(self):
         if not self.env.user.has_group('sf_library.group_sf_library_manager'):
@@ -76,11 +79,11 @@ class SfLibraryLoan(models.Model):
         for loan in self:
             if loan.state != 'on_loan':
                 raise UserError(_('Only on-loan records can be returned.'))
-            loan.return_date = fields.Date.today()
-        self.state = 'returned'
+            loan.write({'return_date': fields.Date.today(), 'state': 'returned'})
         self.env['sf.library.reservation']._process_ready_reservations()
 
     def _cron_library_alerts(self):
+        todo = self.env.ref('mail.mail_activity_data_todo', raise_if_not_found=False)
         for company in self.env['res.company'].search([]):
             today = fields.Date.context_today(self.with_company(company))
             late_loans = self.with_company(company).search([
@@ -89,9 +92,8 @@ class SfLibraryLoan(models.Model):
                 ('return_date', '=', False),
             ])
             for loan in late_loans:
-                if loan.activity_ids.filtered(
-                        lambda a: a.activity_type_id == self.env.ref(
-                            'mail.mail_activity_data_todo')):
+                if todo and loan.activity_ids.filtered(
+                        lambda a: a.activity_type_id == todo):
                     continue
                 loan.activity_schedule(
                     'mail.mail_activity_data_todo',
@@ -103,9 +105,8 @@ class SfLibraryLoan(models.Model):
                     ('expiry_date', '<=', today + timedelta(days=3)),
                 ])
             for reservation in ready_reservations:
-                if reservation.activity_ids.filtered(
-                        lambda a: a.activity_type_id == self.env.ref(
-                            'mail.mail_activity_data_todo')):
+                if todo and reservation.activity_ids.filtered(
+                        lambda a: a.activity_type_id == todo):
                     continue
                 reservation.activity_schedule(
                     'mail.mail_activity_data_todo',

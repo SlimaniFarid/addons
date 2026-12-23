@@ -34,7 +34,7 @@ No configuration needed.
     'price': 17.95,
     'currency': 'EUR',
     'depends': ['base', 'mail', 'contacts'],
-    'data': ['security/sf_library_security.xml', 'security/ir.model.access.csv', 'views/sf_library_views.xml', 'views/sf_library_reports.xml', 'views/res_config_settings_views.xml', 'views/sf_library_menus.xml', 'data/actions.xml'],
+    'data': ['security/sf_library_security.xml', 'security/ir.model.access.csv', 'views/sf_library_views.xml', 'views/sf_library_reports.xml', 'views/res_config_settings_views.xml', 'data/actions.xml', 'views/sf_library_menus.xml'],
     'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
