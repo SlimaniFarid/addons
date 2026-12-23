@@ -1,7 +1,7 @@
 {
     'name': 'Maintenance Cost Tracker',
-    'version': '19.0.1.0.0',
-    'category': 'Sales/Sales',
+    'version': '20.0.1.0.0',
+    'category': 'Maintenance',
     'summary': 'Track maintenance costs per equipment: preventive, corrective, parts and labor.',
     'description': """
 Maintenance Cost Tracker
@@ -9,34 +9,27 @@ Maintenance Cost Tracker
 
 Track maintenance costs per equipment: preventive, corrective, parts and labor.
 
-**Why you need this**
+Key features
+------------
+* Link cost records to maintenance equipment
+* Track preventive, corrective, and parts costs by period
+* Automatic total cost computation
+* Workflow: Draft, Submitted, Done
+* Kanban and list views with chatter and activities
+* Responsible user assignment and company tracking
 
-Stop losing time on spreadsheets and manual tracking.
-This module gives your team a dedicated tool inside Odoo,
-fully integrated with your existing data.
-
-**Key features**
-
-* One-click workflow from draft to done
-* Kanban view for instant visual overview
-* Smart filters (My records, To-do) to save time daily
-* Overdue detection highlights urgent items automatically
-* Responsible user assignment with full tracking
-
-**Getting started**
-
+Getting started
+---------------
 Install and start creating records immediately.
 No configuration needed.
-
 """,
     'author': 'Ethan Miller',
-    'support': 'tech5262@gmail.com',
     'license': 'OPL-1',
     'images': ['static/description/banner.png'],
-    'price': 6.95,
+    'price': 11.95,
     'currency': 'EUR',
-    'depends': ['base', 'sale', 'mail', 'maintenance'],
-    'data': ['security/ir.model.access.csv', 'security/security.xml', 'data/data.xml', 'views/views.xml'],
+    'depends': ['base', 'mail', 'maintenance'],
+    'data': ['security/security.xml', 'security/ir.access.csv', 'data/data.xml', 'views/views.xml'],
     'installable': True,
     'application': True,
     'auto_install': False,
