@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_lease_contract_user,sf.lease.contract.user,sf.lease.contract,group_sf_lease_user,cru,"[(1, '=', 1)]"
+access_sf_lease_contract_manager,sf.lease.contract.manager,sf.lease.contract,group_sf_lease_manager,crud,"[(1, '=', 1)]"
+access_sf_lease_payment_line_user,sf.lease.payment.line.user,sf.lease.payment.line,group_sf_lease_user,cru,"[(1, '=', 1)]"
+access_sf_lease_payment_line_manager,sf.lease.payment.line.manager,sf.lease.payment.line,group_sf_lease_manager,crud,"[(1, '=', 1)]"
+access_sf_lease_modification_user,sf.lease.modification.user,sf.lease.modification,group_sf_lease_user,cru,"[(1, '=', 1)]"
+access_sf_lease_modification_manager,sf.lease.modification.manager,sf.lease.modification,group_sf_lease_manager,crud,"[(1, '=', 1)]"

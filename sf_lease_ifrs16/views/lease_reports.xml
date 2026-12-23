@@ -5,7 +5,6 @@
         <field name="model">sf.lease.contract</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_lease_ifrs16.report_lease_schedule</field>
-        <field name="report_file">sf_lease_ifrs16.report_lease_schedule</field>
         <field name="print_report_name">'Lease Schedule - %s' % (object.name)</field>
     </record>
 
