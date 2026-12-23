@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 from odoo import api, fields, models
 
 
@@ -14,9 +14,10 @@ class SfLibraryCategory(models.Model):
         'res.company', string='Company',
         default=lambda self: self.env.company, required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            vals['name'] = self.env['ir.sequence'].next_by_code(
-                'sf.library.category')
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = self.env['ir.sequence'].next_by_code(
+                    'sf.library.category') or '/'
+        return super().create(vals_list)
