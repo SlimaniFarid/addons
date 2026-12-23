@@ -55,13 +55,12 @@ class SfLoadPlan(models.Model):
             pickings = load.line_ids.mapped('picking_id')
             weight = 0.0
             volume = 0.0
-            pallets = 0
             for picking in pickings:
                 for move in picking.move_ids:
                     qty = move.product_uom_qty
-                    weight += move.product_id.weight * qty
+                    weight += (move.product_id.weight or 0.0) * qty
                     volume += (move.product_id.volume or 0.0) * qty
-                pallets += picking.pallet_count or 1
+            pallets = sum(load.line_ids.mapped('pallet_count'))
             load.total_weight_kg = weight
             load.total_volume_m3 = volume
             load.total_pallets = pallets
@@ -108,8 +107,7 @@ class SfLoadLine(models.Model):
                                           'outgoing')])
     partner_id = fields.Many2one(related='picking_id.partner_id')
     stop_id = fields.Many2one('sf.load.stop', string='Route Stop')
-    pallet_count = fields.Integer(related='picking_id.pallet_count',
-                                  string='Pallets')
+    pallet_count = fields.Integer(string='Pallets', default=0)
     company_id = fields.Many2one(related='load_id.company_id', store=True)
 
 
