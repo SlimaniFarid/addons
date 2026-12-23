@@ -1,24 +1,20 @@
-# Fiche Tarifaire — sf_lease_ifrs16
+﻿# Pricing - sf_lease_ifrs16
 
-## Prix Conseillé Odoo Apps Store
+## Recommended Odoo Apps Store Price
 
-| Édition | Prix | Licence | Inclus |
-|---------|------|---------|--------|
-| **Standard** | **€349** | OPL-1 (one-time, lifetime) | Module complet, mises à jour v18.x/v19.x, support email 1 an |
+| Edition | Price | License | Includes |
+|---------|-------|---------|----------|
+| **Standard** | **EUR 49** | OPL-1 (one-time, lifetime) | Full module, updates for v18/v19/v20, 1-year email support |
 
-## Justification vs Concurrence
+## Justification
 
-| Concurrent | Modèle | Prix | Notre Avantage |
-|------------|--------|------|----------------|
-| **LeaseQuery / LeaseAccelerator / Nakisa** | SaaS | $10k–50k+/an | Natif Odoo, achat unique €349, données chez vous |
-| **Custom Big4/consultant** | Projet | €20k–100k+ | Prêt à l'emploi, maintenu, 5–10x moins cher |
-| **Modules Odoo existants** | — | Aucun module IFRS 16 sur l'Apps Store à ce jour | Marché vierge, first-mover |
+- Native Odoo IFRS 16 / ASC 842 lessee accounting (not a SaaS connector).
+- Real value: ROU/liability PV computation, amortization schedule, journal posting, modification re-measurement, PDF schedule.
+- Price set at EUR 49 (one-time) as a justified, accessible price for an accounting-focused module; lower than enterprise lease SaaS and aligned with module scope.
 
-**Positionnement :** *« Le premier module Odoo natif de comptabilité IFRS 16 lessee — remplace vos classeurs Excel par des échéanciers auditables et des écritures automatiques, pour un prix unique. »*
+## Future variants (optional)
 
-## Déclinaisons (future)
-
-| Version | Contenu | Prix |
-|---------|---------|------|
-| v1.1 | Lessor accounting (bailleur), sale-leaseback | €449 |
-| v2.0 | Impairments IAS 36, sub-leases, disclosure notes pack | €599 |
+| Version | Scope | Indicative price |
+|---------|-------|------------------|
+| v1.1 | Lessor accounting, sale-leaseback | EUR 79 |
+| v2.0 | IAS 36 impairment, sub-leases, disclosure pack | EUR 99 |

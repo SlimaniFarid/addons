@@ -104,4 +104,4 @@ account exists as fallback.
 - **License:** OPL-1 — one-time purchase, lifetime usage
 - **Support:** tech5262@gmail.com
 - **Author:** Ethan Miller
-- **Price:** €349 (one-time)
+- **Price:** EUR 49 (one-time)

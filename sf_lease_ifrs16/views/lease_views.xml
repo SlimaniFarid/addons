@@ -101,7 +101,7 @@
                     <notebook>
                         <page string="Payment Schedule" name="schedule">
                             <field name="payment_line_ids" readonly="1">
-                                <list create="0" delete="0" editable="false">
+                                <list create="0" delete="0">
                                     <field name="period_index" string="P#"/>
                                     <field name="due_date"/>
                                     <field name="payment_amount"/>
@@ -143,11 +143,7 @@
                         </page>
                     </notebook>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -187,7 +183,7 @@
                 <field name="state"/>
                 <field name="end_date"/>
                 <templates>
-                    <t t-name="kanban-box">
+                    <t t-name="card">
                         <div class="oe_kanban_global_click">
                             <div class="oe_kanban_details">
                                 <strong><field name="display_description"/></strong><br/>
@@ -260,11 +256,7 @@
                         </group>
                     </group>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
