@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_lead_scoring_ai_lead_score_user,sf.lead.scoring.ai.lead.score.user,sf.lead.scoring.ai.lead.score,sf_lead_scoring_ai.group_lead_scoring_ai_user,cru,"[(1, '=', 1)]"
+access_sf_lead_scoring_ai_lead_score_manager,sf.lead.scoring.ai.lead.score.manager,sf.lead.scoring.ai.lead.score,sf_lead_scoring_ai.group_lead_scoring_ai_manager,crud,"[(1, '=', 1)]"
+access_sf_lead_scoring_ai_scoring_rule_user,sf.lead.scoring.ai.scoring.rule.user,sf.lead.scoring.ai.scoring.rule,sf_lead_scoring_ai.group_lead_scoring_ai_user,cru,"[(1, '=', 1)]"
+access_sf_lead_scoring_ai_scoring_rule_manager,sf.lead.scoring.ai.scoring.rule.manager,sf.lead.scoring.ai.scoring.rule,sf_lead_scoring_ai.group_lead_scoring_ai_manager,crud,"[(1, '=', 1)]"
