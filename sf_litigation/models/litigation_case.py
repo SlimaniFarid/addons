@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError
 
@@ -58,12 +58,13 @@ class LitigationCase(models.Model):
         for case in self:
             case.total_fees = sum(case.fee_ids.mapped('amount'))
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code('sf.litigation.case')
-            vals['name'] = 'LIT-%s' % seq
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        seq = self.env['ir.sequence']
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = 'LIT-%s' % seq.next_by_code('sf.litigation.case')
+        return super().create(vals_list)
 
     def action_open(self):
         self.ensure_one()

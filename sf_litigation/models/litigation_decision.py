@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError
 
@@ -32,13 +32,13 @@ class LitigationDecision(models.Model):
                                  default=lambda self: self.env.company,
                                  required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code(
-                'sf.litigation.decision')
-            vals['name'] = 'DEC-%s' % seq
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        seq = self.env['ir.sequence']
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = 'DEC-%s' % seq.next_by_code('sf.litigation.decision')
+        return super().create(vals_list)
 
     def action_record(self):
         self.ensure_one()

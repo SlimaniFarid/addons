@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 from datetime import timedelta
 
 from odoo import api, fields, models, _
@@ -37,13 +37,13 @@ class LitigationDeadline(models.Model):
                                  default=lambda self: self.env.company,
                                  required=True)
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('name'):
-            seq = self.env['ir.sequence'].next_by_code(
-                'sf.litigation.deadline')
-            vals['name'] = 'DDL-%s' % seq
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        seq = self.env['ir.sequence']
+        for vals in vals_list:
+            if not vals.get('name'):
+                vals['name'] = 'DDL-%s' % seq.next_by_code('sf.litigation.deadline')
+        return super().create(vals_list)
 
     def action_mark_met(self):
         self.ensure_one()
