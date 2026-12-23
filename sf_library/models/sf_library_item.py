@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 from odoo import api, fields, models
 
 
@@ -9,7 +9,7 @@ class SfLibraryItem(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin']
 
     name = fields.Char(string='Title', required=True, tracking=True)
-    reference = fields.Char(string='Reference', required=True, index=True)
+    reference = fields.Char(string='Reference', required=True, index=True, default='/')
     author = fields.Char(string='Author', tracking=True)
     media_type = fields.Selection([
         ('book', 'Book'),
@@ -41,9 +41,10 @@ class SfLibraryItem(models.Model):
             item.available_copies = item.total_copies - len(
                 item.loan_ids.filtered(lambda l: l.state == 'on_loan'))
 
-    @api.model
-    def create(self, vals):
-        if not vals.get('reference'):
-            vals['reference'] = self.env['ir.sequence'].next_by_code(
-                'sf.library.item')
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('reference') or vals.get('reference') == '/':
+                vals['reference'] = self.env['ir.sequence'].next_by_code(
+                    'sf.library.item') or '/'
+        return super().create(vals_list)

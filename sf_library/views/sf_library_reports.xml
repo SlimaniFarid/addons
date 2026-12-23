@@ -5,7 +5,6 @@
         <field name="model">sf.library.loan</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_library.sf_library_loan_receipt_template</field>
-        <field name="report_file">sf_library.sf_library_loan_receipt_template</field>
         <field name="binding_model_id" ref="model_sf_library_loan"/>
         <field name="binding_type">report</field>
     </record>
@@ -44,7 +43,6 @@
         <field name="model">sf.library.loan</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sf_library.sf_library_late_report_template</field>
-        <field name="report_file">sf_library.sf_library_late_report_template</field>
         <field name="binding_model_id" ref="model_sf_library_loan"/>
         <field name="binding_type">report</field>
     </record>
