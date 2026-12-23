@@ -1,6 +1,6 @@
 {
     'name': 'Laundry & Dry Cleaning Management',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0',
     'category': 'Operations',
     'summary': 'Deposit vouchers and items, treatment statuses, per-piece pricing, pickup/delivery and customer history',
     'description': """
@@ -19,7 +19,7 @@ fully integrated with your existing data.
 
 * One-click workflow from draft to done
 * Kanban view for instant visual overview
-* Smart filters (My records, To-do) to save time daily
+* Smart filters (My records, To-do) save time daily
 * Overdue detection highlights urgent items automatically
 * Responsible user assignment with full tracking
 
@@ -30,14 +30,13 @@ No configuration needed.
 
 """,
     'author': 'Ethan Miller',
-    'support': 'tech5262@gmail.com',
     'website': 'https://www.smartersaas.com',
     'license': 'OPL-1',
-    'price': 17.95,
+    'price': 25.95,
     'currency': 'EUR',
     'depends': ['base', 'mail', 'contacts', 'account'],
-    'data': ['security/sf_laundry_security.xml', 'security/ir.model.access.csv', 'data/sf_laundry_sequence.xml', 'data/sf_laundry_cron.xml', 'data/sf_laundry_report.xml', 'views/sf_laundry_order_views.xml', 'views/sf_laundry_item_views.xml', 'views/sf_laundry_item_type_views.xml', 'views/sf_laundry_menus.xml', 'views/report_deposit_receipt.xml', 'views/report_delivery_ticket.xml', 'views/report_activity.xml', 'views/report_overdue_list.xml', 'views/res_config_settings_views.xml'],
+    'data': ['security/sf_laundry_security.xml', 'security/ir.access.csv', 'data/sf_laundry_sequence.xml', 'data/sf_laundry_cron.xml', 'data/sf_laundry_report.xml', 'views/sf_laundry_order_views.xml', 'views/sf_laundry_item_views.xml', 'views/sf_laundry_item_type_views.xml', 'views/report_deposit_receipt.xml', 'views/report_delivery_ticket.xml', 'views/report_activity.xml', 'views/report_overdue_list.xml', 'views/res_config_settings_views.xml', 'views/sf_laundry_menus.xml'],
+    'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
-    'images': ['static/description/banner.png'],
 }

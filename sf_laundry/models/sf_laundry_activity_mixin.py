@@ -8,15 +8,16 @@ class SfLaundryActivityMixin(models.AbstractModel):
 
     def _sf_check_todo(self, todo_type, subject, note=None):
         self.ensure_one()
+        if not todo_type:
+            return False
         existing = self.activity_ids.filtered(
-            lambda a: a.activity_type_id == todo_type
+            lambda a: a.activity_type_id.id == todo_type.id
             and a.summary == subject
-            and not a.done
         )
         if existing:
-            return existing[0]
+            return existing[:1]
         return self.activity_schedule(
-            todo_type,
+            'mail.mail_activity_data_todo',
             summary=subject,
             note=note,
         )
