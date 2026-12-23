@@ -1,13 +1,18 @@
 # Lead Scoring Engine
 
-Configurable lead scoring rules: engagement, fit, behavior. Auto-prioritize leads for sales teams.
+Track lead scores and define configurable scoring rules to help sales teams prioritize CRM leads.
 
 ## Features
-- Scoring.Rule
-- Lead.Score
+- Lead score records linked to CRM leads
+- Configurable scoring rules (operator, score value, sequence)
+- Workflow states for rules and lead scores
+- Kanban, list, and form views
+- Chatter tracking and activities
+- Multi-company support
 
 ## Dependencies
-base, mail, account, stock
+- crm
+- mail
 
 ## Compatibility
 Odoo 18.0

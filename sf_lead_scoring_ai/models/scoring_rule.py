@@ -7,69 +7,44 @@ class ScoringRule(models.Model):
     _name = 'sf.lead.scoring.ai.scoring.rule'
     _description = 'Scoring Rule'
     _inherit = ['mail.thread', 'mail.activity.mixin']
-    _order = 'id desc'
+    _order = 'sequence, id desc'
 
+    name = fields.Char(string='Name', required=True)
+    field_name = fields.Char(string='Field Name')
+    operator = fields.Selection(
+        [('eq', 'Equals'), ('gt', 'Greater Than'), ('lt', 'Less Than'), ('contains', 'Contains')],
+        string='Operator', default='eq')
+    score_value = fields.Integer(string='Score Value', default=10)
+    sequence = fields.Integer(string='Sequence', default=10)
+    active = fields.Boolean(string='Active', default=True)
+    state = fields.Selection([
+        ('draft', 'Draft'),
+        ('confirmed', 'Confirmed'),
+        ('cancelled', 'Cancelled'),
+    ], string='Status', default='draft', tracking=True, copy=False)
+    company_id = fields.Many2one(
+        'res.company', string='Company', required=True, store=True,
+        default=lambda self: self.env.company)
     currency_id = fields.Many2one(related='company_id.currency_id', store=True)
-    company_id = fields.Many2one('res.company', string='Company', required=True, store=True, default=lambda self: self.env.company)
-
-    name = fields.Rule(string='Name', required=True)
-    field_name = fields.CRM(string='Field Name', required=True)
-    operator = fields.eq,gt,lt,contains(string='Operator', default='eq')
-    score_value = fields.Score(string='Score Value', default=10)
-    sequence = fields.Sequence(string='Sequence', default=10)
-    active = fields.Active(string='Active', default='True')
 
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
             if not vals.get('name'):
-                vals['name'] = self.env['ir.sequence'].next_by_code('sf.lead.scoring.ai.scoring.rule') or _('New')
+                vals['name'] = self.env['ir.sequence'].next_by_code(
+                    'sf.lead.scoring.ai.scoring.rule') or _('New')
         return super().create(vals_list)
 
     def action_confirm(self):
         for rec in self:
-            if rec.state not in ('draft',):
+            if rec.state != 'draft':
                 raise UserError(_('Only draft records can be confirmed.'))
-            rec.state = rec._get_next_state()
-    
-    def _get_next_state(self):
-        states = [s[0] for s in self._fields['state'].selection]
-        idx = states.index(self.state)
-        return states[min(idx + 1, len(states) - 1)]
+            rec.state = 'confirmed'
 
     def action_cancel(self):
-        self.write({'state': 'cancelled'})
-
-# --- business booster (auto) ---
-class _Boost(models.Model):
-    _inherit = 'sf.lead.scoring.ai.lead.score'
-
-    user_id = fields.Many2one(
-        'res.users', string='Responsible', tracking=True,
-        index=True, default=lambda self: self.env.user,
-        help='Internal owner responsible for this record.')
-    def action_confirm(self):
-        res = super().action_confirm()
         for rec in self:
-                vals = {'Record': rec.display_name or rec.name}
-                vals['Responsible'] = rec.user_id.name
-                rec.message_post(body=', '.join('%s: %s' % kv for kv in vals.items()))
-        return res
+            rec.state = 'cancelled'
 
-
-# --- wave_final ---
-class _RefreshBusiness(models.Model):
-    _inherit = 'sf.lead.scoring.ai.lead.score'
-
-    def action_refresh_business(self):
-        """Post a status summary to chatter (generic)."""
+    def action_reset_draft(self):
         for rec in self:
-            parts = []
-            for fname in ('state', 'user_id', 'company_id'):
-                val = getattr(rec, fname, False)
-                if val:
-                    parts.append('{0}: {1}'.format(
-                        fname, val.display_name if hasattr(val, 'display_name')
-                        else val))
-            rec.message_post(body=' | '.join(parts) or 'No data.')
-        return True
+            rec.state = 'draft'

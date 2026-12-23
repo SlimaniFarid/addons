@@ -4,14 +4,15 @@
         <field name="name">sf.lead.scoring.ai.scoring.rule.list</field>
         <field name="model">sf.lead.scoring.ai.scoring.rule</field>
         <field name="arch" type="xml">
-            <list string="Scoring.Rule">
+            <list string="Scoring Rules">
+                <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="field_name"/>
                 <field name="operator"/>
                 <field name="score_value"/>
-                <field name="sequence"/>
-                <field name="active"/>
-                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'confirmed'" decoration-muted="state == 'cancelled'"/>
+                <field name="active" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
             </list>
         </field>
     </record>
@@ -20,23 +21,29 @@
         <field name="name">sf.lead.scoring.ai.scoring.rule.form</field>
         <field name="model">sf.lead.scoring.ai.scoring.rule</field>
         <field name="arch" type="xml">
-            <form string="Scoring.Rule">
+            <form string="Scoring Rule">
                 <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'confirmed')"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
                 </header>
                 <sheet>
-                    <div class="oe_title"><h1><field name="name" placeholder="Name"/></h1></div>
-                    <group><group>
-                            <field name="name"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Rule name"/></h1>
+                    </div>
+                    <group>
+                        <group>
                             <field name="field_name"/>
                             <field name="operator"/>
                             <field name="score_value"/>
+                        </group>
+                        <group>
                             <field name="sequence"/>
                             <field name="active"/>
-                    </group>
-                    <group>
-                        <field name="currency_id" invisible="1"/>
-                        <field name="company_id" groups="base.group_multi_company"/>
-                    </group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
                     </group>
                 </sheet>
                 <chatter/>
@@ -45,7 +52,7 @@
     </record>
 
     <record id="action_scoring_rule" model="ir.actions.act_window">
-        <field name="name">Scoring.Rule</field>
+        <field name="name">Scoring Rules</field>
         <field name="res_model">sf.lead.scoring.ai.scoring.rule</field>
         <field name="view_mode">list,form</field>
     </record>
