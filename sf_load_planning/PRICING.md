@@ -1,13 +1,13 @@
-# Fiche Tarifaire — sf_load_planning
+﻿# Fiche Tarifaire - sf_load_planning
 
-## Prix Conseillé
+## Prix Conseille
 
-| Édition | Prix | Licence |
+| Edition | Prix | Licence |
 |---------|------|---------|
-| **Standard** | **€229** | OPL-1 (one-time, lifetime) — support email 1 an inclus |
+| **Standard** | **29 EUR** | OPL-1 (one-time, lifetime) |
 
 ## Positionnement
 
-Build truck loads from pickings with capacity checks (weight, volume, pallets), route stops and lifecycle.
+Build truck loads from outgoing pickings with capacity checks (weight, volume, pallets), route stops and a simple lifecycle.
 
-Module natif Odoo Load & Pallet Planning — alternative directe aux développements custom (€10k+) et aux SaaS externes (abonnements annuels), avec intégration complète à votre instance.
+Module natif Odoo Load & Pallet Planning - alternative legere aux feuilles de calcul et aux developpements custom pour organiser les chargements. Prix positionne a 29 EUR (module cible, perimetre clair).

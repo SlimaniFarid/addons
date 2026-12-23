@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_sf_load_plan_user,sf.load.plan.user,sf.load.plan,group_sf_load_user,cru,"[(1, '=', 1)]"
+access_sf_load_plan_manager,sf.load.plan.manager,sf.load.plan,group_sf_load_manager,crud,"[(1, '=', 1)]"
+access_sf_load_line_user,sf.load.line.user,sf.load.line,group_sf_load_user,cru,"[(1, '=', 1)]"
+access_sf_load_line_manager,sf.load.line.manager,sf.load.line,group_sf_load_manager,crud,"[(1, '=', 1)]"
+access_sf_load_stop_user,sf.load.stop.user,sf.load.stop,group_sf_load_user,cru,"[(1, '=', 1)]"
+access_sf_load_stop_manager,sf.load.stop.manager,sf.load.stop,group_sf_load_manager,crud,"[(1, '=', 1)]"
