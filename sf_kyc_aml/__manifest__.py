@@ -34,7 +34,7 @@ No configuration needed.
     'price': 11.95,
     'currency': 'EUR',
     'depends': ['base', 'mail'],
-    'data': ['security/ir.model.access.csv', 'security/kyc_security.xml', 'data/kyc_data.xml', 'views/kyc_views.xml'],
+    'data': ['security/kyc_security.xml', 'security/ir.model.access.csv', 'data/kyc_data.xml', 'views/kyc_views.xml'],
     'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
