@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """Line Balancing Review models"""
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError
@@ -11,27 +11,31 @@ class SfLineBalance(models.Model):
     _order = 'create_date desc, id desc'
 
     name = fields.Char(string='Reference', required=True, copy=False, readonly=True, default='New')
+    active = fields.Boolean(string='Active', default=True)
     company_id = fields.Many2one('res.company', string='Company', required=True, default=lambda s: s.env.company, tracking=True)
-    production_id = fields.Many2one('mrp.production', string='Production / Line', required=True)
-    takt_time_seconds = fields.Float(string='Takt Time (s)')
-    bottleneck_station = fields.Char(string='Bottleneck Station')
+    production_id = fields.Many2one('mrp.production', string='Production / Line', required=True, tracking=True)
+    takt_time_seconds = fields.Float(string='Takt Time (s)', tracking=True)
+    bottleneck_station = fields.Char(string='Bottleneck Station', tracking=True)
     findings = fields.Html(string='Findings')
     rebalancing_plan = fields.Html(string='Rebalancing Plan')
-    reviewer_id = fields.Many2one('res.users', string='Reviewer')
+    reviewer_id = fields.Many2one('res.users', string='Reviewer', tracking=True)
+    user_id = fields.Many2one(
+        'res.users', string='Responsible', tracking=True,
+        index=True, default=lambda self: self.env.user,
+        help='Internal owner responsible for this record.')
     currency_id = fields.Many2one(related='company_id.currency_id')
     state = fields.Selection([
         ('draft', 'Draft'),
         ('reviewed', 'Reviewed'),
         ('actions', 'Actions Defined'),
         ('done', 'Done'),
-        ], string='Status', default='draft', tracking=True, copy=False)
+    ], string='Status', default='draft', tracking=True, copy=False)
 
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
             if vals.get('name', 'New') == 'New':
-                vals['name'] = self.env['ir.sequence'].next_by_code(
-                    'sf.line.balance') or 'NEW'
+                vals['name'] = self.env['ir.sequence'].next_by_code('sf.line.balance') or 'NEW'
         return super().create(vals_list)
 
     def action_reviewed(self):
@@ -42,28 +46,14 @@ class SfLineBalance(models.Model):
 
     def action_done(self):
         self.write({'state': 'done'})
-
-# --- business booster (auto) ---
-class _Boost(models.Model):
-    _inherit = 'sf.line.balance'
-
-    active = fields.Boolean(string='Active', default=True)
-    user_id = fields.Many2one(
-        'res.users', string='Responsible', tracking=True,
-        index=True, default=lambda self: self.env.user,
-        help='Internal owner responsible for this record.')
-    def action_done(self):
-        res = super().action_done()
         for rec in self:
-                vals = {'Record': rec.display_name or rec.name}
-                vals['Responsible'] = rec.user_id.name
-                rec.message_post(body=', '.join('%s: %s' % kv for kv in vals.items()))
-        return res
+            vals = {'Record': rec.display_name or rec.name}
+            vals['Responsible'] = rec.user_id.name or ''
+            rec.message_post(body=', '.join('%s: %s' % kv for kv in vals.items()))
+        return True
 
-
-# --- wave_final ---
-class _RefreshBusiness(models.Model):
-    _inherit = 'sf.line.balance'
+    def action_reset_draft(self):
+        self.write({'state': 'draft'})
 
     def action_refresh_business(self):
         """Pull active MO count and average yield."""
