@@ -1,7 +1,7 @@
 {
     'name': 'Maintenance Schedule Optimizer',
     'version': '18.0.1.0.0',
-    'category': 'Sales/Sales',
+    'category': 'Manufacturing/Maintenance',
     'summary': 'Optimize maintenance schedules: equipment criticality, usage and production impact.',
     'description': """
 Maintenance Schedule Optimizer
@@ -13,28 +13,28 @@ Optimize maintenance schedules: equipment criticality, usage and production impa
 
 Stop losing time on spreadsheets and manual tracking.
 This module gives your team a dedicated tool inside Odoo,
-fully integrated with your existing data.
+fully integrated with maintenance equipment and chatter.
 
 **Key features**
 
-* One-click workflow from draft to done
-* Kanban view for instant visual overview
-* Smart filters (My records, To-do) save time daily
-* Overdue detection highlights urgent items automatically
-* Responsible user assignment with full tracking
+* Simple workflow from draft to submitted to done
+* Kanban and list views for quick planning
+* Equipment criticality and recommended maintenance window
+* Responsible user assignment with chatter tracking
+* Multi-company ready
 
 **Getting started**
 
 Install and start creating records immediately.
-No configuration needed.
+No complex configuration required.
 
 """,
     'author': 'Ethan Miller',
     'license': 'OPL-1',
     'price': 11.95,
     'currency': 'EUR',
-    'depends': ['base', 'sale', 'mail'],
-    'data': ['security/ir.model.access.csv', 'security/security.xml', 'data/data.xml', 'views/views.xml'],
+    'depends': ['base', 'maintenance', 'mail'],
+    'data': ['security/security.xml', 'security/ir.model.access.csv', 'data/data.xml', 'views/views.xml'],
     'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
