@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from odoo import api, fields, models
 
 
@@ -20,4 +22,11 @@ class McpRequestLog(models.Model):
 
     @api.autovacuum
     def _clean_old_logs(self):
-        self.search([('create_date', '<', fields.Datetime.now() - fields.Date.from_string('30 days'))]).unlink()
+        cutoff = fields.Datetime.now() - timedelta(days=30)
+        old = self.search([('create_date', '<', cutoff)])
+        if old:
+            old.unlink()
+
+    def action_refresh_business(self):
+        """No-op refresh hook for list/form actions."""
+        return True
