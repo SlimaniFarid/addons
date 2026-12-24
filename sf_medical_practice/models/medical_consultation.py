@@ -36,8 +36,10 @@ class SfMedicalConsultation(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             if not vals.get('name'):
-                vals['name'] = self.env['ir.sequence'].next_by_code(
-                    'sf.medical.consultation')
+                seq = self.env['ir.sequence'].next_by_code('sf.medical.consultation')
+                if not seq:
+                    seq = self.env['ir.sequence'].sudo().next_by_code('sf.medical.consultation')
+                vals['name'] = seq or 'New'
         return super().create(vals_list)
 
     def action_done(self):
