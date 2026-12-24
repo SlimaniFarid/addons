@@ -1,4 +1,4 @@
-# sf_management_reporting — Monthly Management Report Pack
+﻿# sf_management_reporting â€” Monthly Management Report Pack
 
 Board-ready monthly pack: revenue, costs, margin KPIs vs previous month with commentary.
 
@@ -21,15 +21,15 @@ cp -r sf_management_reporting /path/to/odoo/addons/
 
 ## Features
 
-- Revenue — Posted customer invoices untaxed total for the month.
-- Vendor Costs — Posted vendor bills untaxed total.
-- Gross Margin — Margin and margin % computed automatically.
-- Trend — Revenue vs previous month with delta %.
-- KPI Lines — Custom KPIs with previous values and delta %.
-- Commentary — Executive commentary per report.
-- Finalize — Freeze the pack once final.
-- Multi-Company — Per-entity packs.
-- Standard Modules Only — base, account, sale, purchase, mail.
+- Revenue â€” Posted customer invoices untaxed total for the month.
+- Vendor Costs â€” Posted vendor bills untaxed total.
+- Gross Margin â€” Margin and margin % computed automatically.
+- Trend â€” Revenue vs previous month with delta %.
+- KPI Lines â€” Custom KPIs with previous values and delta %.
+- Commentary â€” Executive commentary per report.
+- Finalize â€” Freeze the pack once final.
+- Multi-Company â€” Per-entity packs.
+- Standard Modules Only â€” base, account, sale, purchase, mail.
 
 ## Compatibility
 
@@ -42,7 +42,7 @@ cp -r sf_management_reporting /path/to/odoo/addons/
 
 ## License & Support
 
-- **License:** OPL-1 — one-time purchase, lifetime usage
+- **License:** OPL-1 â€” one-time purchase, lifetime usage
 - **Support:** tech5262@gmail.com
 - **Author:** Ethan Miller
-- **Price:** €249 (one-time)
+- **Price:** â‚¬17.95 (one-time)
