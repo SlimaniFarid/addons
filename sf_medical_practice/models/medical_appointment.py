@@ -39,8 +39,10 @@ class SfMedicalAppointment(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             if not vals.get('name'):
-                vals['name'] = self.env['ir.sequence'].next_by_code(
-                    'sf.medical.appointment')
+                seq = self.env['ir.sequence'].next_by_code('sf.medical.appointment')
+                if not seq:
+                    seq = self.env['ir.sequence'].sudo().next_by_code('sf.medical.appointment')
+                vals['name'] = seq or 'New'
         records = super().create(vals_list)
         records._check_overlap()
         return records

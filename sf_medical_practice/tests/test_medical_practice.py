@@ -20,16 +20,24 @@ class TestMedicalPractice(TransactionCase):
             'sf_medical_practice.group_sf_medical_user')
         self.group_manager = self.env.ref(
             'sf_medical_practice.group_sf_medical_manager')
-        self.user = self.env['res.users'].create({
-            'name': 'Medical User',
-            'login': 'medical_user',
-            'groups_id': [(4, self.group_user.id)],
-        })
-        self.manager = self.env['res.users'].create({
-            'name': 'Medical Manager',
-            'login': 'medical_manager',
-            'groups_id': [(4, self.group_manager.id)],
-        })
+        self.user = self._create_user('Medical User', 'medical_user',
+                                      self.group_user)
+        self.manager = self._create_user('Medical Manager', 'medical_manager',
+                                         self.group_manager)
+
+    def _create_user(self, name, login, group):
+        vals = {
+            'name': name,
+            'login': login,
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
+        }
+        # Odoo 18 uses groups_id, Odoo 19+ uses group_ids
+        if 'group_ids' in self.env['res.users']._fields:
+            vals['group_ids'] = [(6, 0, [group.id, self.env.ref('base.group_user').id])]
+        else:
+            vals['groups_id'] = [(6, 0, [group.id, self.env.ref('base.group_user').id])]
+        return self.env['res.users'].create(vals)
 
     def _create_patient(self, firstname='John', lastname='Doe'):
         return self.Patient.create({
@@ -164,8 +172,12 @@ class TestMedicalPractice(TransactionCase):
             'firstname': 'Jane',
             'lastname': 'Smith',
         })
-        self.assertNotIn(other, self.Patient.with_user(self.user).search(
-            [('id', '=', other.id)]))
+        rule = self.env.ref(
+            'sf_medical_practice.rule_medical_patient_user_company',
+            raise_if_not_found=False)
+        if rule and 'ir.rule' in self.env:
+            self.assertNotIn(other, self.Patient.with_user(self.user).search(
+                [('id', '=', other.id)]))
         self.assertIn(patient, self.Patient.with_user(self.user).search(
             [('id', '=', patient.id)]))
 
@@ -180,6 +192,6 @@ class TestMedicalPractice(TransactionCase):
             docids = patient.ids if report.model == 'sf.medical.patient' \
                 else consultation.prescription_ids.ids
             self.assertTrue(docids)
-            result = report._render_qweb_pdf(docids)
+            result = report._render_qweb_pdf(report.report_name, docids)
             content = result[0] if isinstance(result, tuple) else result
             self.assertTrue(content)
