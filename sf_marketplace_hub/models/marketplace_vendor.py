@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo import api, fields, models, _
+from odoo import api, fields, models
 
 
 class MarketplaceVendor(models.Model):
@@ -18,8 +18,8 @@ class MarketplaceVendor(models.Model):
         string='Commission Rate (%)', default=10.0,
         help="Percentage of sales kept as marketplace commission.")
     payout_account_id = fields.Many2one(
-        'account.journal', string='Payout Account',
-        help="Bank account used for vendor payouts.")
+        'account.journal', string='Payout Journal',
+        help="Journal used for vendor payouts.")
     listing_ids = fields.One2many(
         'sf.marketplace.listing', 'vendor_id', string='Listings')
     payout_ids = fields.One2many(
@@ -34,46 +34,23 @@ class MarketplaceVendor(models.Model):
         related='marketplace_id.currency_id', string='Currency',
         readonly=True)
 
-    _sql_constraints = [
-        ('partner_marketplace_uniq', 'unique(partner_id, marketplace_id)',
-         'A vendor can only appear once per marketplace.'),
-    ]
+    _partner_marketplace_uniq = models.Constraint(
+        'unique(partner_id, marketplace_id)',
+        'A vendor can only appear once per marketplace.',
+    )
 
-    @api.depends('listing_ids', 'listing_ids.sold_amount',
-                 'listing_ids.commission_amount')
+    @api.depends('listing_ids.sold_amount', 'listing_ids.commission_amount')
     def _compute_totals(self):
         for vendor in self:
-            vendor.sales_total = sum(
-                vendor.listing_ids.mapped('sold_amount') or [0.0])
-            vendor.commission_total = sum(
-                vendor.listing_ids.mapped('commission_amount') or [0.0])
-            vendor.listing_count = len(vendor.listing_ids)
+            listings = vendor.listing_ids
+            vendor.sales_total = sum(listings.mapped('sold_amount'))
+            vendor.commission_total = sum(listings.mapped('commission_amount'))
+            vendor.listing_count = len(listings)
 
-    def name_get(self):
-        result = []
+    @api.depends('partner_id.name', 'marketplace_id.name')
+    def _compute_display_name(self):
         for vendor in self:
             name = vendor.partner_id.name or ''
             if vendor.marketplace_id:
                 name = '%s (%s)' % (name, vendor.marketplace_id.name)
-            result.append((vendor.id, name))
-        return result
-
-
-# --- wave_final ---
-class _RefreshBusiness(models.Model):
-    _inherit = 'sf.marketplace'
-
-    def action_refresh_business(self):
-        """Pull live sale stats for linked partner."""
-        for rec in self:
-            partner = getattr(rec, 'partner_id', False)
-            if not partner:
-                continue
-            orders = self.env['sale.order'].search([
-                ('partner_id', '=', partner.id),
-                ('state', 'in', ('sale', 'done'))])
-            msg = _('{n} confirmed order(s), total {t:.2f}.').format(
-                n=len(orders),
-                t=sum(orders.mapped('amount_total')))
-            rec.message_post(body=msg)
-        return True
+            vendor.display_name = name

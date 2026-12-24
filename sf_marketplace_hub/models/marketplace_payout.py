@@ -28,21 +28,21 @@ class MarketplacePayout(models.Model):
         ('approved', 'Approved'),
         ('paid', 'Paid'),
         ('cancelled', 'Cancelled'),
-    ], string='Status', default='draft', tracking=True)
+    ], string='Status', default='draft')
     note = fields.Text(string='Note')
 
-    @api.depends('vendor_id', 'vendor_id.commission_total',
-                 'vendor_id.listing_ids.sold_amount')
+    @api.depends('vendor_id.commission_total')
     def _compute_amount(self):
         for payout in self:
             payout.amount = payout.vendor_id.commission_total or 0.0
 
-    @api.model
-    def create(self, vals):
-        if vals.get('name', _('New')) == _('New'):
-            seq = self.env['ir.sequence'].next_by_code('sf.marketplace.payout')
-            vals['name'] = seq or '/'
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get('name', _('New')) == _('New'):
+                seq = self.env['ir.sequence'].next_by_code('sf.marketplace.payout')
+                vals['name'] = seq or '/'
+        return super().create(vals_list)
 
     def action_approve(self):
         self.write({'state': 'approved'})
