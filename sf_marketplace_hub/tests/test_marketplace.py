@@ -120,3 +120,11 @@ class TestMarketplace(TransactionCase):
                 'partner_id': self.partner.id,
                 'marketplace_id': self.marketplace.id,
             })
+
+    def test_09_vendor_display_name(self):
+        vendor = self.Vendor.create({
+            'partner_id': self.partner.id,
+            'marketplace_id': self.marketplace.id,
+        })
+        self.assertIn('Market Vendor', vendor.display_name)
+        self.assertIn('Web Store', vendor.display_name)

@@ -1,43 +1,32 @@
 {
     'name': 'Marketplace Hub',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0',
     'category': 'Sales',
-    'summary': 'Multi-vendor marketplace: channels, vendors, listings and orders in one hub',
+    'summary': 'Multi-vendor marketplace: channels, vendors, listings and payouts in one hub',
     'description': """
 Marketplace Hub
 ===============
 
-Multi-vendor marketplace: channels, vendors, listings and orders in one hub
+Manage multi-vendor marketplaces inside Odoo.
 
-**Why you need this**
-
-Stop losing time on spreadsheets and manual tracking.
-This module gives your team a dedicated tool inside Odoo,
-fully integrated with your existing data.
-
-**Key features**
-
-* One-click workflow from draft to done
-* Kanban view for instant visual overview
-* Smart filters (My records, To-do) to save time daily
-* Overdue detection highlights urgent items automatically
-* Responsible user assignment with full tracking
-
-**Getting started**
+Key features
+------------
+* Define marketplaces with currency and company
+* Register vendors per marketplace with a commission rate
+* Track product listings with sold quantity, sold amount and commission
+* Create and follow vendor payouts (draft, approved, paid)
+* Kanban and list views for marketplaces
 
 Install and start creating records immediately.
-No configuration needed.
-
 """,
     'author': 'Ethan Miller',
-    'support': 'tech5262@gmail.com',
     'license': 'OPL-1',
     'price': 17.95,
     'currency': 'EUR',
     'depends': ['base', 'sale', 'account', 'product'],
-    'data': ['security/marketplace_security.xml', 'security/ir.model.access.csv', 'data/marketplace_data.xml', 'views/marketplace_menus.xml', 'views/marketplace_views.xml'],
+    'data': ['security/marketplace_security.xml', 'security/ir.access.csv', 'data/marketplace_data.xml', 'views/marketplace_views.xml', 'views/marketplace_menus.xml'],
+    'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
     'auto_install': False,
-    'images': ['static/description/banner.png'],
 }

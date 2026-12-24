@@ -36,9 +36,10 @@ class Marketplace(models.Model):
         string='Commission Total', compute='_compute_totals',
         currency_field='currency_id')
 
-    _sql_constraints = [
-        ('code_uniq', 'unique(code)', 'Marketplace code must be unique.'),
-    ]
+    _code_uniq = models.Constraint(
+        'unique(code)',
+        'Marketplace code must be unique.',
+    )
 
     @api.depends('vendor_ids', 'listing_ids')
     def _compute_counts(self):
@@ -46,10 +47,9 @@ class Marketplace(models.Model):
             mkt.vendor_count = len(mkt.vendor_ids)
             mkt.listing_count = len(mkt.listing_ids)
 
-    @api.depends('listing_ids', 'listing_ids.commission_amount')
+    @api.depends('listing_ids.sold_amount', 'listing_ids.commission_amount')
     def _compute_totals(self):
         for mkt in self:
-            mkt.gmv_total = sum(
-                mkt.listing_ids.mapped('sold_amount') or [0.0])
-            mkt.commission_total = sum(
-                mkt.listing_ids.mapped('commission_amount') or [0.0])
+            listings = mkt.listing_ids
+            mkt.gmv_total = sum(listings.mapped('sold_amount'))
+            mkt.commission_total = sum(listings.mapped('commission_amount'))

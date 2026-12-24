@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_marketplace_user,sf.marketplace.user,sf.marketplace,sf_marketplace_hub.group_marketplace_user,r,"[(1, '=', 1)]"
+access_marketplace_manager,sf.marketplace.manager,sf.marketplace,sf_marketplace_hub.group_marketplace_manager,crud,"[(1, '=', 1)]"
+access_marketplace_vendor_user,sf.marketplace.vendor.user,sf.marketplace.vendor,sf_marketplace_hub.group_marketplace_user,ru,"[(1, '=', 1)]"
+access_marketplace_vendor_manager,sf.marketplace.vendor.manager,sf.marketplace.vendor,sf_marketplace_hub.group_marketplace_manager,crud,"[(1, '=', 1)]"
+access_marketplace_listing_user,sf.marketplace.listing.user,sf.marketplace.listing,sf_marketplace_hub.group_marketplace_user,ru,"[(1, '=', 1)]"
+access_marketplace_listing_manager,sf.marketplace.listing.manager,sf.marketplace.listing,sf_marketplace_hub.group_marketplace_manager,crud,"[(1, '=', 1)]"
+access_marketplace_payout_user,sf.marketplace.payout.user,sf.marketplace.payout,sf_marketplace_hub.group_marketplace_user,ru,"[(1, '=', 1)]"
+access_marketplace_payout_manager,sf.marketplace.payout.manager,sf.marketplace.payout,sf_marketplace_hub.group_marketplace_manager,crud,"[(1, '=', 1)]"
