@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_mcp_server_user,mcp.server.user,mcp.server,base.group_user,r,"[(1, '=', 1)]"
+access_mcp_server_manager,mcp.server.manager,mcp.server,base.group_system,crud,"[(1, '=', 1)]"
+access_mcp_token_user,mcp.token.user,mcp.token,base.group_user,r,"[(1, '=', 1)]"
+access_mcp_token_manager,mcp.token.manager,mcp.token,base.group_system,crud,"[(1, '=', 1)]"
+access_mcp_log_user,mcp.log.user,mcp.request.log,base.group_user,r,"[(1, '=', 1)]"
+access_mcp_log_manager,mcp.log.manager,mcp.request.log,base.group_system,crud,"[(1, '=', 1)]"
