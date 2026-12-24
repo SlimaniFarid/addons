@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_medical_patient_user,sf.medical.patient.user,sf.medical.patient,group_sf_medical_user,cru,"[(1, '=', 1)]"
+access_medical_patient_manager,sf.medical.patient.manager,sf.medical.patient,group_sf_medical_manager,crud,"[(1, '=', 1)]"
+access_medical_appointment_user,sf.medical.appointment.user,sf.medical.appointment,group_sf_medical_user,cru,"[(1, '=', 1)]"
+access_medical_appointment_manager,sf.medical.appointment.manager,sf.medical.appointment,group_sf_medical_manager,crud,"[(1, '=', 1)]"
+access_medical_consultation_user,sf.medical.consultation.user,sf.medical.consultation,group_sf_medical_user,cru,"[(1, '=', 1)]"
+access_medical_consultation_manager,sf.medical.consultation.manager,sf.medical.consultation,group_sf_medical_manager,crud,"[(1, '=', 1)]"
+access_medical_prescription_user,sf.medical.prescription.user,sf.medical.prescription,group_sf_medical_user,cru,"[(1, '=', 1)]"
+access_medical_prescription_manager,sf.medical.prescription.manager,sf.medical.prescription,group_sf_medical_manager,crud,"[(1, '=', 1)]"
+access_medical_vital_user,sf.medical.vital.user,sf.medical.vital,group_sf_medical_user,cru,"[(1, '=', 1)]"
+access_medical_vital_manager,sf.medical.vital.manager,sf.medical.vital,group_sf_medical_manager,crud,"[(1, '=', 1)]"
