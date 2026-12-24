@@ -5,14 +5,39 @@
         <field name="res_model">sf.marketing_budget_tracker</field>
         <field name="view_mode">list,form,kanban</field>
     </record>
+
+    <record id="view_sf_marketing_budget_tracker_search" model="ir.ui.view">
+        <field name="name">sf.marketing_budget_tracker.search</field>
+        <field name="model">sf.marketing_budget_tracker</field>
+        <field name="arch" type="xml">
+            <search string="Marketing Budget Tracker">
+                <field name="name"/>
+                <field name="channel"/>
+                <field name="user_id"/>
+                <filter name="my_records" string="My Records" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="submitted" string="Submitted" domain="[('state', '=', 'submitted')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                <filter name="group_channel" string="Channel" context="{'group_by': 'channel'}"/>
+                <filter name="group_user" string="Responsible" context="{'group_by': 'user_id'}"/>
+            </search>
+        </field>
+    </record>
+
     <record id="view_sf_marketing_budget_tracker_form" model="ir.ui.view">
         <field name="name">sf.marketing_budget_tracker.form</field>
         <field name="model">sf.marketing_budget_tracker</field>
         <field name="arch" type="xml">
             <form string="Marketing Budget Tracker">
                 <header>
-                    <button name="action_submitted" type="object" string="Submitted"
-                            class="btn-primary"/>
+                    <button name="action_submitted" type="object" string="Submit"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_done" type="object" string="Mark Done"
+                            class="btn-primary" invisible="state != 'submitted'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,submitted,done"/>
                 </header>
                 <sheet>
@@ -28,51 +53,63 @@
                             <field name="leads_generated"/>
                             <field name="cost_per_lead"/>
                         </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
                     </group>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
+
     <record id="view_sf_marketing_budget_tracker_list" model="ir.ui.view">
         <field name="name">sf.marketing_budget_tracker.list</field>
         <field name="model">sf.marketing_budget_tracker</field>
         <field name="arch" type="xml">
             <list string="Marketing Budget Tracker" sample="1">
+                <field name="name"/>
                 <field name="channel"/>
                 <field name="fiscal_year"/>
                 <field name="budget"/>
                 <field name="spent"/>
                 <field name="leads_generated"/>
+                <field name="user_id" optional="show"/>
                 <field name="state" widget="badge"
                        decoration-success="state == 'done'"
-                       decoration-info="state in ('submitted','approved')"/>
+                       decoration-info="state in ('submitted',)"/>
             </list>
         </field>
     </record>
+
     <record id="view_sf_marketing_budget_tracker_kanban" model="ir.ui.view">
         <field name="name">sf.marketing_budget_tracker.kanban</field>
         <field name="model">sf.marketing_budget_tracker</field>
         <field name="arch" type="xml">
-            <kanban class="o_kanban_view" group_by="state">
+            <kanban class="o_kanban_view" default_group_by="state">
                 <field name="name"/>
                 <field name="state"/>
+                <field name="channel"/>
+                <field name="budget"/>
+                <field name="spent"/>
+                <field name="user_id"/>
                 <templates>
-                    <t t-name="kanban-box">
-                        <div class="oe_kanban_global_click">
-                            <div class="oe_kanban_details">
-                                <strong><field name="name"/></strong>
-                            </div>
+                    <t t-name="card">
+                        <div class="oe_kanban_details">
+                            <strong class="o_kanban_record_title"><field name="name"/></strong>
+                            <div class="text-muted"><field name="channel"/></div>
+                            <div>Budget: <field name="budget"/></div>
+                            <div>Spent: <field name="spent"/></div>
+                            <div class="mt-1"><field name="user_id" widget="many2one_avatar_user"/></div>
                         </div>
                     </t>
                 </templates>
             </kanban>
         </field>
     </record>
+
     <menuitem id="menu_sf_marketing_budget_tracker_root" name="Marketing Budget Tracker" sequence="25"
               web_icon="sf_marketing_budget_tracker,static/description/icon.png"/>
     <menuitem id="menu_sf_marketing_budget_tracker_main" name="Records"
@@ -86,3 +123,5 @@
         <field name="code">records.action_refresh_business()</field>
     </record>
 </odoo>
+
+
