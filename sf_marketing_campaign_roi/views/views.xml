@@ -1,18 +1,21 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="action_sf_marketing_campaign_roi" model="ir.actions.act_window">
         <field name="name">Marketing Campaign ROI Tracker</field>
         <field name="res_model">sf.marketing_campaign_roi</field>
         <field name="view_mode">list,form,kanban</field>
     </record>
+
     <record id="view_sf_marketing_campaign_roi_form" model="ir.ui.view">
         <field name="name">sf.marketing_campaign_roi.form</field>
         <field name="model">sf.marketing_campaign_roi</field>
         <field name="arch" type="xml">
             <form string="Marketing Campaign ROI Tracker">
                 <header>
-                    <button name="action_submitted" type="object" string="Submitted"
-                            class="btn-primary"/>
+                    <button name="action_submitted" type="object" string="Submit"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_done" type="object" string="Mark Done"
+                            class="btn-secondary" invisible="state != 'submitted'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,submitted,done"/>
                 </header>
                 <sheet>
@@ -23,50 +26,86 @@
                         <group>
                             <field name="campaign_name"/>
                             <field name="channel"/>
+                            <field name="user_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
                             <field name="spend"/>
                             <field name="leads_generated"/>
                             <field name="conversions"/>
                             <field name="revenue_generated"/>
-                            <field name="roi_percent"/>
+                            <field name="roi_percent" readonly="1"/>
+                            <field name="currency_id" invisible="1"/>
                         </group>
                     </group>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
+
     <record id="view_sf_marketing_campaign_roi_list" model="ir.ui.view">
         <field name="name">sf.marketing_campaign_roi.list</field>
         <field name="model">sf.marketing_campaign_roi</field>
         <field name="arch" type="xml">
             <list string="Marketing Campaign ROI Tracker" sample="1">
+                <field name="name"/>
                 <field name="campaign_name"/>
                 <field name="channel"/>
                 <field name="spend"/>
-                <field name="leads_generated"/>
-                <field name="conversions"/>
+                <field name="revenue_generated"/>
+                <field name="roi_percent"/>
+                <field name="user_id"/>
                 <field name="state" widget="badge"
                        decoration-success="state == 'done'"
-                       decoration-info="state in ('submitted','approved')"/>
+                       decoration-info="state == 'submitted'"
+                       decoration-muted="state == 'draft'"/>
             </list>
         </field>
     </record>
+
+    <record id="view_sf_marketing_campaign_roi_search" model="ir.ui.view">
+        <field name="name">sf.marketing_campaign_roi.search</field>
+        <field name="model">sf.marketing_campaign_roi</field>
+        <field name="arch" type="xml">
+            <search string="Marketing Campaign ROI Tracker">
+                <field name="name"/>
+                <field name="campaign_name"/>
+                <field name="user_id"/>
+                <filter name="my_records" string="My Records" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="todo" string="To Do" domain="[('state', '!=', 'done')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                <filter name="group_channel" string="Channel" context="{'group_by': 'channel'}"/>
+                <filter name="group_user" string="Responsible" context="{'group_by': 'user_id'}"/>
+            </search>
+        </field>
+    </record>
+
     <record id="view_sf_marketing_campaign_roi_kanban" model="ir.ui.view">
         <field name="name">sf.marketing_campaign_roi.kanban</field>
         <field name="model">sf.marketing_campaign_roi</field>
         <field name="arch" type="xml">
-            <kanban class="o_kanban_view" group_by="state">
+            <kanban class="o_kanban_view" default_group_by="state">
                 <field name="name"/>
+                <field name="campaign_name"/>
+                <field name="channel"/>
+                <field name="spend"/>
+                <field name="roi_percent"/>
                 <field name="state"/>
+                <field name="user_id"/>
                 <templates>
-                    <t t-name="kanban-box">
-                        <div class="oe_kanban_global_click">
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click o_kanban_record_has_image_fill">
                             <div class="oe_kanban_details">
-                                <strong><field name="name"/></strong>
+                                <strong><field name="display_name"/></strong>
+                                <div><field name="campaign_name"/></div>
+                                <div>Channel: <field name="channel"/></div>
+                                <div>Spend: <field name="spend"/></div>
+                                <div>ROI: <field name="roi_percent"/>%</div>
+                                <div class="text-muted"><field name="user_id"/></div>
                             </div>
                         </div>
                     </t>
@@ -74,6 +113,7 @@
             </kanban>
         </field>
     </record>
+
     <menuitem id="menu_sf_marketing_campaign_roi_root" name="Marketing Campaign ROI Tracker" sequence="17"
               web_icon="sf_marketing_campaign_roi,static/description/icon.png"/>
     <menuitem id="menu_sf_marketing_campaign_roi_main" name="Records"
