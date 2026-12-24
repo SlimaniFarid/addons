@@ -20,7 +20,7 @@ fully integrated with your existing data.
 * One-click workflow from draft to done
 * Kanban view for instant visual overview
 * Smart filters (My records, To-do) save time daily
-* Overdue detection highlights urgent items automatically
+* Automatic ROI computation from spend and revenue
 * Responsible user assignment with full tracking
 
 **Getting started**
@@ -35,7 +35,7 @@ No configuration needed.
     'price': 11.95,
     'currency': 'EUR',
     'depends': ['base', 'sale', 'mail'],
-    'data': ['security/ir.model.access.csv', 'security/security.xml', 'data/data.xml', 'views/views.xml'],
+    'data': ['security/security.xml', 'security/ir.model.access.csv', 'data/data.xml', 'views/views.xml'],
     'installable': True,
     'application': True,
     'auto_install': False,
