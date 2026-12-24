@@ -46,10 +46,9 @@ class Marketplace(models.Model):
             mkt.vendor_count = len(mkt.vendor_ids)
             mkt.listing_count = len(mkt.listing_ids)
 
-    @api.depends('listing_ids', 'listing_ids.commission_amount')
+    @api.depends('listing_ids.sold_amount', 'listing_ids.commission_amount')
     def _compute_totals(self):
         for mkt in self:
-            mkt.gmv_total = sum(
-                mkt.listing_ids.mapped('sold_amount') or [0.0])
-            mkt.commission_total = sum(
-                mkt.listing_ids.mapped('commission_amount') or [0.0])
+            listings = mkt.listing_ids
+            mkt.gmv_total = sum(listings.mapped('sold_amount'))
+            mkt.commission_total = sum(listings.mapped('commission_amount'))

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo import api, fields, models, _
+from odoo import api, fields, models
 
 
 class MarketplaceListing(models.Model):
@@ -23,8 +23,8 @@ class MarketplaceListing(models.Model):
         ('listed', 'Listed'),
         ('paused', 'Paused'),
         ('closed', 'Closed'),
-    ], string='Status', default='draft', tracking=True)
-    list_price = fields.Monetary(
+    ], string='Status', default='draft')
+    list_price = fields.Float(
         string='List Price', related='product_id.list_price')
     sold_qty = fields.Float(string='Sold Qty', default=0.0)
     sold_amount = fields.Monetary(
