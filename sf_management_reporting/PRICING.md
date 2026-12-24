@@ -1,13 +1,13 @@
-# Fiche Tarifaire — sf_management_reporting
+﻿# Fiche Tarifaire â€” sf_management_reporting
 
-## Prix Conseillé
+## Prix ConseillÃ©
 
-| Édition | Prix | Licence |
+| Ã‰dition | Prix | Licence |
 |---------|------|---------|
-| **Standard** | **€249** | OPL-1 (one-time, lifetime) — support email 1 an inclus |
+| **Standard** | **â‚¬17.95** | OPL-1 (one-time, lifetime) â€” support email 1 an inclus |
 
 ## Positionnement
 
 Board-ready monthly pack: revenue, costs, margin KPIs vs previous month with commentary.
 
-Module natif Odoo Monthly Management Report Pack — alternative aux développements custom (€10k+) et aux SaaS externes, intégration complète à votre instance.
+Module natif Odoo Monthly Management Report Pack â€” alternative aux dÃ©veloppements custom (â‚¬10k+) et aux SaaS externes, intÃ©gration complÃ¨te Ã  votre instance.
